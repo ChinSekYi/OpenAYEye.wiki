@@ -1,1 +1,3 @@
-Welcome to the OpenAYEye wiki!
+○ Project overview and objectives
+○ Team members and their roles
+○ Quick links to key sections
