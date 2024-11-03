@@ -13,10 +13,6 @@ We have created 2 different events, Covid happening in Spain and if a meteor dro
 |                               | We applied a decrease of 1/24% per month to reflect this impact over the 2-year period.                                                                                                                                                                                                                                                                                             |
 
 
-Manipulation of Gross Income
-For changes in gross income, we referred to the 10% GDP decrease reported by [Elcano Royal Institute](https://www.realinstitutoelcano.org/en/work-document/challenges-and-opportunities-for-spain-in-times-of-covid-19/#:~:text=Source%3A%20https%3A%2F%2Fwww.worldometers,Europe%20(see%20Figure%202).).
-
-This decrease is distributed at a rate of approximately 1/24% per month over the 2-year period.
 
 # Meteor Impact Dataset Assumptions and Manipulations
 
