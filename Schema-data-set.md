@@ -28,19 +28,19 @@
 # Table Name: Transactions Table
 ## Purpose: To showcase all transactions made by customers, which can inform behavioral segmentation and preference prediction.
 ## Columns
-### identifier = Column(Integer, primary_key=True, autoincrement=True)
-### customer_id = Column(String(10), ForeignKey("users.customer_id", ondelete="CASCADE"), nullable=False)
-### card_number = Column(String(16), nullable=False)
-### date = Column(DateTime)
-### amount = Column(Double)
-### use_chip = Column(String(32))
-### merchant_name = Column(String(32))
-### merchant_city = Column(String(32))
-### merchant_state = Column(String(32))
-### zip = Column(String(16))
-### mcc = Column(Integer)
+### identifier = ???
+### customer_id = Unique id that defines the customer
+### card_number = Unique id that defines the transaction card
+### date = Date of transaction in YYYY-MM-DD-TIME
+### amount = Transaction amount in dollars
+### use_chip = ???
+### merchant_name = Name of merchants, identified by a series number
+### merchant_city = Merchant city
+### merchant_state = Merchant state
+### zip = Zipcode of the Merchant's address
+### mcc = ???
 ### errors = Column(LONGTEXT)
-### is_fraud = Column(String(3))
+### is_fraud = 'Yes' if it is a fraud transaction. 'No' Otherwise
 
 
 # Table Name: Campaigns Table
