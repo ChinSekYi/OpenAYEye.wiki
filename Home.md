@@ -1,1 +1,1 @@
-Welcome to the OpenAYEye wiki
+Welcome to the OpenAYEye wiki!
