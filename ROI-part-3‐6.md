@@ -34,3 +34,22 @@ To understand the ROI model we have created, here are some recurring concepts an
 
 9. **Clicks**  
    Clicks measure the number of times users click on the campaign content (e.g., a digital ad, email link, or social media post). This metric is a direct indicator of customer interest, as each click reflects an instance of engagement with the campaign message.
+
+# 3. Data Source
+
+Our group selected two Kaggle datasets to analyze and understand the impact of marketing campaigns on customer engagement and spending efficiency:
+
+- **[Analyze the Marketing Spending](https://www.kaggle.com/datasets/sinderpreet/analyze-the-marketing-spending)**:  
+  This dataset provides insights into resource allocation across various marketing campaigns. It allows us to examine how spending is distributed among different channels and measure its effectiveness in reaching and engaging customers.
+
+- **[Online Advertising Digital Marketing Data](https://www.kaggle.com/datasets/naniruddhan/online-advertising-digital-marketing-data)**:  
+  This dataset contains detailed information on digital advertising efforts, such as customer clicks, leads, and conversions. It helps us understand the specific outcomes of advertising campaigns across digital platforms, highlighting customer interactions and responses.
+
+Both datasets were selected because they collectively provide a comprehensive view of marketing performance, focusing on key performance indicators (KPIs) that are crucial for business-level campaign analysis.
+
+- **Dataset 1** offers a smaller number of campaigns but includes detailed KPIs like **leads**, which is critical for tracking customer engagement and conversion at a granular level. This data is invaluable for understanding how different stages in the customer journey (from clicks to leads to orders) contribute to campaign effectiveness.
+
+- **Dataset 2** provides a larger volume of campaigns, giving us a broader scope of data to analyze, even though it lacks the 'leads' column. This dataset captures other essential engagement metrics, expanding our understanding of campaign reach and initial engagement (e.g., impressions, clicks).
+
+Together, these datasets enrich the model by covering both detailed conversion KPIs and a wide array of campaign instances. Unlike other available datasets that focus on individual-level data, these datasets are uniquely suited to business-focused marketing analytics. They directly align with the objectives of our ROI model, enabling it to predict KPIs across various campaigns and marketing channels, supporting banks in making data-driven, campaign-specific decisions.
+
