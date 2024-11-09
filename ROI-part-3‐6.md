@@ -89,7 +89,7 @@ To address potential data quality issues, we start by identifying columns with m
 Columns containing only NaN values do not contribute to analysis, so we drop them with `df2.dropna(axis=1, how='all')`. This action, stored in `df2_cleaned`, ensures that our dataset remains compact and relevant.
 
 ### Setting Up Synthetic Leads Data:
-Since we may lack a specific leads column, we create a synthetic one. We define a base conversion rate of 2.5% (`base_conversion_rate = 0.025`) as a starting point for how many clicks lead to actual conversions. Adding random noise (`conversion_adjustment = np.random.uniform(0.9, 1.1, len(df2))`) simulates real-world campaign performance variance. Multiplying clicks by this conversion rate and noise yields an estimated leads value. Leads are estimated at 2.5% of clicks in the second dataset, based on industry rates of 1-4% (source: Vici Media). This midpoint selection aims to keep the data realistic and unbiased.
+Since we may lack a specific leads column, we create a synthetic one. We define a base conversion rate of 2.5% (`base_conversion_rate = 0.025`) as a starting point for how many clicks lead to actual conversions. Adding random noise (`conversion_adjustment = np.random.uniform(0.9, 1.1, len(df2))`) simulates real-world campaign performance variance. Multiplying clicks by this conversion rate and noise yields an estimated leads value. Leads are estimated at 2.5% of clicks in the second dataset, based on industry rates of 1-4% ([source: Vici Media](https://vicimediainc.com/how-many-leads-will-i-get-from-my-digital-ad-campaign/)). This midpoint selection aims to keep the data realistic and unbiased.
 
 ### Dropping Unnecessary Columns:
 Columns that are not essential for analysis, such as `month`, `day`, `campaign_number`, `user_engagement`, and `banner`, are removed to keep our dataset streamlined and focused.
@@ -120,4 +120,30 @@ A `click_to_revenue_ratio` metric is introduced by dividing revenue by clicks fo
 ### Final Verification of Data Transformation:
 We display the first few rows and key columns (e.g., revenue, clicks, and `click_to_revenue_ratio`) to confirm the transformations' success and check for any irregularities in the processed dataset.
 
-This structured preparation stage ensures our dataset is clean, relevant, and aligned with our project objectives, setting a solid foundation for further analysis and modeling.
+This structured preparation stage ensures our dataset is clean, relevant, and aligned with our project objectives, setting a solid foundation for further analysis and modelling.
+
+## 4.3 Join Dataset 1 & Dataset 2
+
+To create a robust and diverse dataset for modelling, we combine Dataset 1 and Dataset 2. Each dataset offers unique and complementary features that enhance our understanding of marketing performance and ROI. By merging these datasets, we create a more comprehensive data foundation that covers a wider range of marketing attributes and customer interactions.
+
+### Purpose of Combining Datasets:
+- **Dataset 1** focuses on marketing spending and conversions, providing insights into how different spending levels affect conversion metrics like clicks and revenue.
+- **Dataset 2** includes various digital marketing metrics, such as impressions, clicks, orders, and specific ad placements or category types (e.g., social, influencer, etc.). This dataset also introduces additional details on user engagement with digital ads.
+
+By combining these datasets, we aim to create a more versatile model that can capture both the financial aspects of marketing spend and the direct customer engagement metrics, such as clicks-to-leads and leads-to-orders.
+
+### Matching Keys for Merging:
+To join the datasets, we identify common columns or attributes that can serve as joining keys. In this case, shared identifiers such as `category` (which denotes marketing channels or ad placement types) allow for a logical join that enriches the context around each data point. Matching these on a common timeframe (e.g., `month`, if available) or `campaign` can further enhance relevance.
+
+### Final Verification of Combined Dataset:
+After merging, we review the combined dataset to ensure that data alignment is accurate. A quick check for duplicates and missing values confirms that the data is ready for modelling. By merging datasets, we can leverage a richer array of features, providing a broader, data-driven foundation for predictive modelling of customer engagement and ROI in marketing campaigns.
+
+This merged dataset gives our model more predictive power and diversity by including both spending and engagement perspectives, enhancing our ability to analyse and forecast marketing effectiveness across multiple metrics.
+
+## 5\. EDA
+
+The EDA provides insights into how various marketing metrics interact and contribute to campaign performance, enabling us to understand the patterns and distributions of key variables in the dataset. This helps identify relationships, outliers, and trends that are valuable for further modelling.
+
+### 5.1 Campaign Spending vs Revenue
+
+We begin by visualising the relationship between marketing spend (`cost`) and revenue generated (`revenue`). This helps us understand how spending across different campaign categories impacts revenue.
