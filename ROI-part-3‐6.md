@@ -53,3 +53,71 @@ Both datasets were selected because they collectively provide a comprehensive vi
 
 Together, these datasets enrich the model by covering both detailed conversion KPIs and a wide array of campaign instances. Unlike other available datasets that focus on individual-level data, these datasets are uniquely suited to business-focused marketing analytics. They directly align with the objectives of our ROI model, enabling it to predict KPIs across various campaigns and marketing channels, supporting banks in making data-driven, campaign-specific decisions.
 
+# 4. Data Preprocessing
+
+## 4.1 Data Cleaning for Dataset 1
+
+### Checking for Missing Values and Data Types:
+We start by examining the dataset's structure and data types using `df1.info()`. This provides a preliminary overview of any columns with missing values or incorrect data types that might require adjustments.
+
+### Removing Duplicates:
+Duplicate rows can lead to biased analysis, so we remove them using `df1.drop_duplicates(inplace=True)` to ensure data quality and accuracy in subsequent calculations.
+
+### Handling Missing Values:
+After identifying columns with missing values via `df1.isnull().sum()`, we remove rows with missing data using `df1.dropna()` to maintain a complete dataset for reliable analysis. This step ensures that any blank fields won’t introduce inaccuracies in the model.
+
+### Calculating Click-to-Revenue Conversion Rate:
+We calculate a new metric, `click_to_revenue_ratio`, by dividing revenue by clicks. This metric provides insight into the efficiency of ad clicks in generating revenue, helping us assess campaign performance.
+
+### Removing Irrelevant Columns:
+To focus on relevant features, we drop columns that are not useful for modeling, such as `id`, `c_date`, `campaign_name`, and `campaign_id`, storing the cleaned dataset in `df1_cleaned`.
+
+### Renaming Columns:
+For clarity and consistency, we rename the `mark_spent` column to `cost`. This aligns with our project's terminology, as `cost` directly represents the financial input for each campaign.
+
+### Verifying the Cleaned Data:
+Finally, we check the first few rows of the cleaned dataset using `df1_cleaned.head()` to confirm the successful execution of each cleaning step and ensure the dataset is ready for further analysis. This cleaning process prepares the data for accurate modeling and analysis by eliminating redundancies and focusing on key features.
+
+---
+
+## 4.2 Data Cleaning for Dataset 2
+
+### Identifying Missing Values:
+To address potential data quality issues, we start by identifying columns with missing values using `df2.isnull().sum()`. This helps us pinpoint which features may need handling or removal.
+
+### Removing Empty Columns:
+Columns containing only NaN values do not contribute to analysis, so we drop them with `df2.dropna(axis=1, how='all')`. This action, stored in `df2_cleaned`, ensures that our dataset remains compact and relevant.
+
+### Setting Up Synthetic Leads Data:
+Since we may lack a specific leads column, we create a synthetic one. We define a base conversion rate of 2.5% (`base_conversion_rate = 0.025`) as a starting point for how many clicks lead to actual conversions. Adding random noise (`conversion_adjustment = np.random.uniform(0.9, 1.1, len(df2))`) simulates real-world campaign performance variance. Multiplying clicks by this conversion rate and noise yields an estimated leads value. Leads are estimated at 2.5% of clicks in the second dataset, based on industry rates of 1-4% (source: Vici Media). This midpoint selection aims to keep the data realistic and unbiased.
+
+### Dropping Unnecessary Columns:
+Columns that are not essential for analysis, such as `month`, `day`, `campaign_number`, `user_engagement`, and `banner`, are removed to keep our dataset streamlined and focused.
+
+### Renaming Columns for Consistency:
+To align our dataset with project terminology, we rename:
+- `placement` to `category`
+- `displays` to `impressions`
+- `post_click_conversions` to `orders`
+- `post_click_sales_amount` to `revenue`
+
+### Reformatting Category Values for Cohesion:
+To standardize values within the category column, we make the following replacements:
+
+Next, we map specific codes to match our categories:
+- `'mno'` to `'social'`
+- `'def'` to `'search'`
+- `'ghi'` to `'influencer'`
+- `'jkl'` to `'media'`
+
+To ensure consistency and interpretability, we standardized the category column by mapping Dataset 2’s anonymized codes to realistic marketing categories commonly used in the industry and aligning them with Dataset 1. Dataset 2's original codes ('abc,' 'mno,' 'def,' 'ghi,' and 'jkl') were anonymized for privacy, so we replaced them with standard categories—`social`, `search`, `influencer`, and `media`.
+
+The mapping was informed by revenue patterns as well. For example, campaigns associated with higher revenue were mapped to influencer (code `'ghi'`), as influencer campaigns generally generate higher revenue. This approach enhances the dataset’s relevance and comparability, enabling cohesive analysis across standardized channels and supporting a unified ROI model.
+
+### Creating Click-to-Revenue Ratio Metric:
+A `click_to_revenue_ratio` metric is introduced by dividing revenue by clicks for each row. This metric, calculated using `apply` with a lambda function, provides insight into revenue generation per click, aiding in ROI analysis. We handle potential division by zero by returning 0 where clicks equals 0.
+
+### Final Verification of Data Transformation:
+We display the first few rows and key columns (e.g., revenue, clicks, and `click_to_revenue_ratio`) to confirm the transformations' success and check for any irregularities in the processed dataset.
+
+This structured preparation stage ensures our dataset is clean, relevant, and aligned with our project objectives, setting a solid foundation for further analysis and modeling.
