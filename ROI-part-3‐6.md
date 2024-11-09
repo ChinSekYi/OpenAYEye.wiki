@@ -1,1 +1,5 @@
-akjdfgnalkdfg
+# 1. Problem Statement
+Banks struggle to quantify the effectiveness of their marketing efforts, often resulting in suboptimal resource allocation and low returns on investment (ROI). The lack of a robust ROI measurement model makes it difficult to assess the financial impact of marketing campaigns and identify which strategies drive meaningful engagement and conversions. Without a reliable model to measure the financial impact of campaigns, it becomes difficult to evaluate which strategies drive meaningful engagement and conversions.
+This project aims to develop a machine learning-based ROI model that accurately measures the financial return of personalised marketing campaigns. By leveraging customer data and analysing factors such as campaign costs, engagement metrics, and conversion rates, the ROI model will provide a data-driven output by predicting the key performance indicators (KPIs) to maximise marketing efficiency. This model will help banks optimise resource allocation, prioritise high-impact campaigns, and ultimately improve the profitability of their marketing strategies.
+
+The core question is: **How can we build a reliable model to measure and maximise the ROI of personalised marketing efforts in the banking sector?**
