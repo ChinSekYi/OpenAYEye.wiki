@@ -11,8 +11,8 @@
     - [6A. Evaluation](6.-Evaluation)
 
 - [ROI model]
-    - [Name to appear in bookmark](Header name)
-    - [3B. Data Understanding](3B.-Data-Understanding)
+    - [Problem Statement](1.-Problem-Statement)
+    - [Key Concepts and Terminology](2.-Key-Concepts-and-Terminology)
     - [4B. Data Preparation](4B.-Data-Preparation)
     - [5B. Modeling](5B.-Modeling)
     - [6B. Evaluation](6B.-Evaluation)
