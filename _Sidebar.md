@@ -10,7 +10,7 @@
     - [5A. Modeling](5.-Modeling)
     - [6A. Evaluation](6.-Evaluation)
 
-- [ROI model]
+- [ROI model](ROI-model)
     - [Problem Statement](1.-Problem-Statement)
     - [Key Concepts and Terminology](2.-Key-Concepts-and-Terminology)
     - [4B. Data Preparation](4B.-Data-Preparation)
