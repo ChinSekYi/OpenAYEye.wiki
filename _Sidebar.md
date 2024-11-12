@@ -9,12 +9,13 @@
     - [4A. Data Preparation](4.-Data-Preparation)
     - [5A. Modeling](5.-Modeling)
     - [6A. Evaluation](6.-Evaluation)
-- [ROI model 2-6, 9]
-    - [Intro/overview for yr specific subquestion]
-    - [3B. Data Understanding](3.-Data-Understanding)
-    - [4B. Data Preparation](4.-Data-Preparation)
-    - [5B. Modeling](5.-Modeling)
-    - [6B. Evaluation](6.-Evaluation)
+
+- [ROI model]
+    - [Name to appear in bookmark](Header name)
+    - [3B. Data Understanding](3B.-Data-Understanding)
+    - [4B. Data Preparation](4B.-Data-Preparation)
+    - [5B. Modeling](5B.-Modeling)
+    - [6B. Evaluation](6B.-Evaluation)
 
 - [7. Deployment](7.-Deployment)
 - [8. Technical Implementation](8.-Technical-Implementation)
