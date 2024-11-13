@@ -12,11 +12,12 @@
     - [6B. Evaluation](6B.-Evaluation)
 
 - [ROI model](ROI-model)
-    - [Purpose](ROI-model#1.-Purpose)
-    - [3C. Data Understanding](3C.-Data-Understanding)
-    - [4C. Data Preparation](4C.-Data-Preparation)
-    - [5C. Modeling](5C.-Modeling)
-    - [6C. Evaluation](6C.-Evaluation)
+    - [Purpose](ROI-model#1. Purpose)
+    - [Key Concepts and Terminology](ROI-model#2. Key Concepts and Terminology)
+    - [Data Understanding](ROI-model#3.-Data-Understanding)
+    - [Data Preparation](ROI-model#4.-Data-Preparation)
+    - [Modeling](ROI-model#5.-Modeling)
+    - [Evaluation](ROI-model#6.-Evaluation)
 
 - [7. Deployment](7.-Deployment)
 - [8. Technical Implementation](8.-Technical-Implementation)
