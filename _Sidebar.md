@@ -5,14 +5,14 @@
 - [3. Data Understanding - Database schema](3.-Data-Understanding-Database-schema)
 
 - [Recommendation System](Recommendation-System)
-    - [2B. Overall Business Understanding](2B.-Overall-Business-Understanding)
+    - [2B. Business Understanding](2B.-Business-Understanding)
     - [3B. Data Understanding](3B.-Data-Understanding)
     - [4B. Data Preparation](4B.-Data-Preparation)
     - [5B. Modeling](5B.-Modeling)
     - [6B. Evaluation](6B.-Evaluation)
 
 - [ROI model](ROI-model)
-    - [2C. Overall Business Understanding](2C.-Overall-Business-Understanding)
+    - [2C. Business Understanding](2C.-Business-Understanding)
     - [3C. Data Understanding](3C.-Data-Understanding)
     - [4C. Data Preparation](4C.-Data-Preparation)
     - [5C. Modeling](5C.-Modeling)
