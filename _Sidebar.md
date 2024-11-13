@@ -12,9 +12,8 @@
 
 - [ROI model](ROI-model)
     - [Problem Statement](1.-Problem-Statement)
-    - [Key Concepts and Terminology](2.-Key-Concepts-and-Terminology)
     - [2B. Overall Business Understanding](2B.-Overall-Business-Understanding)
-
+    - [3B. Data Understanding](3B.-Data-Understanding)
     - [4B. Data Preparation](4B.-Data-Preparation)
     - [5B. Modeling](5B.-Modeling)
     - [6B. Evaluation](6B.-Evaluation)
