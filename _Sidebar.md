@@ -4,19 +4,19 @@
 - [2. Overall Business Understanding](2.-Overall-Business-Understanding)
 - [3. Data Understanding - Database schema](3.-Data-Understanding-Database-schema)
 
-- [cus seg 2-6, 9]
-    - [3A. Data Understanding](3.-Data-Understanding)
-    - [4A. Data Preparation](4.-Data-Preparation)
-    - [5A. Modeling](5.-Modeling)
-    - [6A. Evaluation](6.-Evaluation)
-
-- [ROI model](ROI-model)
-    - [Problem Statement](1.-Problem-Statement)
+- [Recommendation System](Recommendation-System)
     - [2B. Overall Business Understanding](2B.-Overall-Business-Understanding)
     - [3B. Data Understanding](3B.-Data-Understanding)
     - [4B. Data Preparation](4B.-Data-Preparation)
     - [5B. Modeling](5B.-Modeling)
     - [6B. Evaluation](6B.-Evaluation)
+
+- [ROI model](ROI-model)
+    - [2C. Overall Business Understanding](2C.-Overall-Business-Understanding)
+    - [3C. Data Understanding](3C.-Data-Understanding)
+    - [4C. Data Preparation](4C.-Data-Preparation)
+    - [5C. Modeling](5C.-Modeling)
+    - [6C. Evaluation](6C.-Evaluation)
 
 - [7. Deployment](7.-Deployment)
 - [8. Technical Implementation](8.-Technical-Implementation)
