@@ -1,6 +1,6 @@
 # 1. Purpose
 
-# 2. Key Terminologies
+# 2. Key Concepts and Terminology
 
 # 3. Data Understanding
 ○ Data sources and collection methods
