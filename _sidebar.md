@@ -4,6 +4,8 @@
 - [2. Overall Business Understanding](2.-Overall-Business-Understanding)
 - [3. Overall Data Understanding - Database Schema](3.-Overall-Data-Understanding-Database-Schema)
 
+- [SubgroupA_template](SubgroupA_template)
+
 - [Recommendation System](Recommendation-System)
     - [Purpose](Recommendation-System#1.-Purpose)
     - [Key Concepts and Terminology](Recommendation-System#2.-Key-Concepts-and-Terminology)
