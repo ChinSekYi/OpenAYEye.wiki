@@ -5,14 +5,14 @@
 - [3. Data Understanding - Database Schema](3.-Data-Understanding-Database-Schema)
 
 - [Recommendation System](Recommendation-System)
-    - [B. Purpose](2B.-Purpose)
+    - [Purpose](2B.-Purpose)
     - [3B. Data Understanding](3B.-Data-Understanding)
     - [4B. Data Preparation](4B.-Data-Preparation)
     - [5B. Modeling](5B.-Modeling)
     - [6B. Evaluation](6B.-Evaluation)
 
 - [ROI model](ROI-model)
-    - [C. Purpose](C.-Purpose)
+    - [Purpose](C.-Purpose of )
     - [3C. Data Understanding](3C.-Data-Understanding)
     - [4C. Data Preparation](4C.-Data-Preparation)
     - [5C. Modeling](5C.-Modeling)
