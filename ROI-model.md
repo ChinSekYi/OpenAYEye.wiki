@@ -4,6 +4,8 @@ This project aims to develop a machine learning-based ROI model that accurately 
 
 The core question is: **How can we build a reliable model to measure and maximise the ROI of personalised marketing efforts in the banking sector?**
 
+<br>
+
 # 2. Key Concepts and Terminology
 
 To understand the ROI model we have created, here are some recurring concepts and terms used throughout the project:
@@ -35,6 +37,8 @@ To understand the ROI model we have created, here are some recurring concepts an
 9. **Clicks**  
    Clicks measure the number of times users click on the campaign content (e.g., a digital ad, email link, or social media post). This metric is a direct indicator of customer interest, as each click reflects an instance of engagement with the campaign message.
 
+<br>
+
 # 3. Data Source
 
 Our group selected two Kaggle datasets to analyze and understand the impact of marketing campaigns on customer engagement and spending efficiency:
@@ -52,6 +56,8 @@ Both datasets were selected because they collectively provide a comprehensive vi
 - **Dataset 2** provides a larger volume of campaigns, giving us a broader scope of data to analyze, even though it lacks the 'leads' column. This dataset captures other essential engagement metrics, expanding our understanding of campaign reach and initial engagement (e.g., impressions, clicks).
 
 Together, these datasets enrich the model by covering both detailed conversion KPIs and a wide array of campaign instances. Unlike other available datasets that focus on individual-level data, these datasets are uniquely suited to business-focused marketing analytics. They directly align with the objectives of our ROI model, enabling it to predict KPIs across various campaigns and marketing channels, supporting banks in making data-driven, campaign-specific decisions.
+
+<br>
 
 # 4. Data Preprocessing
 
@@ -140,6 +146,8 @@ After merging, we review the combined dataset to ensure that data alignment is a
 
 This merged dataset gives our model more predictive power and diversity by including both spending and engagement perspectives, enhancing our ability to analyse and forecast marketing effectiveness across multiple metrics.
 
+<br>
+
 # 5\. EDA
 
 The EDA provides insights into how various marketing metrics interact and contribute to campaign performance, enabling us to understand the patterns and distributions of key variables in the dataset. This helps identify relationships, outliers, and trends that are valuable for further modelling.
@@ -225,6 +233,8 @@ There is notable variability in revenue for a similar number of leads across dif
 `Search` campaigns (in light blue) appear to cluster toward lower revenue amounts, even when lead counts are higher. This might imply that search campaigns are less efficient in converting leads into revenue compared to other types, potentially due to lower engagement or targeting issues.
 
 In summary, this plot highlights the generally positive relationship between leads and revenue, with **Influencer** campaigns standing out as high-performers.
+
+<br>
 
 # 6\. Modelling
 
@@ -312,6 +322,8 @@ For this model, we use **Mean Squared Error (MSE)** and **R² score** to evaluat
 * **MSE** provides insight into the average squared error, allowing us to gauge how well the model fits on average for each target.  
 * **R² score** measures the proportion of variance explained by the model, indicating how well each target variable (clicks, leads, and orders) is predicted relative to its variability.
 
+<br>
+
 # 7\. Model with Improved Relational Data
 
 ## 7.1 Introducing Regressor Chain
@@ -355,6 +367,8 @@ As with the previous model, we evaluate the chained model using **Mean Squared E
 
 In conclusion, adding a Regressor Chain to our model builds on the strengths of the Random Forest Regressor while incorporating interdependencies among outputs. This approach better represents the flow of conversions in a marketing campaign, potentially resulting in more accurate and interpretable ROI predictions.
 
+<br>
+
 # 8\. Comparison of Model Performance: Independent Random Forest vs. Regressor Chain
 
 We conducted a comparison between two approaches to model our ROI data: the **independent Random Forest Regressor** and the **Random Forest Regressor with a Regressor Chain**. Here’s a summary of the results and observations for each output variable—*clicks*, *leads*, and *orders*.
@@ -389,6 +403,9 @@ We conducted a comparison between two approaches to model our ROI data: the **in
 The Regressor Chain model leverages interdependencies between outputs, improving the prediction of intermediate outcomes like *leads*. However, it comes with a slight trade-off for *orders* accuracy due to error propagation. This trade-off might be acceptable depending on the importance of accurately modelling these interdependencies, especially if capturing the conversion funnel flow is a primary objective.
 
 ## 
+
+<br>
+
 
 # 9\. Profit Calculation Based on Predicted Orders
 
