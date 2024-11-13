@@ -12,7 +12,7 @@
     - [6B. Evaluation](6B.-Evaluation)
 
 - [ROI model](ROI-model)
-    - [Purpose](ROI-model#1. Purpose)
+    - [Purpose](ROI-model#1.-Purpose)
     - [3C. Data Understanding](3C.-Data-Understanding)
     - [4C. Data Preparation](4C.-Data-Preparation)
     - [5C. Modeling](5C.-Modeling)
