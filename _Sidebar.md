@@ -1,7 +1,7 @@
 # Project OpenAYEye
 - [Introduction](Home)
 - [1. Home Page](1.-Home)
-- [2. Overall Business Understanding](2.- Overall Business-Understanding)
+- [2. Overall Business Understanding](2.-Overall Business-Understanding)
 
 - [cus seg 2-6, 9]
     - [Intro/overview for yr specific subquestion]
