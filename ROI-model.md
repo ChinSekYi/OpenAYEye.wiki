@@ -39,7 +39,7 @@ To understand the ROI model we have created, here are some recurring concepts an
 
 <br>
 
-# 3. Data Source
+# 3. Data Understanding
 
 Our group selected two Kaggle datasets to analyze and understand the impact of marketing campaigns on customer engagement and spending efficiency:
 
@@ -59,7 +59,7 @@ Together, these datasets enrich the model by covering both detailed conversion K
 
 <br>
 
-# 4. Data Preprocessing
+# 4. Data Preparation
 
 ## 4.1 Data Cleaning for Dataset 1
 
@@ -146,13 +146,11 @@ After merging, we review the combined dataset to ensure that data alignment is a
 
 This merged dataset gives our model more predictive power and diversity by including both spending and engagement perspectives, enhancing our ability to analyse and forecast marketing effectiveness across multiple metrics.
 
-<br>
-
-# 5\. EDA
+## 4.4 EDA
 
 The EDA provides insights into how various marketing metrics interact and contribute to campaign performance, enabling us to understand the patterns and distributions of key variables in the dataset. This helps identify relationships, outliers, and trends that are valuable for further modelling.
 
-## 5.1 Campaign Spending vs Revenue
+### 4.4.1 Campaign Spending vs Revenue
 
 We begin by visualising the relationship between marketing spend (`cost`) and revenue generated (`revenue`). This helps us understand how spending across different campaign categories impacts revenue.
 
@@ -162,7 +160,7 @@ The data reveals a clear upward trend in `Marketing Spend` relative to `Revenue`
 
 A linear relationship suggests that businesses could potentially scale their marketing efforts to achieve proportional increases in revenue. This scalability provides a framework for growth strategies, allowing organisations to predict revenue increases based on planned marketing expenditures.
 
-## 5.2 Campaign Performance: Clicks, Leads, Orders
+### 4.4.2 Campaign Performance: Clicks, Leads, Orders
 
 Analyzing the relationships between clicks, leads, and orders provides insights into the progression of customer engagement through the marketing funnel.
 
@@ -178,7 +176,7 @@ Relationship between `clicks`, `leads` and `orders`:
 
 **Skewed Distributions**: Each variable (clicks, leads, orders) seems to be right-skewed, with most campaigns generating relatively low counts and a few campaigns resulting in high values. This could indicate that a small number of campaigns drive most of the engagement and conversions.
 
-## 5.3 Revenue by Category
+### 4.4.3 Revenue by Category
 
 Next, we examine the distribution of revenue across each campaign category. This helps to understand which types of campaigns are generating higher revenue on average.
 
@@ -322,17 +320,15 @@ For this model, we use **Mean Squared Error (MSE)** and **R² score** to evaluat
 * **MSE** provides insight into the average squared error, allowing us to gauge how well the model fits on average for each target.  
 * **R² score** measures the proportion of variance explained by the model, indicating how well each target variable (clicks, leads, and orders) is predicted relative to its variability.
 
-<br>
+## 6.6 Model with Improved Relational Data
 
-# 7\. Model with Improved Relational Data
-
-## 7.1 Introducing Regressor Chain
+### 6.6.1 Introducing Regressor Chain
 
 In this updated model, we chose to implement a **Regressor Chain** on top of a **Random Forest Regressor**. This approach allows us to leverage the relationships between the three output variables: *clicks*, *leads*, and *orders*.
 
 Our method is to use the predicted clicks as an input to predict leads, and then use both clicks and leads to predict orders.
 
-## 7.2 Advantages of Using Regressor Chain
+### 6.6.2 Advantages of Using Regressor Chain
 
 The output variables—*clicks*, *leads*, and *orders*—are likely interdependent:
 
@@ -343,7 +339,7 @@ By using a Regressor Chain, we can model this sequential dependency by making pr
 
 **Business Rationale**: By reflecting real-world progression from clicks to orders, this model enhances predictive accuracy across campaign outcomes, aligning closely with banks' need to optimise the customer journey.
 
-## 7.3 Implementation of the Regressor Chain
+### 6.6.3 Implementation of the Regressor Chain
 
 In the code, we defined a **RegressorChain** with the following parameters:
 
@@ -358,7 +354,7 @@ The `RegressorChain` model fits in a sequential manner:
 
 This chaining process enables each prediction to consider the preceding target predictions, thus embedding interdependencies among the output variables.
 
-## 7.4 Evaluation Metrics
+### 6.6.4 Evaluation Metrics
 
 As with the previous model, we evaluate the chained model using **Mean Squared Error (MSE)** and **R² score** for each target variable. These metrics provide a detailed look at the performance of each stage in the chain, allowing us to assess:
 
@@ -369,7 +365,7 @@ In conclusion, adding a Regressor Chain to our model builds on the strengths of 
 
 <br>
 
-# 8\. Comparison of Model Performance: Independent Random Forest vs. Regressor Chain
+# 8\. Evaluation
 
 We conducted a comparison between two approaches to model our ROI data: the **independent Random Forest Regressor** and the **Random Forest Regressor with a Regressor Chain**. Here’s a summary of the results and observations for each output variable—*clicks*, *leads*, and *orders*.
 
