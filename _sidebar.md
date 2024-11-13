@@ -6,6 +6,22 @@
 
 - [SubgroupA_template](SubgroupA_template)
 
+- [RFM model](RFM model)
+    - [Purpose](RFM model#1.-Purpose)
+    - [Key Concepts and Terminology](RFM model#2.-Key-Concepts-and-Terminology)
+    - [Data Understanding](RFM model#3.-Data-Understanding)
+    - [Data Preparation](RFM model#4.-Data-Preparation)
+    - [Modeling](RFM model#5.-Modeling)
+    - [Evaluation](RFM model#6.-Evaluation)
+
+- [NLP model](NLP model)
+    - [Purpose](NLP model#1.-Purpose)
+    - [Key Concepts and Terminology](NLP model#2.-Key-Concepts-and-Terminology)
+    - [Data Understanding](NLP model#3.-Data-Understanding)
+    - [Data Preparation](NLP model#4.-Data-Preparation)
+    - [Modeling](NLP model#5.-Modeling)
+    - [Evaluation](NLP model#6.-Evaluation)
+
 - [Recommendation System](Recommendation-System)
     - [Purpose](Recommendation-System#1.-Purpose)
     - [Key Concepts and Terminology](Recommendation-System#2.-Key-Concepts-and-Terminology)
