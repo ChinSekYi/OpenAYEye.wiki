@@ -5,11 +5,12 @@
 - [3. Overall Data Understanding - Database Schema](3.-Overall-Data-Understanding-Database-Schema)
 
 - [Recommendation System](Recommendation-System)
-    - [Purpose](2B.-Purpose)
-    - [3B. Data Understanding](3B.-Data-Understanding)
-    - [4B. Data Preparation](4B.-Data-Preparation)
-    - [5B. Modeling](5B.-Modeling)
-    - [6B. Evaluation](6B.-Evaluation)
+    - [Purpose](Recommendation System#1.-Purpose)
+    - [Key Concepts and Terminology](Recommendation System#2.-Key-Concepts-and-Terminology)
+    - [Data Understanding](Recommendation System#3.-Data-Understanding)
+    - [Data Preparation](Recommendation System#4.-Data-Preparation)
+    - [Modeling](Recommendation System#5.-Modeling)
+    - [Evaluation](Recommendation System#6.-Evaluation)
 
 - [ROI model](ROI-model)
     - [Purpose](ROI-model#1.-Purpose)
