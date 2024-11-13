@@ -7,12 +7,12 @@
 - [SubgroupA_template](SubgroupA_template)
 
 - [RFM](RFM)
-    - [Purpose](Recommendation-System#1.-Purpose)
-    - [Key Concepts and Terminology](Recommendation-System#2.-Key-Concepts-and-Terminology)
-    - [Data Understanding](Recommendation-System#3.-Data-Understanding)
-    - [Data Preparation](Recommendation-System#4.-Data-Preparation)
-    - [Modeling](Recommendation-System#5.-Modeling)
-    - [Evaluation](Recommendation-System#6.-Evaluation)
+    - [Purpose](RFM#1.-Purpose)
+    - [Key Concepts and Terminology](RFM#2.-Key-Concepts-and-Terminology)
+    - [Data Understanding](RFM#3.-Data-Understanding)
+    - [Data Preparation](RFM#4.-Data-Preparation)
+    - [Modeling](RFM#5.-Modeling)
+    - [Evaluation](RFM#6.-Evaluation)
 
 - [Recommendation System](Recommendation-System)
     - [Purpose](Recommendation-System#1.-Purpose)
