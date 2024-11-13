@@ -12,8 +12,8 @@
     - [6B. Evaluation](6B.-Evaluation)
 
 - [ROI model](ROI-model)
-    - [Purpose](ROI-model#1. Purpose)
-    - [Key Concepts and Terminology](ROI-model#2. Key Concepts and Terminology)
+    - [Purpose](ROI-model#1.-Purpose)
+    - [Key Concepts and Terminology](ROI-model#2.-Key-Concepts-and-Terminology)
     - [Data Understanding](ROI-model#3.-Data-Understanding)
     - [Data Preparation](ROI-model#4.-Data-Preparation)
     - [Modeling](ROI-model#5.-Modeling)
