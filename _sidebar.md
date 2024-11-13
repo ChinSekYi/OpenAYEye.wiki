@@ -2,7 +2,7 @@
 - [Introduction](Home)
 - [1. Home Page](1.-Home)
 - [2. Overall Business Understanding](2.-Overall-Business-Understanding)
-- [3. Data Understanding - Database Schema](3.-Data-Understanding-Database-Schema)
+- [3. Overall Data Understanding - Database Schema](3.-Overall-Data-Understanding-Database-Schema)
 
 - [Recommendation System](Recommendation-System)
     - [Purpose](2B.-Purpose)
