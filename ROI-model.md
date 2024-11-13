@@ -204,7 +204,7 @@ This box plot visualizes the distribution of revenue across four different types
 
 This revenue distribution analysis provides insights into the relative performance and variability of revenue across different campaign categories. **Influencer campaigns** show the highest potential for exceptional revenue, though this comes with variability. Overall, the findings could help guide decisions on where to focus marketing efforts to maximize revenue potential.
 
-## 5.4 Revenue vs Leads
+### 4.4.4 Revenue vs Leads
 
 Next, we explore the relationship between `Leads` generated and the resulting `Revenue` by their respective `Category`. This analysis helps us understand how effectively leads are converting into revenue across different categories of marketing campaigns.
 
@@ -234,11 +234,11 @@ In summary, this plot highlights the generally positive relationship between lea
 
 <br>
 
-# 6\. Modelling
+# 5\. Modelling
 
 The ROI model applies machine learning to predict the impact of campaign spending on customer engagement and revenue. Using customer data, the model learns from past campaign results to estimate future returns, providing predictive insights into how specific campaigns and spending levels are likely to perform.
 
-## 6.1 Model Overview
+## 5.1 Model Overview
 
 The **ROI Model** uses a **Random Forest Regressor** to predict key performance metrics for marketing campaigns. Specifically, the model takes as inputs:
 
@@ -251,19 +251,19 @@ The model’s outputs are:
 * **Leads**: Potential customers generated from the campaign who have shown interest, representing a deeper level of engagement.  
 * **Orders**: Completed transactions or conversions, reflecting the ultimate goal of the campaign in generating sales or service sign-ups.
 
-## 6.2 Justification for Model Structure and Benefits to Businesses
+## 5.2 Justification for Model Structure and Benefits to Businesses
 
-### 6.2.1 Multi-Output Prediction for Comprehensive KPI Estimation
+### 5.2.1 Multi-Output Prediction for Comprehensive KPI Estimation
 
 * The Random Forest Regressor’s multi-output capability allows it to predict all three KPIs—clicks, leads, and orders—simultaneously. This is particularly beneficial in an ROI model, as it mirrors the real-world marketing funnel: starting with engagement (clicks), progressing to interest (leads), and resulting in conversions (orders).  
 * This sequential insight gives businesses a full view of their campaigns' effectiveness, enabling a breakdown of each stage's impact on ROI. Predicting all three metrics from the same model streamlines the analysis and ensures that interdependencies between these metrics are captured.
 
-### 6.2.2 Data-Driven Budget Optimization
+### 5.2.2 Data-Driven Budget Optimization
 
 * The model provides businesses with data-backed estimates of the returns (in terms of clicks, leads, and orders) they can expect from a given budget and chosen channel. This enables marketing teams to strategically allocate resources, focusing budgets on campaigns and channels likely to yield higher engagement and conversions.  
 * Stakeholders can use these predictions to assess potential returns from campaign investments, allowing for more precise budget planning and reducing the risk of underperforming campaigns.
 
-### 6.2.3 Channel-Specific Insights Leveraging Group A’s Customer Segmentation
+### 5.2.3 Channel-Specific Insights Leveraging Group A’s Customer Segmentation
 
 Our ROI model not only predicts campaign outcomes but also incorporates **channel-specific recommendations** based on customer segmentation insights from Group A’s analysis. For instance, Group A found that customers interested in **credit card subscriptions** respond more favourably to SMS marketing, as indicated by their preferences and behaviours.
 
@@ -274,17 +274,17 @@ By integrating **category** (marketing channel) as an input and leveraging these
 * **Optimised Channel Allocation**: This insight allows businesses to allocate resources strategically, focusing on channels that have demonstrated high ROI within specific customer segments.  
 * **Data-Driven Strategy**: For stakeholders, these channel-specific insights provide a clearer view of where marketing spend is most effective, supporting targeted strategies and maximising the impact of campaigns.
 
-## 6.3 Business Benefits and Ease for Stakeholders
+## 5.3 Business Benefits and Ease for Stakeholders
 
 * **Enhanced ROI Measurement**: The model provides actionable insights by predicting key outcomes for marketing efforts, making it easier for businesses to measure and track ROI in a way that aligns with their financial goals.  
 * **Data-Driven Decision-Making**: Stakeholders can base marketing decisions, which will be derived from the **recommendation system**, on objective predictions rather than intuition, helping align campaign budgets with business objectives and expected returns.  
 * **Efficient Resource Allocation**: By understanding the likely performance outcomes based on cost and channel, businesses can allocate resources more effectively, focusing on high-performing campaigns and maximising their marketing impact.
 
-## 6.4 Rationale for using Random Forest Regressor for ROI Model
+## 5.4 Rationale for using Random Forest Regressor for ROI Model
 
 In this ROI model, we aim to predict *clicks*, *leads*, and *orders* based on the *category of campaign* and the *cost* (or budget) allocated to each campaign. Here’s why the **Random Forest Regressor** was chosen and how it supports the model requirements:
 
-### 6.4.1 Handling Both Categorical and Numerical Inputs
+### 5.4.1 Handling Both Categorical and Numerical Inputs
 
 The model’s input features include:
 
@@ -293,7 +293,7 @@ The model’s input features include:
 
 The use of one-hot encoding allows us to convert the categorical *category* variable into a format compatible with Random Forest. By encoding *category* and keeping *cost* as is, we ensure the model can process both types of data effectively.
 
-### 6.4.2 Ability to Handle Non-Linear Relationships
+### 5.4.2 Ability to Handle Non-Linear Relationships
 
 Random Forest models are well-suited for capturing non-linear relationships, which are often present in marketing data:
 
@@ -302,33 +302,33 @@ Random Forest models are well-suited for capturing non-linear relationships, whi
 
 Random Forest’s ability to model these complex interactions is advantageous for predicting ROI accurately.
 
-### 6.4.3 Multi-Output Regression Capability
+### 5.4.3 Multi-Output Regression Capability
 
 In this model, the targets are three separate outputs: *clicks*, *leads*, and *orders*. Using a multi-output Random Forest Regressor allows the model to predict these three interrelated metrics simultaneously. This approach leverages the fact that certain relationships among *clicks*, *leads*, and *orders* may improve prediction accuracy. For instance, campaigns generating high clicks may also see a proportional increase in leads, which is useful for the model to capture.
 
-### 6.4.4 Robustness and Interpretability
+### 5.4.4 Robustness and Interpretability
 
 Random Forest models provide stability by averaging predictions across multiple decision trees (in this case, 100 trees). This ensemble approach:
 
 * **Reduces Overfitting**: By averaging the predictions of multiple trees, Random Forest mitigates overfitting, which is important for generalizing predictions across varying campaign data.  
 * **Enhances Model Interpretability**: Feature importance metrics from Random Forest can help in understanding which features (e.g., certain campaign categories or cost ranges) are more influential in driving the outputs.
 
-## 6.5 Evaluation Metrics
+## 5.5 Evaluation Metrics
 
 For this model, we use **Mean Squared Error (MSE)** and **R² score** to evaluate prediction accuracy for each target variable:
 
 * **MSE** provides insight into the average squared error, allowing us to gauge how well the model fits on average for each target.  
 * **R² score** measures the proportion of variance explained by the model, indicating how well each target variable (clicks, leads, and orders) is predicted relative to its variability.
 
-## 6.6 Model with Improved Relational Data
+## 5.6 Model with Improved Relational Data
 
-### 6.6.1 Introducing Regressor Chain
+### 5.6.1 Introducing Regressor Chain
 
 In this updated model, we chose to implement a **Regressor Chain** on top of a **Random Forest Regressor**. This approach allows us to leverage the relationships between the three output variables: *clicks*, *leads*, and *orders*.
 
 Our method is to use the predicted clicks as an input to predict leads, and then use both clicks and leads to predict orders.
 
-### 6.6.2 Advantages of Using Regressor Chain
+### 5.6.2 Advantages of Using Regressor Chain
 
 The output variables—*clicks*, *leads*, and *orders*—are likely interdependent:
 
@@ -339,7 +339,7 @@ By using a Regressor Chain, we can model this sequential dependency by making pr
 
 **Business Rationale**: By reflecting real-world progression from clicks to orders, this model enhances predictive accuracy across campaign outcomes, aligning closely with banks' need to optimise the customer journey.
 
-### 6.6.3 Implementation of the Regressor Chain
+### 5.6.3 Implementation of the Regressor Chain
 
 In the code, we defined a **RegressorChain** with the following parameters:
 
@@ -354,7 +354,7 @@ The `RegressorChain` model fits in a sequential manner:
 
 This chaining process enables each prediction to consider the preceding target predictions, thus embedding interdependencies among the output variables.
 
-### 6.6.4 Evaluation Metrics
+### 5.6.4 Evaluation Metrics
 
 As with the previous model, we evaluate the chained model using **Mean Squared Error (MSE)** and **R² score** for each target variable. These metrics provide a detailed look at the performance of each stage in the chain, allowing us to assess:
 
@@ -365,15 +365,15 @@ In conclusion, adding a Regressor Chain to our model builds on the strengths of 
 
 <br>
 
-# 8\. Evaluation
+# 6\. Evaluation
 
 We conducted a comparison between two approaches to model our ROI data: the **independent Random Forest Regressor** and the **Random Forest Regressor with a Regressor Chain**. Here’s a summary of the results and observations for each output variable—*clicks*, *leads*, and *orders*.
 
-## 8.1 Results Summary
+## 6.1 Results Summary
 
 <img width="679" alt="Screenshot 2024-11-09 at 2 36 09 PM" src="https://github.com/user-attachments/assets/4d417201-a7fc-4250-b6bf-f847753785d6">
 
-## 8.2 Observations
+## 6.2 Observations
 
 1. **Clicks**:  
    * **Mean Squared Error (MSE)**: The chain model shows a slight improvement in MSE for *clicks* (from 1,056,859.77 to 1,050,362.93).  
@@ -388,13 +388,13 @@ We conducted a comparison between two approaches to model our ROI data: the **in
    * **R² Score**: The R² decreases from 0.7865 to 0.7595, indicating a slight decline in the model’s performance for orders.  
    * **Interpretation**: The chained approach did not improve *orders* predictions, likely because the propagation of errors from *clicks* and *leads* impacted the final target. Since orders depend indirectly on *clicks* and *leads*, this model might introduce additional variability at this final stage.
 
-## 8.3 Key Takeaways
+## 6.3 Key Takeaways
 
 * **Improvement in Leads Prediction**: The Regressor Chain approach improves the predictions for *leads* significantly, which makes sense given the natural conversion path from clicks to leads.  
 * **Trade-off for Orders Prediction**: The minor increase in error for *orders* highlights the challenge in chaining multiple stages, as errors can propagate and amplify across the targets.  
 * **Overall Balance**: While the Regressor Chain improves intermediate stages (leads), it slightly compromises the final target (orders). Depending on priorities—whether accuracy for each target independently or capturing interdependencies is more important—either model could be preferred.
 
-## 8.4 Conclusion
+## 6.4 Conclusion
 
 The Regressor Chain model leverages interdependencies between outputs, improving the prediction of intermediate outcomes like *leads*. However, it comes with a slight trade-off for *orders* accuracy due to error propagation. This trade-off might be acceptable depending on the importance of accurately modelling these interdependencies, especially if capturing the conversion funnel flow is a primary objective.
 
@@ -403,7 +403,7 @@ The Regressor Chain model leverages interdependencies between outputs, improving
 <br>
 
 
-# 9\. Profit Calculation Based on Predicted Orders
+## 6.5 Profit Calculation Based on Predicted Orders
 
 Once the model predicts the **number of orders**, we can calculate the estimated profit generated by the campaign. This calculation uses the following formula:
 
