@@ -5,7 +5,7 @@
 - [3. Data Understanding - Database schema](3.-Data-Understanding-Database-schema)
 
 - [cus seg 2-6, 9]
-    - [Intro/overview for yr specific subquestion]
+    - [2B. Overall Business Understanding](2B.-Overall-Business-Understanding)
     - [3A. Data Understanding](3.-Data-Understanding)
     - [4A. Data Preparation](4.-Data-Preparation)
     - [5A. Modeling](5.-Modeling)
