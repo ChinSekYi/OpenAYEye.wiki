@@ -1,4 +1,4 @@
-Models that were considered included an XGBoost Random Forest Classifier, not considered because of low interpretability. Switched to RFM model which contains clearer parameters for segmentation by quantiles on customer behavior data.
+Models that were considered included an XGBoost Random Forest Classifier. XGBRF Classifier was not considered because of low interpretability. Switched to RFM model which contains clearer parameters for segmentation by quantiles on customer behavior data.
 
 Models were selected on interpretability and accuracy.
 
