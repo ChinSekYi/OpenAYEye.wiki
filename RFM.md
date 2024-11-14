@@ -3,6 +3,8 @@ The RFM (Recency, Frequency, Monetary) model is used in customer segmentation to
 
 # 2. Justification of the choice of model
 
+RFM model has been widely applied in many practical areas in a long history, particularly in direct marketing. RFM is very valuable in predicting response and can boost a company’s profits in a short term, and it is a long-familiar method to measure the strength of customer relationship as RFM can effectively identify valuable customers. (Hadi Roshan & Masoumeh Afsharinezhad, 2017) 
+
 RFM analysis helps to identify which customers to invest in, which to nurture, and which are less critical to business results. Unlike demographic or psychographic segmentation, RFM analysis categorizes customers by purchase behavior, focusing on how they shop rather than who they are. This makes it a more actionable approach for sales-driven strategies.
 
 
