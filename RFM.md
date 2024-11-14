@@ -73,6 +73,10 @@ Value: Low current value, but it’s worth trying a reactivation strategy if ban
 
 
 # 8. Evaluation
-○ Evaluation of model performance against business objectives
 ○ Limitations of the current approach
+* Limited Behavioral Insights
+The RFM model focuses only on past transactional behaviors (recency, frequency, and monetary value). It doesn’t account for other valuable customer behaviors, such as product preferences, browsing patterns, or service interactions, which could provide a more holistic view of customer interests.
+* Ignores Customer Lifetime and Potential Growth
+RFM segmentation emphasizes historical purchase data, which can overlook new or low-value customers with high potential. For example, a customer may have low frequency but could represent high lifetime value if nurtured correctly, something the RFM model doesn’t capture.
+
 ○ Suggestions for model improvements
