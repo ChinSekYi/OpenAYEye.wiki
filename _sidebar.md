@@ -4,7 +4,7 @@
 - [2. Overall Business Understanding](2.-Overall-Business-Understanding)
 - [3. Overall Data Understanding - Database Schema](3.-Overall-Data-Understanding-Database-Schema)
 
-- [SubgroupA_template](SubgroupA_template)
+<!-- - [SubgroupA_template](SubgroupA_template) -->
 
 - [RFM](RFM)
     - [Purpose](RFM#1.-Purpose)
