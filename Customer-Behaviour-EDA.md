@@ -60,7 +60,7 @@ plt.scatter(shap_df.iloc[:, -1], shap_df.iloc[:,0])
 
 ![2024-11-14 14 23 10](https://github.com/user-attachments/assets/ddf3587c-7ea4-44a2-b62f-dc29491c4fcb)
 
-
+The observed trend on customer income is that customers with lower incomes tend to have a higher likelihood of churning.
 
 
 ### **Summary**
