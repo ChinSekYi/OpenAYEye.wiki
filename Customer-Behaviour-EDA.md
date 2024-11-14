@@ -9,22 +9,18 @@ SHAP is a method for interpreting machine learning models by attributing each fe
 Categorical columns are converted into ordinal using `OrdinalEncoder`, while numerical columns are scaled using the `MinMaxScaler` so that these columns can be used in various Machine Learning (ML) models in `sklearn`.
 
 # 3. Models
-`CLFSwitcher` is a custom-made class that contains all possible ML models used in this project, including `XGBRFClassifier`. It contains methods including `feature_importance` and `get_shap` which are useful for identifying customer behavior.
+`CLFSwitcher` is a custom-made class that contains all possible ML models used in this project, including `XGBClassifier`. It contains methods including `feature_importance` and `get_shap` which are useful for identifying customer behavior. Users only need to specify parameters during training to train on a specific model.
 
 # 4. Pipeline
 `Pipe` is a custom-made class that creates a pipeline object that conducts Synthetic Minority Oversampling Technique (SMOTE) on dataset which are imbalanced and creates a `CLFSwitcher` object.
 
 # 5. Training
-`GridSearchCV` was conducted on the pipeline object.
+CLFSwitcher class was utilized to initialize an XGBClassifier. This classifier is then passed into a pipeline object, which is then optimized using GridSearchCV. Training was done on both RFM_engage and RFM_churn to obtain two models and return the results into a dictionary.
+
+# 6. Evaluation
 
 
-```
-- Defines a `train` function that:
-  - Uses **GridSearchCV** to perform hyperparameter tuning on the machine learning pipeline.
-  - `cv=2`: 2-fold cross-validation is used.
-  - `n_jobs=12`: Utilizes 12 CPU cores for parallel processing.
-  - Returns the best estimator from the grid search.
-- `best_estimator` is the final trained model.
+
 
 ### 4. **Explaining the Model**
 ```python
