@@ -1,8 +1,8 @@
 Models that were considered included an XGBoost Random Forest Classifier. XGBRF Classifier was not considered because of low interpretability. Switched to RFM model which contains clearer parameters for segmentation by quantiles on customer behavior data.
 
-Models were selected on interpretability and accuracy.
+Models were selected on interpretability and accuracy. The resulting model was interpreted using SHAP.
 
-SHAP (SHapley Additive exPlanations) is a method for interpreting machine learning models by attributing each feature's contribution to a prediction. It uses concepts from game theory to fairly distribute the impact of features, showing how each one influences the final output. Positive SHAP values indicate features that increase the prediction, while negative values decrease it. SHAP provides both global and local interpretability, helping to understand overall model behavior as well as individual predictions.
+SHAP (Shapley Additive explanations) is a method for interpreting machine learning models by attributing each feature's contribution to a prediction. It uses concepts from game theory to fairly distribute the impact of features, showing how each one influences the final output. Positive SHAP values indicate features that increase the prediction, while negative values decrease it. SHAP provides both global and local interpretability, helping to understand overall model behaviour as well as individual predictions.
 
 ### 1. **Data Loading**
 ```python
