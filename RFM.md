@@ -49,7 +49,28 @@ In short, our team chose to use quantiles in RFM segmentation. The main reason f
 
 # 7. Results 
 
-After performing the RFM model on the data set, we 
+After performing the RFM model on the data set, we discovered 4 distinct segments that could allow us to effectively distinguish the customers behavior. 
+
+The followings are the customers profiling:
+
+* Loyal Customers (High Frequency and Monetary Scores)
+Profile: Behavior: These customers purchase frequently and spend significantly, but may not have made a very recent transaction.
+Value: They are steady and reliable customers who can be nurtured into Best Customers with the right engagement.
+
+* At-Risk Customers (High Frequency and Monetary, Low Recency)
+Profile: These customers were previously highly engaged, but they haven’t transacted recently.
+Value: They were once valuable but are now at risk of churning. They have to be re-engaged before they leave permanently.
+
+* New Customers (High Recency, Low Frequency and Monetary)
+Profile: These are recent customers who have made a small or one-time purchase.
+Value: They are early in their journey and represent potential growth opportunities, but are still unproven.
+
+* Hibernating Customers (Low Recency, Frequency, and Monetary Scores)
+Profile: These customers have had minimal interaction with the bank. They are close to being considered lost. 
+Value: Low current value, but it’s worth trying a reactivation strategy if banks can identify what went wrong.
+
+
+
 
 # 8. Evaluation
 ○ Evaluation of model performance against business objectives
