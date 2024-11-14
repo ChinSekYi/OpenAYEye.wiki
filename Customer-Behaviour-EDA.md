@@ -2,7 +2,7 @@ Models that were considered included an XGBoost Random Forest Classifier, not co
 
 Models were selected on interpretability and accuracy.
 
-### 2. **Data Loading**
+### 1. **Data Loading**
 ```python
 rfm = RFM(engine)
 churn = RFM_churn(rfm, churn)
@@ -17,7 +17,7 @@ y = data.get_y()
   - **RFM**, **Churn**, and **Engagement**: These are likely classes defined in the custom `dataset` module that load specific datasets using a database connection (`engine`).
   - The variables `X` and `y` are the features and target labels obtained from the `Churn` dataset.
 
-### 3. **Data Transformation**
+### 2. **Data Transformation**
 ```python
 ct = Transform(data)
 X, y = ct.get_Xy()
@@ -25,7 +25,7 @@ X, y = ct.get_Xy()
 - **Transform**: A custom transformation class from the `models` module. It takes in the dataset and transforms the data (likely preprocessing steps like scaling, encoding, or feature extraction).
 - `X` and `y` are transformed versions of the original feature and target sets.
 
-### 5. **Training the Model**
+### 3. **Training the Model**
 ```python
 def train(X, y, pipeline, parameters):
         grid_search = GridSearchCV(pipeline, parameters, cv=2, n_jobs=12, return_train_score=True, verbose=2)
@@ -40,7 +40,7 @@ _, best_estimator = train(X, y, pipeline, parameters)
   - Returns the best estimator from the grid search.
 - `best_estimator` is the final trained model.
 
-### 6. **Explaining the Model**
+### 4. **Explaining the Model**
 ```python
 best_estimator.explain(data, ct)
 shap_df = best_estimator.get_shap(X_col='yearly_income', y_col='churn', y_val='yes')
@@ -48,13 +48,18 @@ shap_df = best_estimator.get_shap(X_col='yearly_income', y_col='churn', y_val='y
 - **explain**: This method is likely part of the `best_estimator` and utilizes SHAP values to provide model interpretability, giving insights into feature importance.
 - Retrieves a DataFrame of SHAP values called `shap_df`, focusing on the relationship between `yearly_income` and `churn`.
 
-### 7. **Visualization**
+### 5. **Visualization**
 ```python
 plt.scatter(shap_df.iloc[:, -1], shap_df.iloc[:,0])
 ```
 - Plots a scatter plot of the SHAP values:
   - X-axis: likely the SHAP values for `yearly_income`.
   - Y-axis: the feature values or the corresponding churn probabilities.
+
+![2024-11-14 14 23 10](https://github.com/user-attachments/assets/ddf3587c-7ea4-44a2-b62f-dc29491c4fcb)
+
+
+
 
 ### **Summary**
 The code sets up a data science pipeline to:
