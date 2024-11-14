@@ -3,31 +3,21 @@ The customer segments given by RFM analysis are each analysed in terms of custom
 SHAP is a method for interpreting machine learning models by attributing each feature's contribution to a prediction. It uses concepts from game theory to fairly distribute the impact of features, showing how each one influences the final output. Positive SHAP values indicate features that increase the prediction, while negative values decrease it. SHAP provides both global and local interpretability, helping to understand overall model behavior as well as individual predictions.
 
 # 1. Data Loading and Preprocessing
-churn, engagement and rfm datasets were used. rfm data is used to identify the customer segments, while churn and engagement helps to provide insights on churning behavior and digital engagement. We merged engagement and rfm to obtain dataset with columns on customer segments and campaign goals and details. We merged churn and rfm to obtain dataset with columns on customer segments and whether they have exited the banks.
+`churn`, `engagement` and `rfm` datasets were used. `rfm` data is used to identify the customer segments, while `churn` and `engagement` helps to provide insights on churning behavior and digital engagement. We merged `engagement` and `rfm` to obtain dataset with columns on customer segments and campaign goals and details. We merged `churn` and `rfm` to obtain dataset with columns on customer segments and whether they have exited the banks.
 
 # 2. Data Transformation
-Categorical columns are converted into ordinal using OrdinalEncoder(), while numerical columns are scaled using the MinMaxScaler() so that these columns can be used in various Machine Learning models such as XGBRFClassifier.
+Categorical columns are converted into ordinal using `OrdinalEncoder`, while numerical columns are scaled using the `MinMaxScaler` so that these columns can be used in various Machine Learning (ML) models in `sklearn`.
 
 # 3. Models
+`CLFSwitcher` is a custom-made class that contains all possible ML models used in this project, including `XGBRFClassifier`. It contains methods including `feature_importance` and `get_shap` which are useful for identifying customer behavior.
 
-# 4. Training
+# 4. Pipeline
+`Pipe` is a custom-made class that creates a pipeline object that conducts Synthetic Minority Oversampling Technique (SMOTE) on dataset which are imbalanced and creates a `CLFSwitcher` object.
+
+# 5. Training
+`GridSearchCV` was conducted on the pipeline object.
 
 
-### 2. **Data Transformation**
-```python
-ct = Transform(data)
-X, y = ct.get_Xy()
-```
-- **Transform**: A custom transformation class from the `models` module. It takes in the dataset and transforms the data (likely preprocessing steps like scaling, encoding, or feature extraction).
-- `X` and `y` are transformed versions of the original feature and target sets.
-
-### 3. **Training the Model**
-```python
-def train(X, y, pipeline, parameters):
-        grid_search = GridSearchCV(pipeline, parameters, cv=2, n_jobs=12, return_train_score=True, verbose=2)
-        grid_search.fit(X, y)
-        return grid_search, grid_search.best_estimator_[-1]
-_, best_estimator = train(X, y, pipeline, parameters)
 ```
 - Defines a `train` function that:
   - Uses **GridSearchCV** to perform hyperparameter tuning on the machine learning pipeline.
