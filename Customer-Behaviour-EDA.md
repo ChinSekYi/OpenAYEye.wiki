@@ -23,33 +23,24 @@ CLFSwitcher class was utilized to initialize an XGBClassifier. This classifier i
 ## 6.1 Loyal Customers
 ### 6.1.1 RFM_engage
 ![image](https://github.com/user-attachments/assets/925c6feb-97c8-4c67-b1b6-85e6a4538fa3)
+### 6.1.1 RFM_churn
 
 
 ## 6.2 At Risk Customers
+### 6.2.1 RFM_engage
+![image](https://github.com/user-attachments/assets/fc0cf706-b88c-48bb-bdf2-70828ca2d80d)
+### 6.2.2 RFM_churn
 
 ## 6.3 New Customers
+### 6.3.1 RFM_engage
+![image](https://github.com/user-attachments/assets/9cc3d647-bc4c-4776-b552-24f690b8128c)
+### 6.3.2 RFM_churn
 
 ## 6.4 Hibernating Customers
+### 6.4.1 RFM_engage
+![image](https://github.com/user-attachments/assets/75823b2b-ddb1-4b7d-bdac-b61ed064df99)
+### 6.4.2 RFM_churn
 
-
-
-
-
-### 5. **Visualization of Trends**
-- Plots a scatter plot of the SHAP values:
-
-
-![2024-11-14 14 23 10](https://github.com/user-attachments/assets/ddf3587c-7ea4-44a2-b62f-dc29491c4fcb)
-
-The observed trend on customer income is that customers with lower incomes tend to have a higher likelihood of churning.
-
-![2024-11-14 14 48 42](https://github.com/user-attachments/assets/4b58db78-88d7-4f0a-87ab-2972d344f962)
-
-The observed trend on customer debt is that customers with higher debt tend to have a higher likelihood of churning.
-![2024-11-14 15 23 44](https://github.com/user-attachments/assets/ea7d1795-542a-49d6-96ad-20708579f7f6)
-![2024-11-14 15 24 03](https://github.com/user-attachments/assets/570d012c-d282-4ecc-9f0c-60cfb17bb0ea)
-![2024-11-14 15 24 17](https://github.com/user-attachments/assets/d0ef114f-6080-4ece-bdce-31d83c8c8d07)
-![2024-11-14 15 24 07](https://github.com/user-attachments/assets/27b19878-d84d-4485-8324-eab67f593f11)
 
 
 
