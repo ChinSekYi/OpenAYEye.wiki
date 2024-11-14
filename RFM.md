@@ -37,6 +37,14 @@ Each of its components reflects a key aspect of customer behavior:
     * The result is measured in days, which represents the number of days since the customer's last transaction.
     * This recency value is then converted into a recency score by categorizing it into five quantiles, with labels [5, 4, 3, 2, 1] (where a lower score represents longer time since last purchase).
 
+* Frequency:
+    * Calculated as the count of unique transaction dates (nunique) for each customer, representing how often a customer has made transactions.
+    * The frequency values are also converted into a frequency score by ranking them into five quantiles and labeling them [1, 2, 3, 4, 5] (where a higher score represents higher transaction frequency).
+
+* Monetary:
+    * Calculated as the total transaction amount (sum) for each customer, representing the total amount spent.
+    * These values are then categorized into a monetary score using five quantiles, labeled [1, 2, 3, 4, 5] (where a higher score means higher spending).
+
 
 
 
