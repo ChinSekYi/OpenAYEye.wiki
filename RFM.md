@@ -20,6 +20,8 @@ Each of its components reflects a key aspect of customer behavior:
 
 # 3. Data Preparation
 ○ Data sources and collection methods
+
+
 ○ Data dictionary
 ○ Initial data exploration findings
 ○ Data quality assessment
