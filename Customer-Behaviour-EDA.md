@@ -1,21 +1,17 @@
 The customer segments given by RFM analysis are each analysed in terms of customer engagement and churn, with the resulting models interpreted using Shapley Additive explanations (SHAP).
 
-SHAP is a method for interpreting machine learning models by attributing each feature's contribution to a prediction. It uses concepts from game theory to fairly distribute the impact of features, showing how each one influences the final output. Positive SHAP values indicate features that increase the prediction, while negative values decrease it. SHAP provides both global and local interpretability, helping to understand overall model behaviour as well as individual predictions.
+SHAP is a method for interpreting machine learning models by attributing each feature's contribution to a prediction. It uses concepts from game theory to fairly distribute the impact of features, showing how each one influences the final output. Positive SHAP values indicate features that increase the prediction, while negative values decrease it. SHAP provides both global and local interpretability, helping to understand overall model behavior as well as individual predictions.
 
-### 1. **Data Loading**
-```python
-rfm = RFM(engine)
-churn = RFM_churn(rfm, churn)
-engage = Engagement(engine)
+# 1. Data Loading and Preprocessing
+churn, engagement and rfm datasets were used. rfm data is used to identify the customer segments, while churn and engagement helps to provide insights on churning behavior and digital engagement. We merged engagement and rfm to obtain dataset with columns on customer segments and campaign goals and details. We merged churn and rfm to obtain dataset with columns on customer segments and whether they have exited the banks.
 
-churn = Churn(engine)
-data = churn
-X = data.get_X()
-y = data.get_y()
-```
-- Initializes and loads data using custom classes:
-  - **RFM**, **Churn**, and **Engagement**: These are likely classes defined in the custom `dataset` module that load specific datasets using a database connection (`engine`).
-  - The variables `X` and `y` are the features and target labels obtained from the `Churn` dataset.
+# 2. Data Transformation
+Categorical columns are converted into ordinal using OrdinalEncoder(), while numerical columns are scaled using the MinMaxScaler() so that these columns can be used in various Machine Learning models such as XGBRFClassifier.
+
+# 3. Models
+
+# 4. Training
+
 
 ### 2. **Data Transformation**
 ```python
