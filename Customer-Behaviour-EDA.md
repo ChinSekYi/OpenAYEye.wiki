@@ -1,6 +1,4 @@
-Models that were considered included an XGBoost Random Forest Classifier. XGBRF Classifier was not considered because of low interpretability. Switched to RFM model which contains clearer parameters for segmentation by quantiles on customer behavior data.
-
-Models were selected on interpretability and accuracy. The resulting model was interpreted using SHAP.
+The customer segments given by RFM analysis are each analysed in terms of customer engagement and churn, with the resulting models interpreted using SHAP.
 
 SHAP (Shapley Additive explanations) is a method for interpreting machine learning models by attributing each feature's contribution to a prediction. It uses concepts from game theory to fairly distribute the impact of features, showing how each one influences the final output. Positive SHAP values indicate features that increase the prediction, while negative values decrease it. SHAP provides both global and local interpretability, helping to understand overall model behaviour as well as individual predictions.
 
@@ -62,6 +60,15 @@ The observed trend on customer income is that customers with lower incomes tend 
 ![2024-11-14 14 48 42](https://github.com/user-attachments/assets/4b58db78-88d7-4f0a-87ab-2972d344f962)
 
 The observed trend on customer debt is that customers with higher debt tend to have a higher likelihood of churning.
+![2024-11-14 15 23 44](https://github.com/user-attachments/assets/ea7d1795-542a-49d6-96ad-20708579f7f6)
+![2024-11-14 15 24 03](https://github.com/user-attachments/assets/570d012c-d282-4ecc-9f0c-60cfb17bb0ea)
+![2024-11-14 15 24 17](https://github.com/user-attachments/assets/d0ef114f-6080-4ece-bdce-31d83c8c8d07)
+![2024-11-14 15 24 07](https://github.com/user-attachments/assets/27b19878-d84d-4485-8324-eab67f593f11)
+
+
+
+
 
 ### 6. **Opportunities for Targeted Marketing**
 - Target customers with lower income levels with more marketing campaigns and incentivise them with higher loans to reduce the likelihood of them churning.
+- 
