@@ -49,7 +49,7 @@ In short, our team chose to use quantiles in RFM segmentation. The main reason f
 
 # 7. Results 
 
-
+After performing the RFM model on the data set, we 
 
 # 8. Evaluation
 ○ Evaluation of model performance against business objectives
