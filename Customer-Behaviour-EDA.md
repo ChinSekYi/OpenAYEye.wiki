@@ -64,7 +64,7 @@ The observed trend on customer income is that customers with lower incomes tend 
 The observed trend on customer debt is that customers with higher debt tend to have a higher likelihood of churning.
 
 ### 6. **Opportunities for Targeted Marketing**
-Target customers with lower income levels with more marketing campaigns and incentivise them with higher loans to reduce the likelihood of them churning.
+- Target customers with lower income levels with more marketing campaigns and incentivise them with higher loans to reduce the likelihood of them churning.
 - 
 
 ### **Summary**
