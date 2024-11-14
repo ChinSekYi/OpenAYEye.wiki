@@ -1,6 +1,6 @@
-The customer segments given by RFM analysis are each analysed in terms of customer engagement and churn, with the resulting models interpreted using SHAP.
+The customer segments given by RFM analysis are each analysed in terms of customer engagement and churn, with the resulting models interpreted using Shapley Additive explanations (SHAP).
 
-SHAP (Shapley Additive explanations) is a method for interpreting machine learning models by attributing each feature's contribution to a prediction. It uses concepts from game theory to fairly distribute the impact of features, showing how each one influences the final output. Positive SHAP values indicate features that increase the prediction, while negative values decrease it. SHAP provides both global and local interpretability, helping to understand overall model behaviour as well as individual predictions.
+SHAP is a method for interpreting machine learning models by attributing each feature's contribution to a prediction. It uses concepts from game theory to fairly distribute the impact of features, showing how each one influences the final output. Positive SHAP values indicate features that increase the prediction, while negative values decrease it. SHAP provides both global and local interpretability, helping to understand overall model behaviour as well as individual predictions.
 
 ### 1. **Data Loading**
 ```python
