@@ -50,10 +50,7 @@ shap_df = best_estimator.get_shap(X_col='yearly_income', y_col='churn', y_val='y
 - **explain**: This method is likely part of the `best_estimator` and utilizes SHAP values to provide model interpretability, giving insights into feature importance.
 - Retrieves a DataFrame of SHAP values called `shap_df`, focusing on the relationship between `yearly_income` and `churn`.
 
-### 5. **Visualization**
-```python
-plt.scatter(shap_df.iloc[:, -1], shap_df.iloc[:,0])
-```
+### 5. **Visualization of Trends**
 - Plots a scatter plot of the SHAP values:
   - X-axis: likely the SHAP values for `yearly_income`.
   - Y-axis: the feature values or the corresponding churn probabilities.
@@ -62,6 +59,13 @@ plt.scatter(shap_df.iloc[:, -1], shap_df.iloc[:,0])
 
 The observed trend on customer income is that customers with lower incomes tend to have a higher likelihood of churning.
 
+![2024-11-14 14 48 42](https://github.com/user-attachments/assets/4b58db78-88d7-4f0a-87ab-2972d344f962)
+
+The observed trend on customer debt is that customers with higher debt tend to have a higher likelihood of churning.
+
+### 6. **Opportunities for Targeted Marketing**
+Target customers with lower income levels with more marketing campaigns and incentivise them with higher loans to reduce the likelihood of them churning.
+- 
 
 ### **Summary**
 The code sets up a data science pipeline to:
