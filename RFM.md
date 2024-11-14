@@ -1,6 +1,13 @@
 # 1. Purpose
 
+
 # 2. Key Concepts and Terminology
+1. Recency
+Recency is a quantile from 1 to 5 that measures the difference between a customer's last transaction date and the current date.
+2. Frequency
+Frequency is a quantile from 1 to 5 that measures how often a customer makes a transaction.
+3. Monetary
+Monetary is a quantile from 1 to 5 that measures the amount of money involved in each transaction.
 
 # 3. Data Understanding
 ○ Data sources and collection methods
