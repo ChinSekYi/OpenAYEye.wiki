@@ -20,7 +20,7 @@ Each of its components reflects a key aspect of customer behavior:
 
 # 3. Data Preparation
 ○ Data sources and collection methods
-
+From the main data source (Refer to section 2), we pulled out the user and transaction tables. 
 
 ○ Data dictionary
 ○ Initial data exploration findings
