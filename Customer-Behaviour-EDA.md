@@ -65,11 +65,3 @@ The observed trend on customer debt is that customers with higher debt tend to h
 
 ### 6. **Opportunities for Targeted Marketing**
 - Target customers with lower income levels with more marketing campaigns and incentivise them with higher loans to reduce the likelihood of them churning.
-- 
-
-### **Summary**
-The code sets up a data science pipeline to:
-1. Load and preprocess customer data related to churn prediction.
-2. Train a machine learning model using hyperparameter tuning with `GridSearchCV`.
-3. Use SHAP values to explain the impact of features (e.g., `yearly_income`) on customer churn.
-4. Visualize the relationship using a scatter plot.
