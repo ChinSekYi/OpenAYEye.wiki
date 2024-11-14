@@ -3,20 +3,18 @@ The RFM (Recency, Frequency, Monetary) model is used in customer segmentation to
 
 # 2. Justification of the choice of model
 
-RFM model has been widely applied in many practical areas in a long history, particularly in direct marketing. RFM is very valuable in predicting response and can boost a company’s profits in a short term, and it is a long-familiar method to measure the strength of customer relationship as RFM can effectively identify valuable customers. (Hadi Roshan & Masoumeh Afsharinezhad, 2017) 
+RFM model has been widely applied in many practical areas in a long history, particularly in direct marketing. RFM is very valuable in predicting response and can boost a company’s profits in a short term, and it is a long-familiar method to measure the strength of customer relationship as RFM can effectively identify valuable customers (Hadi Roshan & Masoumeh Afsharinezhad, 2017). 
 
-RFM analysis helps to identify which customers to invest in, which to nurture, and which are less critical to business results. Unlike demographic or psychographic segmentation, RFM analysis categorizes customers by purchase behavior, focusing on how they shop rather than who they are. This makes it a more actionable approach for sales-driven strategies.
+RFM analysis helps to identify which customers to invest in, which to nurture, and which are less critical to business results. Unlike demographic or psychographic segmentation, RFM analysis categorizes customers by purchase behavior, focusing on how they shop rather than who they are. This makes it a more actionable approach for sales-driven strategies (Pushpa Makhija, 2024).
 
 
-# 2. Key Concepts and Terminology
-1. Recency is a quantile from 1 to 5 that measures the difference between a customer's last transaction date and the current date.
+# 2. Key Components
 
-* We calculated the difference between the most recent transaction date and the last transaction date for each customer.
-* The result is measured in days, which represents the number of days since the customer's last transaction.
-* This recency value is then converted into a recency score by categorizing it into five quantiles, with labels [5, 4, 3, 2, 1] (where a lower score represents longer time since last purchase).
+Each of its components reflects a key aspect of customer behavior:
 
-2. Frequency is a quantile from 1 to 5 that measures how often a customer makes a transaction.
-3. Monetary is a quantile from 1 to 5 that measures the amount of money involved in each transaction.
+* Recency: How recently a customer has made a purchase. Indicates engagement and potential interest. Customers who have purchased recently are more likely to respond to marketing efforts and promotions.
+* Frequency: How often a customer makes a purchase. Measures loyalty and ongoing engagement. Frequent buyers have greater attachment to the business and can be targeted with loyalty programs or special offers.
+* Monetary Value: How much a customer spends. Reflects customer value and profitability. High spenders are valuable for driving revenue and can be rewarded with exclusive perks.
 
 
 
@@ -33,7 +31,16 @@ RFM analysis helps to identify which customers to invest in, which to nurture, a
 ○ Final dataset structure
 
 # 5. Modeling
-○ Modeling techniques considered
+○ Quantifying of Key metrics:
+* Recency:
+    * We calculated the difference between the most recent transaction date and the last transaction date for each customer. 
+    * The result is measured in days, which represents the number of days since the customer's last transaction.
+    * This recency value is then converted into a recency score by categorizing it into five quantiles, with labels [5, 4, 3, 2, 1] (where a lower score represents longer time since last purchase).
+
+
+
+
+
 ○ Model selection criteria
 ○ Detailed description of the chosen model(s)
 ○ Model performance metrics and interpretation
