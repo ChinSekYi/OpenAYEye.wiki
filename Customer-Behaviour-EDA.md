@@ -24,28 +24,27 @@ CLFSwitcher class was utilized to initialize an XGBClassifier. This classifier i
 ### 6.1.1 RFM_engage
 ![image](https://github.com/user-attachments/assets/925c6feb-97c8-4c67-b1b6-85e6a4538fa3)
 ### 6.1.1 RFM_churn
+![image](https://github.com/user-attachments/assets/5d44b3a5-0dfe-497a-af7c-85d8b7f45288)
 
 
 ## 6.2 At Risk Customers
 ### 6.2.1 RFM_engage
 ![image](https://github.com/user-attachments/assets/fc0cf706-b88c-48bb-bdf2-70828ca2d80d)
 ### 6.2.2 RFM_churn
+![image](https://github.com/user-attachments/assets/836da5ec-43ef-41a1-8388-09ff4c3fe5bc)
+
 
 ## 6.3 New Customers
 ### 6.3.1 RFM_engage
 ![image](https://github.com/user-attachments/assets/9cc3d647-bc4c-4776-b552-24f690b8128c)
 ### 6.3.2 RFM_churn
+![image](https://github.com/user-attachments/assets/8afa8bcb-8000-4159-b221-025f8f3ba9b8)
 
 ## 6.4 Hibernating Customers
 ### 6.4.1 RFM_engage
 ![image](https://github.com/user-attachments/assets/75823b2b-ddb1-4b7d-bdac-b61ed064df99)
 ### 6.4.2 RFM_churn
+![image](https://github.com/user-attachments/assets/86694161-b4b6-4994-9d7a-27ff52cca7ec)
 
 
-
-
-
-
-### 6. **Opportunities for Targeted Marketing**
-- Target customers with lower income levels with more marketing campaigns and incentivise them with higher loans to reduce the likelihood of them churning.
-- 
+# 7. Opportunities for Targeted Marketing
