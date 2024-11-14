@@ -1,4 +1,4 @@
-The customer segments given by RFM analysis are each analysed in terms of customer engagement and churn, with the resulting models interpreted using Shapley Additive explanations (SHAP).
+The customer segments given by RFM analysis are each analyzed in terms of customer engagement and churn, with the resulting models interpreted using Shapley Additive explanations (SHAP).
 
 SHAP is a method for interpreting machine learning models by attributing each feature's contribution to a prediction. It uses concepts from game theory to fairly distribute the impact of features, showing how each one influences the final output. Positive SHAP values indicate features that increase the prediction, while negative values decrease it. SHAP provides both global and local interpretability, helping to understand overall model behavior as well as individual predictions.
 
@@ -18,22 +18,26 @@ Categorical columns are converted into ordinal using `OrdinalEncoder`, while num
 CLFSwitcher class was utilized to initialize an XGBClassifier. This classifier is then passed into a pipeline object, which is then optimized using GridSearchCV. Training was done on both RFM_engage and RFM_churn to obtain two models and return the results into a dictionary.
 
 # 6. Evaluation
+`explain` is a method used to retrieve shap values and selected feature in a `Dataframe` for analysis.
+
+## 6.1 Loyal Customers
+### 6.1.1 RFM_engage
+![image](https://github.com/user-attachments/assets/925c6feb-97c8-4c67-b1b6-85e6a4538fa3)
+
+
+## 6.2 At Risk Customers
+
+## 6.3 New Customers
+
+## 6.4 Hibernating Customers
 
 
 
 
-### 4. **Explaining the Model**
-```python
-best_estimator.explain(data, ct)
-shap_df = best_estimator.get_shap(X_col='yearly_income', y_col='churn', y_val='yes')
-```
-- **explain**: This method is likely part of the `best_estimator` and utilizes SHAP values to provide model interpretability, giving insights into feature importance.
-- Retrieves a DataFrame of SHAP values called `shap_df`, focusing on the relationship between `yearly_income` and `churn`.
 
 ### 5. **Visualization of Trends**
 - Plots a scatter plot of the SHAP values:
-  - X-axis: likely the SHAP values for `yearly_income`.
-  - Y-axis: the feature values or the corresponding churn probabilities.
+
 
 ![2024-11-14 14 23 10](https://github.com/user-attachments/assets/ddf3587c-7ea4-44a2-b62f-dc29491c4fcb)
 
