@@ -45,15 +45,13 @@ Each of its components reflects a key aspect of customer behavior:
     * Calculated as the total transaction amount (sum) for each customer, representing the total amount spent.
     * These values are then categorized into a monetary score using five quantiles, labeled [1, 2, 3, 4, 5] (where a higher score means higher spending).
 
+In short, our team chose to use quantiles in RFM segmentation. The main reason for choosing quantiles is because it allows for a standardized way to assign scores relative to other customers, making it easier to compare customers within each RFM category (recency, frequency, and monetary). This helps identify the top and bottom performers in each segment, regardless of absolute values, which might vary significantly across industries or customer bases. Furthermore, they are robust to skewness, as they split data into equal parts based on ranks rather than actual values, ensuring balanced segmentation.
+
+# 7. Results 
 
 
 
-
-○ Model selection criteria
-○ Detailed description of the chosen model(s)
-○ Model performance metrics and interpretation
-
-# 6. Evaluation
+# 8. Evaluation
 ○ Evaluation of model performance against business objectives
 ○ Limitations of the current approach
 ○ Suggestions for model improvements
