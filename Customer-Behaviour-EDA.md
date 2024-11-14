@@ -48,3 +48,4 @@ CLFSwitcher class was utilized to initialize an XGBClassifier. This classifier i
 
 
 # 7. Opportunities for Targeted Marketing
+From the RFM_engage plots, we noticed that 
