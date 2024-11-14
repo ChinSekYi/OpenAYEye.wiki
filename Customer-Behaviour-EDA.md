@@ -2,6 +2,8 @@ Models that were considered included an XGBoost Random Forest Classifier. XGBRF 
 
 Models were selected on interpretability and accuracy.
 
+SHAP (SHapley Additive exPlanations) is a method for interpreting machine learning models by attributing each feature's contribution to a prediction. It uses concepts from game theory to fairly distribute the impact of features, showing how each one influences the final output. Positive SHAP values indicate features that increase the prediction, while negative values decrease it. SHAP provides both global and local interpretability, helping to understand overall model behavior as well as individual predictions.
+
 ### 1. **Data Loading**
 ```python
 rfm = RFM(engine)
@@ -67,5 +69,3 @@ The code sets up a data science pipeline to:
 2. Train a machine learning model using hyperparameter tuning with `GridSearchCV`.
 3. Use SHAP values to explain the impact of features (e.g., `yearly_income`) on customer churn.
 4. Visualize the relationship using a scatter plot.
-
-SHAP (SHapley Additive exPlanations) is a method for interpreting machine learning models by attributing each feature's contribution to a prediction. It uses concepts from game theory to fairly distribute the impact of features, showing how each one influences the final output. Positive SHAP values indicate features that increase the prediction, while negative values decrease it. SHAP provides both global and local interpretability, helping to understand overall model behavior as well as individual predictions.
