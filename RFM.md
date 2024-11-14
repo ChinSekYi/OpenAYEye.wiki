@@ -1,4 +1,5 @@
 # 1. Purpose
+The RFM (Recency, Frequency, Monetary) model is used in customer segmentation to analyze and categorize customers based on their purchasing behavior.
 
 
 # 2. Key Concepts and Terminology
