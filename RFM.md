@@ -16,7 +16,9 @@ RFM analysis helps to identify which customers to invest in, which to nurture, a
 2. Frequency is a quantile from 1 to 5 that measures how often a customer makes a transaction.
 3. Monetary is a quantile from 1 to 5 that measures the amount of money involved in each transaction.
 
-# 3. Data Understanding
+
+
+# 3. Data Preparation
 ○ Data sources and collection methods
 ○ Data dictionary
 ○ Initial data exploration findings
