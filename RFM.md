@@ -1,8 +1,8 @@
 ## Table of Contents
 1. [Purpose](#1-purpose)
 2. [Justification of the choice of model](#2-justification-of-the-choice-of-model)
-3. [Models](#3-models)
-4. [Pipeline](#4-pipeline)
+3. [Key Components](#2-key-components)
+4. [Data Preparation](#3-preparation)
 5. [Training](#5-training)
 6. [Evaluation](#6-evaluation)
    - [Loyal Customers](#61-loyal-customers)
