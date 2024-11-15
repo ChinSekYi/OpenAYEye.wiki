@@ -76,6 +76,7 @@ The last 5 rows of dataset:
 Categorical Columns:
 * gender: there are 5095 Female and 4901 Male.
 * num_credit_cards: most customers have 3 credit_cards, less customers have 9 credit_cards.
+
 |   num_credit_cards |   count |
 |-------------------:|--------:|
 |                  3 |    2417 |
