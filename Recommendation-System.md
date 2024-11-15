@@ -1,7 +1,7 @@
 ## Table of Contents
 
 1. [Specific Purpose](#1-purpose)
-2. [Key Concepts and Terminology](#2-Key-Concepts-and-Terminology)
+2. [Answering the real time challenge](#2-answering-the-real-time-challenge)
 3. [Data Source](#3-Data-Source)
    - [3.1 Data Understanding](#31-data-understanding)
    - [3.2 Data Dictionary](#32-data-dictionary)
@@ -16,6 +16,8 @@
    - [5.3 Detailed description of chosen model](#53-detailed-description-of-chosen-model)
    - [5.4 Model Optimisation](#54-model-optimisation)
    - [5.5 Model performance metrics and interpretation](#55-model-performance-metrics-and-interpretation)
+   - [5.6 Model performance report](#56-model-performance-report)
+
 6. [Evaluation](#6-evaluation)
    - [6.1 Evaluation of model to meet business objectives](#61-evaluation-of-model-to-meet-business-objectives)
    - [6.2 Limitations of current approach](#62-limitations-of-current-approach)
@@ -411,6 +413,115 @@ max_iter: Sets the maximum number of attempts the model can make to find the sol
 These hyperparameters can be tuned using methods like grid search or randomized search to find the best configuration for the model.  
 
    In addition to these settings, we can adjust the threshold that determines if the model predicts a customer will buy a product or not. This helps improve the results. During training, it's important for the model to give a clear "yes" or "no" answer so it can be judged as either correct or wrong. Changing the threshold affects the model's performance, with some thresholds improving certain metrics while others make them worse. We can plot these changes to find the best balance between accuracy and the chosen metric.
+
+# 5.6 Model performance report
+
+There are 3 scenarios that we tested our model on: A normal scenario where nothing is happening, Covid-19 pandemic, and finally a situation in which a meteor hit the North of Spain
+The explanation and justification of the scenarios can be found [here](#2-answering-the-real-time-challenge)
+The threshold for logistic regression is chosen by referring to the graph and choosing the threshold with a good balance of the business focused metric (either recall or specificity) and general performance (accuracy). Other thresholds can be chosen for a different combination of results.
+
+# Normal scenario
+
+![image](https://github.com/user-attachments/assets/1ae95288-2f2b-4550-8392-9179177622ea)
+Best parameters for fixed_deposits: {'penalty': 'l2', 'C': 0.001}
+Confusion Matrix for fixed_deposits at threshold 0.50:
+[[15719  1706]
+ [   77   354]]
+Recall for fixed_deposits at threshold 0.50: 0.8213
+Accuracy for fixed_deposits at threshold 0.50: 0.9001
+
+![image](https://github.com/user-attachments/assets/f48c3121-09bd-49e5-acdf-a4eec3848d5f)
+Best parameters for loan: {'penalty': 'l1', 'C': 0.001}
+Confusion Matrix for loan at threshold 0.50:
+[[14099  3730]
+ [    3    24]]
+Recall for loan at threshold 0.50: 0.8889
+Accuracy for loan at threshold 0.50: 0.7909
+
+![image](https://github.com/user-attachments/assets/cb2dcd56-693a-4c09-95fc-75014b3b243f)
+Best parameters for credit_card_debit_card: {'penalty': 'l1', 'C': 0.001}
+Confusion Matrix for credit_card_debit_card at threshold 0.50:
+[[11201  4776]
+ [   64  1815]]
+Recall for credit_card_debit_card at threshold 0.50: 0.9659
+Accuracy for credit_card_debit_card at threshold 0.50: 0.7289
+
+![image](https://github.com/user-attachments/assets/44ee5788-0930-46dd-ab4d-fa46e72284b0)
+Best parameters for account: {'penalty': 'l2', 'C': 10}
+Confusion Matrix for account at threshold 0.80:
+[[  156   107]
+ [ 3902 13691]]
+Specificity for account at threshold 0.80: 0.5932
+Accuracy for account at threshold 0.80: 0.7755
+
+# Covid
+
+![image](https://github.com/user-attachments/assets/2bed5617-aa70-40ce-96c7-affe2af630d0)
+Best parameters for fixed_deposits: {'penalty': 'l2', 'C': 0.001}
+Confusion Matrix for fixed_deposits at threshold 0.50:
+[[15763  1723]
+ [   61   325]]
+Recall for fixed_deposits at threshold 0.50: 0.8420
+Accuracy for fixed_deposits at threshold 0.50: 0.9002
+
+![image](https://github.com/user-attachments/assets/3f6b3e78-04f7-4aed-9e8e-3a4e0922799a)
+Best parameters for loan: {'penalty': 'l1', 'C': 0.001}
+Confusion Matrix for loan at threshold 0.50:
+[[14162  3670]
+ [    3    37]]
+Recall for loan at threshold 0.50: 0.9250
+Accuracy for loan at threshold 0.50: 0.7945
+
+![image](https://github.com/user-attachments/assets/a7b41f39-1245-44fc-9dfb-fc23703c1fe8)
+Best parameters for credit_card_debit_card: {'penalty': 'l1', 'C': 0.001}
+Confusion Matrix for credit_card_debit_card at threshold 0.50:
+[[11185  4847]
+ [   60  1780]]
+Recall for credit_card_debit_card at threshold 0.50: 0.9674
+Accuracy for credit_card_debit_card at threshold 0.50: 0.7254
+
+![image](https://github.com/user-attachments/assets/ea6214db-857a-4b7e-b73e-8aa81df666fb)
+Best parameters for account: {'penalty': 'l1', 'C': 1}
+Confusion Matrix for account at threshold 0.80:
+[[  160   106]
+ [ 4068 13538]]
+Specificity for account at threshold 0.80: 0.6015
+Accuracy for account at threshold 0.80: 0.7665
+
+
+# Meteor
+
+![image](https://github.com/user-attachments/assets/d4e0bf03-86f6-4282-8206-565c756872ef)
+Best parameters for fixed_deposits: {'penalty': 'l2', 'C': 0.001}
+Confusion Matrix for fixed_deposits at threshold 0.50:
+[[15758  1728]
+ [   61   325]]
+Recall for fixed_deposits at threshold 0.50: 0.8420
+Accuracy for fixed_deposits at threshold 0.50: 0.8999
+
+![image](https://github.com/user-attachments/assets/97f12bad-aa4e-4e1a-b282-c50b98f591fd)
+Best parameters for loan: {'penalty': 'l1', 'C': 0.001}
+Confusion Matrix for loan at threshold 0.50:
+[[14162  3670]
+ [    3    37]]
+Recall for loan at threshold 0.50: 0.9250
+Accuracy for loan at threshold 0.50: 0.7945
+
+![image](https://github.com/user-attachments/assets/7b6e297f-26db-4ab3-bba4-685dca03acce)
+Best parameters for credit_card_debit_card: {'penalty': 'l1', 'C': 0.001}
+Confusion Matrix for credit_card_debit_card at threshold 0.50:
+[[11185  4847]
+ [   60  1780]]
+Recall for credit_card_debit_card at threshold 0.50: 0.9674
+Accuracy for credit_card_debit_card at threshold 0.50: 0.7254
+
+![image](https://github.com/user-attachments/assets/99d67cb5-b23f-498c-983f-7031fbcf2ea9)
+Best parameters for account: {'penalty': 'l1', 'C': 1}
+Confusion Matrix for account at threshold 0.80:
+[[  158   108]
+ [ 4059 13547]]
+Specificity for account at threshold 0.80: 0.5940
+Accuracy for account at threshold 0.80: 0.7668
 
 
 # 6. Evaluation
