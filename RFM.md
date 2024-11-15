@@ -195,10 +195,10 @@ query_string = '''SELECT u.*, t.amount, t.date
             WHERE u.customer_id = t.customer_id; '''
 with engine.connect() as db:
     query_string = sqlalchemy.text(query_string)
-    fetched = pd.DataFrame(db.execute(query_string).fetchall())
+    fetched = pd.DataFrame(db.execute(query_string).fetchall()) # results from query is inside fetched
     db.close()
 ```
-`sqlalchemy` is the Python SQL toolkit and Object Relational Mapper that gives application developers the full power and flexibility of SQL. Firstly, we import relevant functions from `sqlalchemy`. Initialize a connection engine using the connection string defined by `SQLALCHEMY_DATABASE_URL`. This string specifies the database type. Following that, we selected all columns from `users` table, `amount` and `date` from `transactions` table.
+`sqlalchemy` is the Python SQL toolkit and Object Relational Mapper that gives application developers the full power and flexibility of SQL. Firstly, we import relevant functions from `sqlalchemy`. Initialize a connection engine using the connection string defined by `SQLALCHEMY_DATABASE_URL`. This string specifies the database type. Following that, we selected all columns from `users` table, `amount` and `date` from `transactions` table and the results will be in `fetched`.
 
 4.4 Final dataset structure
 The first 5 rows of the RFM dataset:
