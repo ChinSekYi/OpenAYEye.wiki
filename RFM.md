@@ -14,12 +14,15 @@
 7. [Evaluation](#7-evaluation)
    - [Limitations of the current approach](#71-limiations-of-the-current-approach)
    - [Suggestions for model improvements](#72-suggestions-for-model-improvements)
+<br>
 
 # 1. Purpose
 The **RFM** (Recency, Frequency, Monetary) model is used in customer segmentation to analyze and categorize customers based on their purchasing behavior.
+<br>
 
 # 2. Model Selected and Key Features
 ## 2.1 Justification of the choice of model
+
 
 RFM model has been widely applied in many practical areas in a long history, particularly in direct marketing. RFM is very valuable in predicting response and can boost a company’s profits in a short term, and it is a long-familiar method to measure the strength of customer relationship as RFM can effectively identify valuable customers (Hadi Roshan & Masoumeh Afsharinezhad, 2017). 
 
@@ -34,7 +37,7 @@ Each of its components reflects a key aspect of customer behavior:
 * **Frequency**: How often a customer makes a purchase. Measures loyalty and ongoing engagement. Frequent buyers have greater attachment to the business and can be targeted with loyalty programs or special offers.
 * **Monetary Value**: How much a customer spends. Reflects customer value and profitability. High spenders are valuable for driving revenue and can be rewarded with exclusive perks.
 
-
+<br>
 
 # 3. Data Preparation
 ## 3.1 Data sources and collection methods
@@ -169,7 +172,7 @@ rfm.df['customer_id'].nunique() == len(rfm.df) # False
 rfm.df.duplicated().sum() # 0
 ```
 * There are no duplicated rows.
-
+<br>
 # 4. Data Understanding
 4.1 Data cleaning processes
 * `apartment` column is dropped due to large number of missing values.
@@ -217,7 +220,7 @@ The last 5 rows of the RFM dataset:
 | 1565 |          1340 |    52 | Female   |           36472 |        80469 |          0 |       0 |         1 |      0 | Hibernating   |
 
 
-
+<br>
 # 5. Modeling
 5.1 Quantifying of Key metrics:
 * **Recency**:
@@ -234,7 +237,7 @@ The last 5 rows of the RFM dataset:
     * These values are then categorized into a monetary score using five quantiles, labeled [1, 2, 3, 4, 5] (where a higher score means higher spending).
 
 In short, our team chose to use quantiles in RFM segmentation. The main reason for choosing quantiles is because it allows for a standardized way to assign scores relative to other customers, making it easier to compare customers within each RFM category (recency, frequency, and monetary). This helps identify the top and bottom performers in each segment, regardless of absolute values, which might vary significantly across industries or customer bases. Furthermore, they are robust to skewness, as they split data into equal parts based on ranks rather than actual values, ensuring balanced segmentation.
-
+<br>
 # 6. Results 
 
 After performing the RFM model on the data set, we discovered 4 distinct segments that could allow us to effectively distinguish the customers behavior. 
@@ -257,7 +260,7 @@ Value: They are early in their journey and represent potential growth opportunit
 Profile: These customers have had minimal interaction with the bank. They are close to being considered lost. 
 Value: Low current value, but it’s worth trying a reactivation strategy if banks can identify what went wrong.
 
-
+<br>
 
 
 # 7. Evaluation
