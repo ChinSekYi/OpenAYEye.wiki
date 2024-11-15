@@ -2,7 +2,7 @@
 
 1. [Specific Purpose](#1-purpose)
 2. [Answering the real time challenge](#2-answering-the-real-time-challenge)
-3. [Data Source](#3-Data-Source)
+3. [Data Source specifically for recommendation system](#3-Data-Source)
    - [3.1 Data Understanding](#31-data-understanding)
    - [3.2 Data Dictionary](#32-data-dictionary)
    - [3.3 Data Exploration](#33-data-exploration)
