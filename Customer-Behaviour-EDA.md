@@ -1,6 +1,16 @@
+## Table of Contents
+
+1. [Data Loading and Preprocessing](#prioritized-list-of-recommendations)
+2. [Data Transformation](#Implementation-roadmap)
+3. [Models](#expected-impact-of-each-recommendation)
+4. [Pipeline](#pipeline)
+5. [Training](#training)
+6. [Evaluation](#evaluation)
+7. [Opportunities for Targeted Marketing](#opportunities)
+
 The customer segments given by RFM analysis are each analyzed in terms of customer engagement and churn, with the resulting models interpreted using **Shapley Additive explanations (SHAP)**.
 
-From the `RFM` model, there are 4 segments, which are Loyal Customers, At-risk Customers, New Customers and Hibernating customers. We want to investigate how customer behaviors and preferences vary across different segments. To achieve this objective, we used SHAP, which is a method for interpreting machine learning models by attributing each feature's contribution to a prediction. It uses concepts from game theory to fairly distribute the impact of features, showing how each one influences the final output. Positive SHAP values indicate features that increase the prediction, while negative values decrease it. SHAP provides both global and local interpretability, helping to understand overall model behavior as well as individual predictions. SHAP is then conducted on merged dataset which contains customer segment, campaign and churn details.
+From the `RFM` model, there are 4 segments, which are **Loyal Customers**, **At-risk Customers**, **New Customers** and **Hibernating** customers. We want to investigate how customer behaviors and preferences vary across different segments. To achieve this objective, we used SHAP, which is a method for interpreting machine learning models by attributing each feature's contribution to a prediction. It uses concepts from game theory to fairly distribute the impact of features, showing how each one influences the final output. Positive SHAP values indicate features that increase the prediction, while negative values decrease it. SHAP provides both global and local interpretability, helping to understand overall model behavior as well as individual predictions. SHAP is then conducted on merged dataset which contains customer segment, campaign and churn details.
 
 
 # 1. Data Loading and Preprocessing
