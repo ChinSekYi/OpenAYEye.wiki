@@ -20,16 +20,30 @@ Each of its components reflects a key aspect of customer behavior:
 
 # 3. Data Preparation
 ○ Data sources and collection methods
-From the main data source (Refer to section 2), we pulled out the user and transaction tables. 
+* We used users and transactions table from the main data sources.
+* These data are collected from the UCI Bank Marketing.
 
 ○ Data dictionary
 ○ Initial data exploration findings
+
 ○ Data quality assessment
 
 # 4. Data Understanding
 ○ Data cleaning processes
+* Demographic columns such as `retirement_age`, `address` are dropped as RFM only focuses on spending behavior and not the background of the customers.
+* We renamed `current_age` as `age` to standardize with columns from other tables.
+* `amount` and `date` columns were dropped.
+* `yearly_income` and `total_debt` are converted into float.
+
 ○ Feature engineering techniques
+
 ○ SQL queries used for data transformation (with explanations)
+```python
+SELECT u.*, t.amount, t.date
+            FROM users u, transactions t
+            WHERE u.customer_id = t.customer_id;
+```
+We selected all columns from users and amount` and `date` from transactions.
 ○ Final dataset structure
 
 # 5. Modeling
