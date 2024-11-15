@@ -20,7 +20,7 @@ Categorical columns are converted into ordinal using `OrdinalEncoder`, while num
 
 # 6. Evaluation
 `explain` is a method used to retrieve `shap` values and selected feature in a `Dataframe` for analysis.
-Note that all axes are scaled for subsequent plots. x-axis represents the intensity of the variable that affects the customer's decision. y-axis is the shap value, where higher positive values mean that customer will have a higher chance of doing that action, while negative values mean that customer will less likely to do that action. In the case of RFM_engage, the action that we investigate is whether customer will convert or not, while in the case of RFM_churn, the action that we investigate is whether customer will churn or not.
+Note that all axes are scaled for subsequent plots. x-axis represents the intensity of the variable that affects the customer's decision. y-axis is the shap value, where higher positive values mean that customer will have a higher chance of doing that action, while negative values mean that customer will less likely to do that action. In the case of `RFM_engage`, the action that we investigate is whether customer will convert or not, while in the case of `RFM_churn`, the action that we investigate is whether customer will churn or not.
 
 ## 6.1 Loyal Customers
 ### 6.1.1 RFM_engage
