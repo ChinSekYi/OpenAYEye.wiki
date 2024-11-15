@@ -1,8 +1,28 @@
 ## Table of Contents
 
 1. [Purpose](#1-purpose)
+2. [Key Concepts and Terminology](#2-Key-Concepts-and-Terminology)
+3. [Data Understanding](#3-data-understanding)
+4. [Data Preparation](#4-data-preparation)
+   - [4.1 Data Cleaning for Dataset 1](#41-data-cleaning-for-dataset-1)
+   - [4.3 Join Dataset 1 & Dataset 2](#43-join-dataset-1--dataset-2)
+   - [4.4 EDA](#44-eda)
+5. [Modelling](#5-modelling)
+   - [5.1 Model Overview](#51-model-overview)
+   - [5.2 Justification for Model Structure and Benefits to Businesses](#52-justification-for-model-structure-and-benefits-to-businesses)
+   - [5.3 Business Benefits and Ease for Stakeholders](#53-business-benefits-and-ease-for-stakeholders)
+   - [5.4 Rationale for Using Random Forest Regressor for ROI Model](#54-rationale-for-using-random-forest-regressor-for-roi-model)
+   - [5.5 Evaluation Metrics](#55-evaluation-metrics)
+   - [5.6 Model with Improved Relational Data](#56-model-with-improved-relational-data)
+6. [Evaluation](#6-evaluation)
+   - [6.1 Results Summary](#61-results-summary)
+   - [6.2 Observations](#62-observations)
+   - [6.3 Key Takeaways](#63-key-takeaways)
+   - [6.4 Conclusion](#64-conclusion)
 
 <br>
+
+# 1. Purpose
 When it comes to advertising multiple products to customers a significant problem arises. Which product should we prioritise showing to customers? Given the frequency of advertisements in our daily lives the atention span we can afford to these advertisements is fleeting at best. A poor choice of product to show our customers can lead to disastrous consequences. Not only is this a waste of advertising funds, the customer can also be annoyed by the irrelevant advertisements and take action to avoid them, either by ignoring them or blocking off our marketing channel if possible, such as muting our email advertisements. Even if a customer is potentially interested in multiple products, we should prioritise the product they want the most to maximise the likelyhood that they would do business with us, and possibly stay as a recurring customer.
 
 Fortunately, banks have access to a large amount of data from their customers which if utilised properly, can be a powerful asset to make data driven decisions and signifcantly boost the success rate of marketing campaigns. However another problem appears: the potential of data is difficult to harness due to its cryptic and indirect nature. It is difficult to understand how seemingly irrelevant pieces of information can suggest that a customer is more receptive to a particular product.
