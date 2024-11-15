@@ -33,7 +33,8 @@ Fortunately, banks have access to a large amount of data from their customers wh
 In this part of the project we will address the question of "Which product should we prioritise showing to customers" by creating a recommendation system that is driven by data. To do this we will go through how bank data can be cleaned, processed and finally utilised to develop an intepretable machine learning model that can make the data driven recommendations.
 
 # 2. Answering the real time challenge
-### Answering the Real-Time Data Challenge
+
+In addition to the task mentioned in the problem statement, we would also like to ensure that our solution is resilient in the face of changes due to various events that happen in the world. As such, we will prepare two additional datasets alongside the original dataset to test the viability of our solution.
 
 1. **Simulated Datasets for Real-Time Scenarios**  
    - **Pandemic Scenario (COVID-19):**  
