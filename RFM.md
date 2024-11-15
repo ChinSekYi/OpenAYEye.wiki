@@ -221,7 +221,9 @@ The last 5 rows of the RFM dataset:
 
 
 <br>
+
 # 5. Modeling
+
 5.1 Quantifying of Key metrics:
 * **Recency**:
     * We calculated the difference between the most recent transaction date and the last transaction date for each customer. 
