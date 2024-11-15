@@ -1,6 +1,6 @@
 ## Table of Contents
 
-1. [Purpose](#1-purpose)
+1. [Specific Purpose](#1-purpose)
 2. [Key Concepts and Terminology](#2-Key-Concepts-and-Terminology)
 3. [Data Understanding](#3-data-understanding)
 4. [Data Preparation](#4-data-preparation)
@@ -28,30 +28,72 @@ When it comes to advertising multiple products to customers a significant proble
 Fortunately, banks have access to a large amount of data from their customers which if utilised properly, can be a powerful asset to make data driven decisions and signifcantly boost the success rate of marketing campaigns. However another problem appears: the potential of data is difficult to harness due to its cryptic and indirect nature. It is difficult to understand how seemingly irrelevant pieces of information can suggest that a customer is more receptive to a particular product.
 
 In this part of the project we will address the question of "Which product should we prioritise showing to customers" by creating a recommendation system that is driven by data. To do this we will go through how bank data can be cleaned, processed and finally utilised to develop an intepretable machine learning model that can make the data driven recommendations.
-
 # 2. Key Concepts and Terminology
+
+
+# 3. Data Source
 The dataset is acquired from Santander Bank, originally founded in Spain as Banco Santander, is a major global financial institution headquartered in Madrid, Spain. It operates in numerous countries across Europe, North and South America, and parts of Asia, and is known for a broad range of banking services. 
 
 While the dataset does not contain information on any real customer due to privacy concerns, the data is still representative of typical customers. It contains information of the (hypothetical) customer such as their age, household gross income, martital status and so on. This data once prepared will provide the crucial clues of the customer's financial and social situation needed in order to develop a machine learning model that can make accurate predictions of what products we should recommend to customers.
 
-The dataset is in spanish and hence will need to be translated to english for intepretability.
+The dataset is in spanish and hence will need to be translated to english for interpretability.
 
-# 3. Data Preparation 
-Santender bank offers many products, 24 products. We decided to simplify the problem by focusing on only 4 products in order to make the explanations and diagrams that will be used later easy to digest. As we will show in the notebook, the steps we have taken can be done for as many products as needed.
+## 3.1. Data Dictionary
+[DataDictionaryReco.csv](https://github.com/user-attachments/files/17774010/DataDictionaryReco.csv)
 
-The first step to preparing the data for machine learning (ML) use is data cleaning. This involves:
-1. Renaming the columns of the data to english for readability
-2. Reducing the number of products from 24 to 4 by grouping them into 4 broadly defined products
-3. Handling missing values
-4. Combining columns to get more useful columns
 
-# 4. Data Understanding
-Now that our data has been cleaned, we can begin visualising and gathering insights from the data. We can also narrow down which data columns are useful should be kept for machine learning and which are redundant should be discarded. 
+# 4. Data Preparation 
+## 4.1 Data cleaning processes
 
-This involves a few parts:
-1. Correlation matrix to find redundant data columns
-2. Counting the number of unique classes in each categorical data column, which is important as we will need to convert these columns into numerical columns
-3. Plotting a graphs of a few columns to gather insight
+This involves:  
+Renaming the columns of the data to english for readability  
+Reducing the number of products from 24 to 4 by grouping them into 4 broadly defined products  
+Handling missing values  
+
+4.1.1) Renaming columns
+
+Columns were renamed according to this dictionary
+[santender_translations.csv](https://github.com/user-attachments/files/17774076/santender_translations.csv)
+
+4.1.2) Grouping all bank products into 4 broad products
+The 4 product types that encompass all the products have are:
+
+fixed-deposits  
+loan  
+accounts   
+credit and debit cards  
+
+The products have been grouped according to this table:
+[ProductGroupingReco.csv](https://github.com/user-attachments/files/17774090/ProductGroupingReco.csv)
+
+4.1.3) Handling missing values
+
+Before explaining how missing data is handled we will give a brief explanation of how data is stored.
+Data is organised by rows and columns, each row of data is an entry pertaining to one customer. On the other hand, each column represents one detail of all customers. This is an example of a data table, note that the first row of a data table usually contains the title of each column
+
+| Name  | Age | Married |
+|-------|-----|---------|
+| Alice | 30  | Yes     |
+| Bob   | 25  | No      |
+
+When it comes to missing data, we have to make a choice based on what kind of data is in that column of data:
+
+1) If the column is binary (either 0 or 1) we can replace the missing value with either 0 or 1, based on contextual information
+
+2) If the column is numerical we can set the missing value to be the median of all values in that column
+
+3) We can drop the row with the missing value if there are very few of such rows and the data column is not a crucial feature
+
+"Gross income" and "age" are crucial features in determining a customer's economic status, which influences their likelihood of purchasing a product. Additionally, dropping rows without values in this field is not justifiable, as we cannot compel customers to disclose this information in real life, and excluding those who refuse to do so will skew the data we have of customers. Option 1 and 3 have been eliminated. Therefore, we will be imputing the median value for the missing values in this column.
+
+## 4.2 Feature engineering techniques
+
+This includes:
+1) Combining columns to get more useful columns
+2) Dropping redundant columns
+3) One hot encoding for categorical data
+
+
 
 # 5. Modeling
 Given that the task is to find out which product we should prioritise showing to customers we decided to treat it as a classification problem, where we need to predict the likelihood of a customer wanting each product (hereby referred to as the desirability of the product). The approach we will take is if a customer does not have a product but the model believes a product is highly desireable to an inidividual, we will market that product to the customer. Hence after using machine learning to find out the desirability of all products, we will rank the products according to their desirability and prioritise the most desire product, if the customer does not have this product yet. The rationale behind this is that if a customer already has a product it would be a waste of resources to market the same exact product to the customer again.     
