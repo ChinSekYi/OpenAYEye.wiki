@@ -440,10 +440,10 @@ Long answer:
 
    For logistic regression, hyperparameter tuning typically involves adjusting settings like:
 
-C: Controls how much the model should focus on fitting the data; lower values make it simpler.
-penalty: Determines how the model handles complexity ('l1' for Lasso, 'l2' for Ridge).
-solver: Specifies the method used to find the best solution (e.g., 'liblinear', 'saga').
-max_iter: Sets the maximum number of attempts the model can make to find the solution
+C: Controls how much the model should focus on fitting the data; lower values make it simpler.     
+penalty: Determines how the model handles complexity ('l1' for Lasso, 'l2' for Ridge).      
+solver: Specifies the method used to find the best solution (e.g., 'liblinear', 'saga').      
+max_iter: Sets the maximum number of attempts the model can make to find the solution      
 
 These hyperparameters can be tuned using methods like grid search or randomized search to find the best configuration for the model.  
 
