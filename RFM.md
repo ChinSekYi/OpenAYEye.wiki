@@ -21,7 +21,7 @@ Each of its components reflects a key aspect of customer behavior:
 # 3. Data Preparation
 ○ Data sources and collection methods
 * We used users and transactions table from the main data sources.
-* These data are collected from the UCI Bank Marketing.
+* These data are collected from the [UCI Bank Marketing Dataset](https://www.kaggle.com/datasets/janiobachmann/bank-marketing-dataset).
 
 ○ Data dictionary
 ○ Initial data exploration findings
