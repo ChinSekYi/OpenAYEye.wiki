@@ -32,19 +32,30 @@ Each of its components reflects a key aspect of customer behavior:
 ○ Data cleaning processes
 * Demographic columns such as `retirement_age`, `address` are dropped as RFM only focuses on spending behavior and not the background of the customers.
 * We renamed `current_age` as `age` to standardize with columns from other tables.
-* `amount` and `date` columns were dropped.
 * `yearly_income` and `total_debt` are converted into float.
 
 ○ Feature engineering techniques
 
 ○ SQL queries used for data transformation (with explanations)
 ```python
-SELECT u.*, t.amount, t.date
+import sqlalchemy
+from sqlalchemy.ext.declarative import declarative_base
+from sqlalchemy.orm import sessionmaker
+from sqlalchemy import create_engine
+
+engine = create_engine(SQLALCHEMY_DATABASE_URL)
+query_string = '''SELECT u.*, t.amount, t.date
             FROM users u, transactions t
-            WHERE u.customer_id = t.customer_id;
+            WHERE u.customer_id = t.customer_id; '''
+with engine.connect() as db:
+    query_string = sqlalchemy.text(query_string)
+    fetched = pd.DataFrame(db.execute(query_string).fetchall())
+    db.close()
 ```
-We selected all columns from users and amount` and `date` from transactions.
+sqlalchemy is the Python SQL toolkit and Object Relational Mapper that gives application developers the full power and flexibility of SQL. Firstly, we import relevant functions from sqlalchemy. Initialize a connection engine using the connection string defined by SQLALCHEMY_DATABASE_URL. This string specifies the database type. Following that, we selected all columns from `users` table, `amount` and `date` from `transactions` table.
+
 ○ Final dataset structure
+
 
 # 5. Modeling
 ○ Quantifying of Key metrics:
