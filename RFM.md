@@ -265,17 +265,17 @@ Value: Low current value, but it’s worth trying a reactivation strategy if ban
 
 # 7. Evaluation
 ## 7.1 Limitations of the current approach
-* Limited Behavioral Insights
+* **Limited Behavioral Insights**
 The RFM model focuses only on past transactional behaviors (recency, frequency, and monetary value). It doesn’t account for other valuable customer behaviors, such as product preferences, browsing patterns, or service interactions, which could provide a more holistic view of customer interests.
-* Ignores Customer Lifetime and Potential Growth
+* **Ignores Customer Lifetime and Potential Growth**
 RFM segmentation emphasizes historical purchase data, which can overlook new or low-value customers with high potential. For example, a customer may have low frequency but could represent high lifetime value if nurtured correctly, something the RFM model doesn’t capture.
 
 ## 7.2 Suggestions for model improvements
 
 * Incorporate Additional Behavioral Metrics
-    * Beyond Transactions: Include non-monetary behaviors, such as digital engagement (e.g., app logins, website visits), customer service interactions, or survey feedback. This can offer a more holistic view of customer engagement and identify valuable but less transactional customers.
-    * Product-Specific Metrics: In a bank, different products (savings, credit cards, loans) have different engagement patterns. Adding product-specific metrics helps in tailoring marketing strategies according to a customer’s specific financial needs.
+    * **Beyond Transactions**: Include non-monetary behaviors, such as digital engagement (e.g., app logins, website visits), customer service interactions, or survey feedback. This can offer a more holistic view of customer engagement and identify valuable but less transactional customers.
+    * **Product-Specific Metrics**: In a bank, different products (savings, credit cards, loans) have different engagement patterns. Adding product-specific metrics helps in tailoring marketing strategies according to a customer’s specific financial needs.
 
 * Use Predictive Analytics to Anticipate Future Behavior
-    * Churn Prediction Models: Implement predictive models to estimate the likelihood of customer churn based on various factors, such as inactivity or customer satisfaction. This helps prioritize “at-risk” customers more effectively than the RFM model alone.
-    * Propensity Modeling: Build models to predict a customer’s likelihood of purchasing additional products (e.g., cross-sell or up-sell opportunities). This allows for targeting potential high-value customers that RFM may overlook.
+    * **Churn Prediction Models**: Implement predictive models to estimate the likelihood of customer churn based on various factors, such as inactivity or customer satisfaction. This helps prioritize “at-risk” customers more effectively than the RFM model alone.
+    * **Propensity Modeling**: Build models to predict a customer’s likelihood of purchasing additional products (e.g., cross-sell or up-sell opportunities). This allows for targeting potential high-value customers that RFM may overlook.
