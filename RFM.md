@@ -202,54 +202,54 @@ The last 5 rows of the RFM dataset:
 
 # 5. Modeling
 5.1 Quantifying of Key metrics:
-* Recency:
+* **Recency**:
     * We calculated the difference between the most recent transaction date and the last transaction date for each customer. 
     * The result is measured in days, which represents the number of days since the customer's last transaction.
     * This recency value is then converted into a recency score by categorizing it into five quantiles, with labels [5, 4, 3, 2, 1] (where a lower score represents longer time since last purchase).
 
-* Frequency:
+* **Frequency**:
     * Calculated as the count of unique transaction dates (nunique) for each customer, representing how often a customer has made transactions.
     * The frequency values are also converted into a frequency score by ranking them into five quantiles and labeling them [1, 2, 3, 4, 5] (where a higher score represents higher transaction frequency).
 
-* Monetary:
+* **Monetary**:
     * Calculated as the total transaction amount (sum) for each customer, representing the total amount spent.
     * These values are then categorized into a monetary score using five quantiles, labeled [1, 2, 3, 4, 5] (where a higher score means higher spending).
 
 In short, our team chose to use quantiles in RFM segmentation. The main reason for choosing quantiles is because it allows for a standardized way to assign scores relative to other customers, making it easier to compare customers within each RFM category (recency, frequency, and monetary). This helps identify the top and bottom performers in each segment, regardless of absolute values, which might vary significantly across industries or customer bases. Furthermore, they are robust to skewness, as they split data into equal parts based on ranks rather than actual values, ensuring balanced segmentation.
 
-# 7. Results 
+# 6. Results 
 
 After performing the RFM model on the data set, we discovered 4 distinct segments that could allow us to effectively distinguish the customers behavior. 
 
 The followings are the customers profiling:
 
-* Loyal Customers (High Frequency and Monetary Scores)
+* **Loyal Customers** (High Frequency and Monetary Scores)
 Profile: Behavior: These customers purchase frequently and spend significantly, but may not have made a very recent transaction.
 Value: They are steady and reliable customers who can be nurtured into Best Customers with the right engagement.
 
-* At-Risk Customers (High Frequency and Monetary, Low Recency)
+* **At-Risk Customers** (High Frequency and Monetary, Low Recency)
 Profile: These customers were previously highly engaged, but they haven’t transacted recently.
 Value: They were once valuable but are now at risk of churning. They have to be re-engaged before they leave permanently.
 
-* New Customers (High Recency, Low Frequency and Monetary)
+* **New Customers** (High Recency, Low Frequency and Monetary)
 Profile: These are recent customers who have made a small or one-time purchase.
 Value: They are early in their journey and represent potential growth opportunities, but are still unproven.
 
-* Hibernating Customers (Low Recency, Frequency, and Monetary Scores)
+* **Hibernating Customers** (Low Recency, Frequency, and Monetary Scores)
 Profile: These customers have had minimal interaction with the bank. They are close to being considered lost. 
 Value: Low current value, but it’s worth trying a reactivation strategy if banks can identify what went wrong.
 
 
 
 
-# 8. Evaluation
-○ Limitations of the current approach
+# 7. Evaluation
+## 7.1 Limitations of the current approach
 * Limited Behavioral Insights
 The RFM model focuses only on past transactional behaviors (recency, frequency, and monetary value). It doesn’t account for other valuable customer behaviors, such as product preferences, browsing patterns, or service interactions, which could provide a more holistic view of customer interests.
 * Ignores Customer Lifetime and Potential Growth
 RFM segmentation emphasizes historical purchase data, which can overlook new or low-value customers with high potential. For example, a customer may have low frequency but could represent high lifetime value if nurtured correctly, something the RFM model doesn’t capture.
 
-○ Suggestions for model improvements
+## 7.2 Suggestions for model improvements
 
 * Incorporate Additional Behavioral Metrics
     * Beyond Transactions: Include non-monetary behaviors, such as digital engagement (e.g., app logins, website visits), customer service interactions, or survey feedback. This can offer a more holistic view of customer engagement and identify valuable but less transactional customers.
