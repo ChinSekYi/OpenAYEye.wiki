@@ -28,7 +28,7 @@ Each of its components reflects a key aspect of customer behavior:
 
 ## 3.3 Initial data exploration findings
 * Raw dataset have 9994 rows and 23 columns.
-# The first 5 rows of dataset:
+The first 5 rows of dataset:
 |    |   customer_id | person           |   current_age |   retirement_age | gender   | address               |   apartment | city       | state   |   zipcode |   latitude |   longitude |   per_capita_income |   yearly_income |   total_debt |   fico_score |   num_credit_cards |   deposits |   cards |   account |   loan |   amount | date                |
 |---:|--------------:|:-----------------|--------------:|-----------------:|:---------|:----------------------|------------:|:-----------|:--------|----------:|-----------:|------------:|--------------------:|----------------:|-------------:|-------------:|-------------------:|-----------:|--------:|----------:|-------:|---------:|:--------------------|
 |  0 |          1781 | Achilles Edwards |            76 |               65 | Male     | 2012 Forest Avenue    |         nan | Hickory    | NC      |     28602 |         36 |         -81 |               17850 |           21867 |        21103 |          759 |                  2 |          0 |       1 |         1 |      0 |       28 | 2003-08-14 17:52:00 |
@@ -46,6 +46,35 @@ The last 5 rows of dataset:
 | 9991 |          0067 | Janiyah Foster |            90 |               66 | Female   | 145 River Drive              |         nan | Allentown | PA      |     18102 |         41 |         -75 |               12427 |           19893 |         1712 |          566 |                  3 |          1 |       1 |         1 |      0 |     -100 | 2012-05-04 15:44:00 |
 | 9992 |          0058 | Milani Merkel  |            46 |               59 | Female   | 524 Ocean Drive              |          87 | Houston   | TX      |     77056 |         30 |         -95 |               95039 |          193773 |       241571 |          660 |                  1 |          0 |       0 |         1 |      0 |       92 | 2018-02-06 16:03:00 |
 | 9993 |          0598 | Valerie Scott  |            50 |               79 | Female   | 6695 River Lane              |           3 | Monroe    | MI      |     48161 |         42 |         -83 |               19736 |           40246 |        74352 |          641 |                  5 |          0 |       0 |         1 |      0 |       10 | 2012-08-14 13:19:00 |
+
+Categorical Columns:
+* gender: there are 5095 Female and 4901 Male.
+* num_credit_cards: most customers have 3 credit_cards, less customers have 9 credit_cards.
+|   num_credit_cards |   count |
+|-------------------:|--------:|
+|                  3 |    2417 |
+|                  4 |    2382 |
+|                  5 |    1507 |
+|                  2 |    1321 |
+|                  1 |     992 |
+|                  6 |     858 |
+|                  7 |     349 |
+|                  8 |     149 |
+|                  9 |      19 |
+
+* deposits: There are 797 customers with deposits and 9197 with no deposits.
+
+* cards: There are 8776 customers with no cards, 1218 with cards.
+
+Numerical Columns:
+![image](https://github.com/user-attachments/assets/5588cc34-8088-4a1e-94fa-e843100132ef)
+* current_age is approximately normally distributed.
+![image](https://github.com/user-attachments/assets/6fbf089b-14e7-4fef-b270-13a0a7f1dcee)
+* yearly_income is slightly right-skewed.
+![image](https://github.com/user-attachments/assets/d6d386a1-c5c1-4aff-a4dc-4aa3272be9ae)
+* total_debt is right-skewed.
+![image](https://github.com/user-attachments/assets/0c8e45dc-2c66-4825-960f-798a89e686df)
+* There are negative values of amount.
 
 ## 3.4 Data quality assessment
 3.4.1 Completeness Check
