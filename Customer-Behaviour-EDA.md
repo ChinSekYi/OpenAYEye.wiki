@@ -59,8 +59,8 @@ To increase conversion:
 ### 6.1.1 RFM_churn
 ![image](https://github.com/user-attachments/assets/5d44b3a5-0dfe-497a-af7c-85d8b7f45288)
 To reduce churn:
-* Retain Higher-age customers
-* Retain Female customers
+* Retain higher-age customers
+* Retain female customers
 
 ## 6.2 At Risk Customers
 ### 6.2.1 RFM_engage
@@ -73,7 +73,7 @@ To increase conversion:
 ### 6.2.2 RFM_churn
 ![image](https://github.com/user-attachments/assets/836da5ec-43ef-41a1-8388-09ff4c3fe5bc)
 To reduce churn:
-* Retain Lower-age customers
+* Retain lower-age customers
 * Retain lower-income customers
 
 ## 6.3 New Customers
@@ -88,7 +88,7 @@ To increase conversion:
 ### 6.3.2 RFM_churn
 ![image](https://github.com/user-attachments/assets/8afa8bcb-8000-4159-b221-025f8f3ba9b8)
 To reduce churn:
-* Retain Higher-age customers
+* Retain higher-age customers
 * Retain lower-income customers
 * Retain lower total-debt customers
 
@@ -104,11 +104,11 @@ To increase conversion:
 ### 6.4.2 RFM_churn
 ![image](https://github.com/user-attachments/assets/86694161-b4b6-4994-9d7a-27ff52cca7ec)
 To reduce churn:
-* Focus on customers with lower total_debt
+* Focus on customers with lower total debt
 
 <br>
 
 # 7. Opportunities for Targeted Marketing
-From the `RFM_engage` plots, we should conduct conversion_campaigns for all 4 groups of customers at specific timing for each segment. In general, conducting campaigns during the peak months such as January and December are effective for most customer segment types except for Hibernating customers. We should also target customers with higher-income. For Hibernating customers, much more campaign budget is required for them to convert as compared to other customer segments.
+From the `RFM_engage` plots, we should conduct conversion campaigns for all 4 groups of customers at specific timing for each segment. In general, conducting campaigns during the peak months such as January and December are effective for most customer segment types except for Hibernating customers. We should also target customers with higher-income. For Hibernating customers, much more campaign budget is required for them to convert as compared to other customer segments.
 
 From the `RFM_churn` plots, we should retain customers with higher age and lower debt to reduce the likelihood of them exiting from the bank.
