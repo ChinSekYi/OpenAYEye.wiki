@@ -1,7 +1,7 @@
 ## Table of Contents
 
 1. [Purpose](#1-purpose)
-2. [Key Concepts and Terminology](#2.-Key-Concepts-and-Terminology)
+2. [Key Concepts and Terminology](#2-Key-Concepts-and-Terminology)
 3. [Data Understanding](#3-data-understanding)
 4. [Data Preparation](#4-data-preparation)
    - [4.1 Data Cleaning for Dataset 1](#41-data-cleaning-for-dataset-1)
