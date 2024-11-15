@@ -9,7 +9,7 @@
    - [4.1 Data Cleaning Process](#41-data-cleaning-processes)
    - [4.2 Feature engineering techniques](#42-feature-engineering-techniques)
 5. [Modelling](#5-modelling)
-   - [5.1 Modelling techniques considered](#51-model-techniques-considered)
+   - [5.1 Modelling techniques considered](#51-modelling-techniques-considered)
    - [5.2 Model selection criteria](#52-model-selection-criteria)
    - [5.3 Detailed description of chosen model](#53-detailed-description-of-chosen-model)
    - [5.4 Model Optimisation](#54-model-optimisation)
