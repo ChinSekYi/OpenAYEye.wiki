@@ -39,7 +39,7 @@ Categorical columns are converted into ordinal using `OrdinalEncoder`, while num
 <br>
 
 # 5. Training
-`CLFSwitcher` class was utilized to initialize an XGBClassifier. This classifier is then passed into a pipeline object, which is then optimized using `GridSearchCV`. Training was done on both `RFM_engage` and `RFM_churn` datasets to obtain two models and return the results into a dictionary.
+`CLFSwitcher` class was utilized to initialize an `XGBClassifier`. This classifier is then passed into a pipeline object, which is then optimized using `GridSearchCV`. Training was done on both `RFM_engage` and `RFM_churn` datasets to obtain two models and return the results into a dictionary.
 
 <br>
 
