@@ -11,7 +11,7 @@
    - [New Customers](#63-new-customers)
    - [Hibernating Customers](#64-hibernating-customers)
 7. [Opportunities for Targeted Marketing](#7-opportunities-for-targeted-marketing)
-
+<br>
 
 The customer segments given by RFM analysis are each analyzed in terms of customer engagement and churn, with the resulting models interpreted using **Shapley Additive explanations (SHAP)**.
 
@@ -21,17 +21,27 @@ From the `RFM` model, there are 4 segments, which are **Loyal Customers**, **At-
 # 1. Data Loading and Preprocessing
 `churn`, `engagement` and `rfm` datasets were used. `rfm` data is used to identify the customer segments, while `churn` and `engagement` helps to provide insights on churning behavior and digital engagement. We merged `engagement` and `rfm` to obtain dataset with columns on customer segments and campaign goals and details. We merged `churn` and `rfm` to obtain dataset with columns on customer segments and whether they have exited the banks.
 
+<br>
+
 # 2. Data Transformation
 Categorical columns are converted into ordinal using `OrdinalEncoder`, while numerical columns are scaled using the `MinMaxScaler` so that these columns can be used in various Machine Learning (ML) models in `sklearn`.
+
+<br>
 
 # 3. Models
 `CLFSwitcher` is a custom-made class that contains all possible ML models used in this project, including `XGBClassifier`. It contains methods including `feature_importance` and `get_shap` which are useful for identifying customer behavior. Users only need to specify parameters during training to train on a specific model.
 
+<br>
+
 # 4. Pipeline
 `Pipe` is a custom-made class that creates a pipeline object that conducts Synthetic Minority Oversampling Technique (SMOTE) on dataset which are imbalanced and creates a `CLFSwitcher` object.
 
+<br>
+
 # 5. Training
 `CLFSwitcher` class was utilized to initialize an XGBClassifier. This classifier is then passed into a pipeline object, which is then optimized using `GridSearchCV`. Training was done on both `RFM_engage` and `RFM_churn` datasets to obtain two models and return the results into a dictionary.
+
+<br>
 
 # 6. Evaluation
 `explain` is a method used to retrieve `shap` values and selected feature in a `Dataframe` for analysis.
@@ -95,6 +105,8 @@ To increase conversion:
 ![image](https://github.com/user-attachments/assets/86694161-b4b6-4994-9d7a-27ff52cca7ec)
 To reduce churn:
 * Focus on customers with lower total_debt
+
+<br>
 
 # 7. Opportunities for Targeted Marketing
 From the `RFM_engage` plots, we should conduct conversion_campaigns for all 4 groups of customers at specific timing for each segment. In general, conducting campaigns during the peak months such as January and December are effective for most customer segment types except for Hibernating customers. We should also target customers with higher-income. For Hibernating customers, much more campaign budget is required for them to convert as compared to other customer segments.
