@@ -49,7 +49,6 @@ The list of models we considered that are supervised learning and handle classif
 
 
 # 6. Evaluation
-## 6) Evaluation of model performance against business objectives
 WIP points:  
 (1) By choosing the right thresholds, we can get good key performance metrics without sacrificing general performance.   
 (2) logistic regression shows general success, better than random guessing  
