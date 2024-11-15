@@ -9,6 +9,7 @@
 4. [Data Preparation](#4-data-preparation)
    - [4.1 Data Cleaning Process](#41-data-cleaning-processes)
    - [4.2 Feature engineering techniques](#42-feature-engineering-techniques)
+   - [4.3 SMOTE](#43-smote)
 5. [Modelling](#5-modelling)
    - [5.1 Modelling techniques considered](#51-modelling-techniques-considered)
    - [5.2 Model selection criteria](#52-model-selection-criteria)
@@ -93,6 +94,19 @@ Next, there are many unique classes in join_channel, but its values are in 3 let
 
 Finally the column last_primary_customer_date will be removed in the next step as it is highly correlated with another column.
 
+## tSNE plot to understand clustering of customers
+
+![image](https://github.com/user-attachments/assets/7ca3f8e1-691c-4957-830a-815b7ee5fc37)
+
+![image](https://github.com/user-attachments/assets/30c5069a-fa31-4af5-8c90-78d5e96017a1)
+
+![image](https://github.com/user-attachments/assets/4e4b11b5-2c47-4761-b784-e9197fa2a6c4)
+
+![image](https://github.com/user-attachments/assets/9d7a055f-2c08-4385-bad5-5fdcffe04ad6)
+
+tSNE plot analysis
+From the plots, for all products there is quite abit of overlap between customers who have the product and those who do not, this means that rule based seperation to classify customers who should or should not have the product would not be insufficient. There seem to be alot of customers who did not purchase products from: fixed deposits, loans and credit/debit cards, while the majority of people have accounts with santender bank. It is important to note that the minority classes tend to be on the right side of the plots and appear to be a subset of the majority classes, there is still hope that we can perform classification to predict which customers would want which product without resorting to random guessing. Machine learning would be useful for this task.
+
 
 # 4. Data Preparation 
 # 4.1 Data cleaning processes
@@ -118,7 +132,18 @@ credit and debit cards
 The products have been grouped according to this table:
 [ProductGroupingReco.csv](https://github.com/user-attachments/files/17774090/ProductGroupingReco.csv)
 
-4.1.3) Handling missing values
+4.1.3) Grouping provinces into regions 
+From the plot that counts the number of unique classes, we plan to reduce the number of columns created from one hot encoding of province_name columns by grouping provinces into regions. When doing this we check the distributions of province_name columns and which region they would fall under to ensure a sufficiently even distribution of rows of data into each region.
+
+![image](https://github.com/user-attachments/assets/499cbcfc-b49c-4480-8835-9ce4d00c342f)
+
+Checking the distribution of customers in the different provinces. We will be grouping them into 5 regions so we have to ensure the distribution is not too skewed. The most populated province is Madrid and Barcelonia, madrid is in the central and barcelonia is in the east
+
+![image](https://github.com/user-attachments/assets/644cd50d-94e5-423d-8e12-27ac73c7d30c)
+
+The provinces have been evenly distributed into 5 regions: North, South, East, West and Central
+
+4.1.4) Handling missing values
 
 Before explaining how missing data is handled we will give a brief explanation of how data is stored.
 Data is organised by rows and columns, each row of data is an entry pertaining to one customer. On the other hand, each column represents one detail of all customers. This is an example of a data table, note that the first row of a data table usually contains the title of each column
@@ -192,6 +217,80 @@ seniority_months and contract_length are correlated at 1.0
 
 The categorical columns are: 'gender', 'customer_relation_type', 'residence_index', 'foreigner_index', 'join_channel', 'deceased_index', 'customer_segment', 'region'
 After one hot encoding the number of columns went from 17 columns to 70 columns
+
+# 4.3 SMOTE
+
+Checking for dataset imbalance is crucial because imbalanced datasets can bias models, favoring the majority class and leading to poor performance for the minority class. This can result in high accuracy but low recall for important but rare events like fraud detection or disease diagnosis.  
+
+We decided to use SMOTE (Synthetic Minority Over-sampling Technique) to address this imbalance because it generates synthetic samples for the minority class, rather than duplicating existing ones. This balances the class distribution without overfitting, helping the model better capture the minority class's characteristics and improving recall.  
+
+Other methods to handle imbalance include undersampling the majority class or using class weights. Undersampling can reduce information from the majority class, while class weighting adjusts focus during training. SMOTE is preferred here because it preserves the dataset's integrity and enhances the model's ability to learn from the minority class.  
+
+It's important to remember that imbalance only matters for target labels, not features, as we're focused on improving classification for the imbalanced target classes.  
+
+This involves two steps:
+1. Splitting the data into training and testing data, SMOTE is only run on training data. This ensures that the test data remains a true representation of real-world data, reflecting the actual distribution of class labels. If SMOTE were applied to the test set, it would distort the performance evaluation by introducing synthetic data, which could lead to overly optimistic or biased results.
+2. Perform SMOTE on training data and observe the distribution of target labels before and after SMOTE
+
+To illustrate the class imbalance in dataset we have created 4 tables each showing the class imbalance for each product. class 0 means customer does not have the product while class 1 means customer has the product
+
+Before SMOTE:
+
+Class imbalance for 'fixed_deposits':
+|   Class |   Counts |   Percentage |
+|--------:|---------:|-------------:|
+|       0 |    87248 |      97.7262 |
+|       1 |     2030 |       2.2738 |
+
+Class imbalance for 'loan':
+|   Class |   Counts |   Percentage |
+|--------:|---------:|-------------:|
+|       0 |    89141 |    99.8465   |
+|       1 |      137 |     0.153453 |
+
+Class imbalance for 'credit_card_debit_card':
+|   Class |   Counts |   Percentage |
+|--------:|---------:|-------------:|
+|       0 |    79814 |      89.3994 |
+|       1 |     9464 |      10.6006 |
+
+Class imbalance for 'account':
+|   Class |   Counts |   Percentage |
+|--------:|---------:|-------------:|
+|       1 |    87970 |     98.5349  |
+|       0 |     1308 |      1.46509 |
+
+We notice that there is a high class imbalance, we do not have enough of the minority class to train our model. Hence we will need a method to resolve this imbalance, our plan is to use SMOTE.
+
+After SMOTE
+
+Class imbalance for 'fixed_deposits':
+|   Class |   Counts |   Percentage |
+|--------:|---------:|-------------:|
+|       0 |   102680 |      85.5667 |
+|       1 |    17320 |      14.4333 |
+
+Class imbalance for 'loan':
+|   Class |   Counts |   Percentage |
+|--------:|---------:|-------------:|
+|       0 |   104836 |      87.3633 |
+|       1 |    15164 |      12.6367 |
+
+Class imbalance for 'credit_card_debit_card':
+|   Class |   Counts |   Percentage |
+|--------:|---------:|-------------:|
+|       0 |    91186 |      75.9883 |
+|       1 |    28814 |      24.0117 |
+
+Class imbalance for 'account':
+|   Class |   Counts |   Percentage |
+|--------:|---------:|-------------:|
+|       1 |    96119 |      80.0992 |
+|       0 |    23881 |      19.9008 |
+
+For a dataset with four binary target columns representing four products, there are 2x2x2x2 = 16 possible combinations of these binary values. However, in practice, only eight distinct combinations may be present. Achieving an even 50/50 class distribution for each combination is impractical, as this would require perfect uniformity, which is rare in real-world data.
+
+The best achievable proportion for each class in a balanced dataset is approximately 12.5% (1/8). To address this imbalance, SMOTE (Synthetic Minority Oversampling Technique) is used to generate synthetic samples for underrepresented classes. This ensures there are enough instances of minority classes, enabling the model to train effectively and make predictions without being biased toward the majority classes.
 
 
 # 5. Modelling
