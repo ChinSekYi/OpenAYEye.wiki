@@ -1,3 +1,16 @@
+## Table of Contents
+1. [Purpose](#1-purpose)
+2. [Justification of the choice of model](#2-justification-of-the-choice-of-model)
+3. [Models](#3-models)
+4. [Pipeline](#4-pipeline)
+5. [Training](#5-training)
+6. [Evaluation](#6-evaluation)
+   - [Loyal Customers](#61-loyal-customers)
+   - [At Risk Customers](#62-at-risk-customers)
+   - [New Customers](#63-new-customers)
+   - [Hibernating Customers](#64-hibernating-customers)
+7. [Opportunities for Targeted Marketing](#7-opportunities-for-targeted-marketing)
+
 # 1. Purpose
 The **RFM** (Recency, Frequency, Monetary) model is used in customer segmentation to analyze and categorize customers based on their purchasing behavior.
 
