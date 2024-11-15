@@ -40,7 +40,7 @@ While the dataset does not contain information on any real customer due to priva
 
 The dataset is in spanish and hence will need to be translated to english for interpretability.
 
-## 3.1. Data Dictionary
+## 3.1 Data Dictionary
 [DataDictionaryReco.csv](https://github.com/user-attachments/files/17774010/DataDictionaryReco.csv)
 
 
