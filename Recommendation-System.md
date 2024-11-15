@@ -93,28 +93,169 @@ This includes:
 2) Dropping redundant columns
 3) One hot encoding for categorical data
 
+ 4.2.1) Combining columns
+
+Report_date and contract_start_date do not provide much meaningful information on their own, so we combined them into contract_length by taking the difference between the two dates, which is a more insightful numerical feature
+
+We will utilize SMOTE and logistic regression in our project, and this will be explained later section. This requires our dataset to contain only numerical columns, hence we need to encode categorical variables. For each unique class in a categorical column, a new binary column will be created.
+For example, if a size column with 6 unique classes (S, M, L, XL, XXL, XXXL) is one hot encoded it will create 6 new binary columns: S, M, L, XL, XXL, XXXL each having a value of 0 or 1 to indicate if that is the value contained in the original column.
+
+We wish to minimize the number of new columns created to reduce dimensionality, enhance training efficiency, and avoid overfitting. To achieve this, we will identify features with the most unique classes and consolidate those categories to lower their count.
+
+From the data exploration plot (WIP: hyperlink), we find that province_name has the highest number of classes. We will reduce the number of classes in province_name by grouping the provinces into 5 regions of spain, namely north, south, east, west, and central. 
+
+Another consideration from the data exploration plot (WIP: hyperlink) is that here are many unique classes in join_channel, but its values are in 3 letter codes such as KAB or KFF. This combined with the fact that these are in a spanish context makes it hard to decipher accurately what these codes means. We have made an attempt to translate it and noticed the join channels can vary widely from "hospital partnership" to "career expo". We hence decided not to group the values in this column as knowing which specific channel a customer joined through could be crucial information on what product they would prefer.  
+
+
+ 4.2.2) Dropping redundant columns
+
+From the correlation matrix earlier (WIP hyper link), we found that the following 4 features:
+customer_type_start_month,
+spouse_employee_index,
+address_type,
+and country_residence,
+are blank. This occurred after removing all missing values, which implies these columns only have one value and are hence useless columns. This is confirmed by this print output:
+
+Unique values in 'customer_type_start_month': [1.] 
+Unique values in 'spouse_employee_index': [0.] 
+Unique values in 'address_type': [1.] 
+Unique values in 'country_residence': ['ES']
+
+In addition a few columns had strong correlation :
+primary_customer_status and last_primary_customer_date are highly correlated at 0.9
+activity_index is correlated to customer_relation_type at -0.8
+province_code and province_name are also highly correlated at 0.9
+seniority_months and contract_length are correlated at 1.0
+
+
+
+ 4.2.3) One hot encoding for categorical data
+
+The categorical columns are: 'gender', 'customer_relation_type', 'residence_index', 'foreigner_index', 'join_channel', 'deceased_index', 'customer_segment', 'region'
+After one hot encoding the number of columns went from 17 columns to 70 columns
 
 
 # 5. Modeling
+5.1) Modelling techniques considered
+
 Given that the task is to find out which product we should prioritise showing to customers we decided to treat it as a classification problem, where we need to predict the likelihood of a customer wanting each product (hereby referred to as the desirability of the product). The approach we will take is if a customer does not have a product but the model believes a product is highly desireable to an inidividual, we will market that product to the customer. Hence after using machine learning to find out the desirability of all products, we will rank the products according to their desirability and prioritise the most desire product, if the customer does not have this product yet. The rationale behind this is that if a customer already has a product it would be a waste of resources to market the same exact product to the customer again.     
 This method is also referred to as a pointwise learning to rank approach, and it excels as it is simple, flexible, and efficient for use in large datasets, like the ones that we will work with in a bank.  
 
-Given that we can leverage bank data and the dataset we are working with has clear labels (after translation), it would be best to use supervised learning. 
+Given that we can leverage bank data and the dataset we are working with has clear labels (after translation), it would be best to use supervised learning.
 The list of models we considered that are supervised learning and handle classification tasks include the following models:  
 
-- Logistic Regression: Predicts the likelihood of something happening  
-- Decision Tree: Makes decisions based on a series of questions (like a flowchart)  
-- Random Forest: Combines many decision trees for more accurate predictions  
-- Support Vector Machines: Finds the best way to divide data into groups  
-- Neural Network: Learns patterns like the human brain  
-- Gradient Boosting: Improves predictions by learning from mistakes.  
+Logistic Regression: Predicts the likelihood of something happening  
+Decision Tree: Makes decisions based on a series of questions (like a flowchart)  
+Random Forest: Combines many decision trees for more accurate predictions  
+Support Vector Machines: Finds the best way to divide data into groups  
+Neural Network: Learns patterns like the human brain  
+Gradient Boosting: Improves predictions by learning from mistakes.  
+
+
+5.2) Model selection criteria
+
+We start by considering the context of our dataset and our task:  
+
+1) The bank dataset is very large. While we are using a smaller subset of this dataset for our project, the model must be able to accomodate a large dataset   
+2) We want to market to customers who actually want our product. If a customer has a low desirability score for all products, we should have a way of noticing that. This will tell us which customers to prioritise marketing to. This means we should use a model should not solely produce a ranking, but also produce a desirability score (from 0 to 1) that shows the probability the customer would want a product.  
+3) The model should also be easy to interpret, a key purpose of this project is to gain insight about customer purchasing patterns.   
+
+Based on these criteria, we chose Logistic Regression.
+
+**Why logistic regression? ** 
+Handles Large Datasets: Logistic Regression is computationally efficient and can handle large datasets like those we would have from a bank.
+Produces Probability Scores: It directly outputs probabilities (between 0 and 1), which can be interpreted as desirability scores.  
+Interpretability: Logistic Regression models are relatively easy to interpret. Coefficients associated with each feature can provide insights into the importance of different factors influencing the outcome.  
+
+**Why not the other models?  **
+
+Decision Trees, Random Forests, and Gradient Boosting: While these models can be highly accurate, they can be less interpretable, especially as they become more complex.  
+Support Vector Machines: While effective for classification, they might not be as efficient for large datasets and can be less interpretable.  
+Neural Networks: While powerful, neural networks can be complex and difficult to interpret, especially for smaller datasets. They can also be computationally expensive to train.  
+
+In conclusion, Logistic Regression provides a good balance of accuracy, efficiency, and interpretability, making it a suitable choice for the given task and dataset. 
+
+
+
+5.3) Detailed description of chosen model
+
+Logistic Regression is a machine learning model we can use to predict the probability of an event, providing an output between 0 and 1. In the context of this task it is calculating the probability a customer wants a particular product based on information about them, we will do this for all products in the bank.
+
+**How It Works:  **
+
+Weighted Features and Likeliness Values: Logistic Regression takes each feature (such as customer income or age) and multiplies it by a weight specific to that feature, producing a "likelihood factor." These likelihood factors represent how much each feature contributes to the final probability. All likelihood factors are then summed, forming a combined value that represents the overall likelihood that a customer would want the product.
+
+Sigmoid Function:  
+This combined likelihood value is passed through the sigmoid function, which "squeezes" it into a range between 0 and 1:
+
+Adjusting Weights:  
+During training, the weights are adjusted to minimize the difference between predicted desirability scores and actual customer interest. This helps the model to learn more accurately which features are most relevant for predicting product desirability
+
+Now that the purpose and rationale behind the model has been explained, this is how we will implement the logistic regression model:  
+
+For each product one logistic regression model is dedicated to calculate the desirability of that product, this is done for all products.
+The desirability is ranked from highest to lowest in a list. Next we go down the list and check if the customer already has the product, if they do we skip that product and go to the next most desirable product. The final result is a list of products that we would recommend to a customer in order of ranking.
+
+
+
+5.4) Model optimisation
+Here we answer two questions:
+
+1) What performance metric(s) to use to assess the model? 
+2) How to optimise model performance?
+
+(1) What performance metric to use to assess the model?   
+
+We used Recall (aka True Positive Rate) for 'fixed_deposits', 'loan', 'credit_card_debit_card', and True Negative Rate for 'account'. We will also provide accuracy as a measurement of overall model performance. The justification behind this will be in section 6: Choice of performance metrics to fit business objectives
+
+(2) How to optimise model performance?  
+
+Short answer: We use hyperparameter tuning.  
+
+Long answer:  
+   Model optimization by hyperparameter tuning involves adjusting the settings (hyperparameters) of a model to improve its performance. Hyperparameters are configurations that control the learning process but are not learned from the data itself. By tuning them, we can find the best combination that leads to higher accuracy or better performance on our chosen metric.
+
+   For logistic regression, hyperparameter tuning typically involves adjusting settings like:
+
+C: Controls how much the model should focus on fitting the data; lower values make it simpler.
+penalty: Determines how the model handles complexity ('l1' for Lasso, 'l2' for Ridge).
+solver: Specifies the method used to find the best solution (e.g., 'liblinear', 'saga').
+max_iter: Sets the maximum number of attempts the model can make to find the solution
+
+These hyperparameters can be tuned using methods like grid search or randomized search to find the best configuration for the model.  
+
+   In addition to these settings, we can adjust the threshold that determines if the model predicts a customer will buy a product or not. This helps improve the results. During training, it's important for the model to give a clear "yes" or "no" answer so it can be judged as either correct or wrong. Changing the threshold affects the model's performance, with some thresholds improving certain metrics while others make them worse. We can plot these changes to find the best balance between accuracy and the chosen metric.
+
+5.5) Model performance metrics and interpretation
+This involves two questions:
+
+1) What performance metric(s) to use to assess the model? 
+2) How to optimise model performance?
+
+(1) What performance metric to use to assess the model?   
+
+We used Recall (aka True Positive Rate) for 'fixed_deposits', 'loan', 'credit_card_debit_card', and True Negative Rate for 'account'. We will also provide accuracy as a measurement of overall model performance. The justification behind this will be in in a later section: Choice of performance metrics to fit business objectives
+
+(2) How to optimise model performance?  
+
+Short answer: We use hyperparameter tuning.  
+
+Long answer:  
+   Model optimization by hyperparameter tuning involves adjusting the settings (hyperparameters) of a model to improve its performance. Hyperparameters are configurations that control the learning process but are not learned from the data itself. By tuning them, we can find the best combination that leads to higher accuracy or better performance on our chosen metric.
+
+   For logistic regression, hyperparameter tuning typically involves adjusting settings like:
+
+C: Controls how much the model should focus on fitting the data; lower values make it simpler.
+penalty: Determines how the model handles complexity ('l1' for Lasso, 'l2' for Ridge).
+solver: Specifies the method used to find the best solution (e.g., 'liblinear', 'saga').
+max_iter: Sets the maximum number of attempts the model can make to find the solution
+
+These hyperparameters can be tuned using methods like grid search or randomized search to find the best configuration for the model.  
+
+   In addition to these settings, we can adjust the threshold that determines if the model predicts a customer will buy a product or not. This helps improve the results. During training, it's important for the model to give a clear "yes" or "no" answer so it can be judged as either correct or wrong. Changing the threshold affects the model's performance, with some thresholds improving certain metrics while others make them worse. We can plot these changes to find the best balance between accuracy and the chosen metric.
 
 
 # 6. Evaluation
-WIP points:  
-(1) By choosing the right thresholds, we can get good key performance metrics without sacrificing general performance.   
-(2) logistic regression shows general success, better than random guessing  
-
 This section includes:
 1. The choice of performance metrics to fit business objectives
 2. Summary report of model performance and results evaluation
@@ -129,6 +270,6 @@ This metric rewards correct guesses for customers who do not want the product (T
 
 For the products with a low subscription rate: ‘fixed_deposits’, ‘loan’, and ‘credit_card_debit_card’, we are interested in maximizing the True Positive Rate (TPR), also known as Recall. This is calculated by: True Positive (TP), False Negative (FN)  
 TPR = TP / (TP + FN)   
-This metric captures the proportion of actual subscribers that the model correctly identifies as wanting the product. Since only a small fraction of customers are likely to want these products, our primary objective is to accurately identify these few interested customers to ensure we can target them effectively. Missing these interested customers would mean lost revenue opportunities for the bank. In this situation, we want to reward the model for correctly identifying interested customers (True Positives), while penalizing it for failing to recognize customers who would subscribe to the product (False Negatives).  
+This metric captures the proportion of actual subscribers that the model correctly identifies as wanting the product. Since only a small fraction of customers are likely to want these products, our primary objective is to accurately identify these few interested customers to ensure we can target them effectively. Missing these interested customers would mean lost opportunities for the bank. In this situation, we want to reward the model for correctly identifying interested customers (True Positives), while penalizing it for failing to recognize customers who would subscribe to the product (False Negatives).  
 
 It is important to note that while focusing on metrics like TNR for high subscription products and TPR (or recall) for low subscription products, it's important to also report accuracy alongside those metrics. Accuracy provides a general view of the model's overall performance, reflecting its ability to make correct predictions across both positive and negative classes. For high subscription rate products, accuracy ensures that TNR improvements do not come at the expense of general performance. For low subscription rate products, accuracy helps avoid overfitting to recall by balancing the correct classification of both interested and uninterested customers.
