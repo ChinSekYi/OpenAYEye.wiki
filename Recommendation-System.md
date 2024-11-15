@@ -17,7 +17,7 @@
 6. [Evaluation](#6-evaluation)
    - [6.1 Evaluation of model to meet business objectives](#61-evaluation-of-model-to-meet-business-objectives)
    - [6.2 Limitations of current approach](#62-limitations-of-current-approach)
-   - [6.3 Suggestions for model improvements](#63-sugestions-for-model-improvements)
+   - [6.3 Suggestions for model improvements](#63-suggestions-for-model-improvements)
 
 <br>
 
