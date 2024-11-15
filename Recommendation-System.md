@@ -1,6 +1,6 @@
 ## Table of Contents
 
-1. [Specific Purpose](#1-purpose)
+1. [Purpose](#1-purpose)
 2. [Answering the real time challenge](#2-answering-the-real-time-challenge)
 3. [Data Source specifically for recommendation system](#3-Data-Source)
    - [3.1 Data Understanding](#31-data-understanding)
