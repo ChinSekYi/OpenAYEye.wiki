@@ -1,6 +1,6 @@
-The customer segments given by RFM analysis are each analyzed in terms of customer engagement and churn, with the resulting models interpreted using Shapley Additive explanations (SHAP).
+The customer segments given by RFM analysis are each analyzed in terms of customer engagement and churn, with the resulting models interpreted using **Shapley Additive explanations (SHAP)**.
 
-From the RFM model, there are 4 segments, which are Loyal Customers, At-risk Customers, New Customers and Hibernating customers. We want to investigate how customer behaviors and preferences vary across different segments. To achieve this objective, we used SHAP, which is a method for interpreting machine learning models by attributing each feature's contribution to a prediction. It uses concepts from game theory to fairly distribute the impact of features, showing how each one influences the final output. Positive SHAP values indicate features that increase the prediction, while negative values decrease it. SHAP provides both global and local interpretability, helping to understand overall model behavior as well as individual predictions. SHAP is then conducted on merged dataset which contains customer segment, campaign and churn details.
+From the `RFM` model, there are 4 segments, which are Loyal Customers, At-risk Customers, New Customers and Hibernating customers. We want to investigate how customer behaviors and preferences vary across different segments. To achieve this objective, we used SHAP, which is a method for interpreting machine learning models by attributing each feature's contribution to a prediction. It uses concepts from game theory to fairly distribute the impact of features, showing how each one influences the final output. Positive SHAP values indicate features that increase the prediction, while negative values decrease it. SHAP provides both global and local interpretability, helping to understand overall model behavior as well as individual predictions. SHAP is then conducted on merged dataset which contains customer segment, campaign and churn details.
 
 
 # 1. Data Loading and Preprocessing
@@ -16,10 +16,10 @@ Categorical columns are converted into ordinal using `OrdinalEncoder`, while num
 `Pipe` is a custom-made class that creates a pipeline object that conducts Synthetic Minority Oversampling Technique (SMOTE) on dataset which are imbalanced and creates a `CLFSwitcher` object.
 
 # 5. Training
-CLFSwitcher class was utilized to initialize an XGBClassifier. This classifier is then passed into a pipeline object, which is then optimized using GridSearchCV. Training was done on both RFM_engage and RFM_churn to obtain two models and return the results into a dictionary.
+`CLFSwitcher` class was utilized to initialize an XGBClassifier. This classifier is then passed into a pipeline object, which is then optimized using `GridSearchCV`. Training was done on both `RFM_engage` and `RFM_churn` datasets to obtain two models and return the results into a dictionary.
 
 # 6. Evaluation
-`explain` is a method used to retrieve shap values and selected feature in a `Dataframe` for analysis.
+`explain` is a method used to retrieve `shap` values and selected feature in a `Dataframe` for analysis.
 Note that all axes are scaled for subsequent plots. x-axis represents the intensity of the variable that affects the customer's decision. y-axis is the shap value, where higher positive values mean that customer will have a higher chance of doing that action, while negative values mean that customer will less likely to do that action. In the case of RFM_engage, the action that we investigate is whether customer will convert or not, while in the case of RFM_churn, the action that we investigate is whether customer will churn or not.
 
 ## 6.1 Loyal Customers
@@ -82,6 +82,6 @@ To reduce churn:
 * Focus on customers with lower total_debt
 
 # 7. Opportunities for Targeted Marketing
-From the RFM_engage plots, we should conduct conversion_campaigns for all 4 groups of customers at specific timing for each segment. In general, conducting campaigns during the peak months such as January and December are effective for most customer segment types except for Hibernating customers. We should also target customers with higher-income. For Hibernating customers, much more campaign budget is required for them to convert as compared to other customer segments.
+From the `RFM_engage` plots, we should conduct conversion_campaigns for all 4 groups of customers at specific timing for each segment. In general, conducting campaigns during the peak months such as January and December are effective for most customer segment types except for Hibernating customers. We should also target customers with higher-income. For Hibernating customers, much more campaign budget is required for them to convert as compared to other customer segments.
 
-From the RFM_churn plots, we should retain customers with higher age and lower debt to reduce the likelihood of them exiting from the bank.
+From the `RFM_churn` plots, we should retain customers with higher age and lower debt to reduce the likelihood of them exiting from the bank.
