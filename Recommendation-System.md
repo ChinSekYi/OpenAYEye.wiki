@@ -3,18 +3,17 @@
 1. [Specific Purpose](#1-purpose)
 2. [Key Concepts and Terminology](#2-Key-Concepts-and-Terminology)
 3. [Data Source](#3-Data-Source)
-   - [3.1 Data Understanding](#31-data-dictionary)
+   - [3.1 Data Understanding](#31-data-understanding)
    - [3.2 Data Dictionary](#32-data-dictionary)
 4. [Data Preparation](#4-data-preparation)
-   - [4.1 Data Cleaning Process](#41-data-cleaning-process)
+   - [4.1 Data Cleaning Process](#41-data-cleaning-processes)
    - [4.2 Feature engineering techniques](#42-feature-engineering-techniques)
 5. [Modelling](#5-modelling)
-   - [5.1 Model Overview](#51-model-overview)
-   - [5.2 Justification for Model Structure and Benefits to Businesses](#52-justification-for-model-structure-and-benefits-to-businesses)
-   - [5.3 Business Benefits and Ease for Stakeholders](#53-business-benefits-and-ease-for-stakeholders)
-   - [5.4 Rationale for Using Random Forest Regressor for ROI Model](#54-rationale-for-using-random-forest-regressor-for-roi-model)
-   - [5.5 Evaluation Metrics](#55-evaluation-metrics)
-   - [5.6 Model with Improved Relational Data](#56-model-with-improved-relational-data)
+   - [5.1 Modelling techniques considered](#51-model-techniques-considered)
+   - [5.2 Model selection criteria](#52-model-selection-criteria)
+   - [5.3 Detailed description of chosen model](#53-detailed-description-of-chosen-model)
+   - [5.4 Model Optimisation](#54-model-optimisation)
+   - [5.5 Model performance metrics and interpretation](#55-model-performance-metrics-and-interpretation)
 6. [Evaluation](#6-evaluation)
    - [6.1 Results Summary](#61-results-summary)
    - [6.2 Observations](#62-observations)
@@ -136,8 +135,8 @@ The categorical columns are: 'gender', 'customer_relation_type', 'residence_inde
 After one hot encoding the number of columns went from 17 columns to 70 columns
 
 
-# 5. Modeling
-5.1) Modelling techniques considered
+# 5. Modelling
+# 5.1 Modelling techniques considered
 
 Given that the task is to find out which product we should prioritise showing to customers we decided to treat it as a classification problem, where we need to predict the likelihood of a customer wanting each product (hereby referred to as the desirability of the product). The approach we will take is if a customer does not have a product but the model believes a product is highly desireable to an inidividual, we will market that product to the customer. Hence after using machine learning to find out the desirability of all products, we will rank the products according to their desirability and prioritise the most desire product, if the customer does not have this product yet. The rationale behind this is that if a customer already has a product it would be a waste of resources to market the same exact product to the customer again.     
 This method is also referred to as a pointwise learning to rank approach, and it excels as it is simple, flexible, and efficient for use in large datasets, like the ones that we will work with in a bank.  
@@ -153,7 +152,7 @@ Neural Network: Learns patterns like the human brain
 Gradient Boosting: Improves predictions by learning from mistakes.  
 
 
-5.2) Model selection criteria
+# 5.2 Model selection criteria
 
 We start by considering the context of our dataset and our task:  
 
@@ -178,7 +177,7 @@ In conclusion, Logistic Regression provides a good balance of accuracy, efficien
 
 
 
-5.3) Detailed description of chosen model
+# 5.3 Detailed description of chosen model
 
 Logistic Regression is a machine learning model we can use to predict the probability of an event, providing an output between 0 and 1. In the context of this task it is calculating the probability a customer wants a particular product based on information about them, we will do this for all products in the bank.
 
@@ -199,7 +198,7 @@ The desirability is ranked from highest to lowest in a list. Next we go down the
 
 
 
-5.4) Model optimisation
+# 5.4 Model optimisation  
 Here we answer two questions:
 
 1) What performance metric(s) to use to assess the model? 
@@ -227,7 +226,7 @@ These hyperparameters can be tuned using methods like grid search or randomized 
 
    In addition to these settings, we can adjust the threshold that determines if the model predicts a customer will buy a product or not. This helps improve the results. During training, it's important for the model to give a clear "yes" or "no" answer so it can be judged as either correct or wrong. Changing the threshold affects the model's performance, with some thresholds improving certain metrics while others make them worse. We can plot these changes to find the best balance between accuracy and the chosen metric.
 
-5.5) Model performance metrics and interpretation
+# 5.5 Model performance metrics and interpretation  
 This involves two questions:
 
 1) What performance metric(s) to use to assess the model? 
