@@ -1,5 +1,5 @@
 # 1. Purpose
-The RFM (Recency, Frequency, Monetary) model is used in customer segmentation to analyze and categorize customers based on their purchasing behavior.
+The **RFM** (Recency, Frequency, Monetary) model is used in customer segmentation to analyze and categorize customers based on their purchasing behavior.
 
 # 2. Justification of the choice of model
 
@@ -12,15 +12,15 @@ RFM analysis helps to identify which customers to invest in, which to nurture, a
 
 Each of its components reflects a key aspect of customer behavior:
 
-* Recency: How recently a customer has made a purchase. Indicates engagement and potential interest. Customers who have purchased recently are more likely to respond to marketing efforts and promotions.
-* Frequency: How often a customer makes a purchase. Measures loyalty and ongoing engagement. Frequent buyers have greater attachment to the business and can be targeted with loyalty programs or special offers.
-* Monetary Value: How much a customer spends. Reflects customer value and profitability. High spenders are valuable for driving revenue and can be rewarded with exclusive perks.
+* **Recency**: How recently a customer has made a purchase. Indicates engagement and potential interest. Customers who have purchased recently are more likely to respond to marketing efforts and promotions.
+* **Frequency**: How often a customer makes a purchase. Measures loyalty and ongoing engagement. Frequent buyers have greater attachment to the business and can be targeted with loyalty programs or special offers.
+* **Monetary Value**: How much a customer spends. Reflects customer value and profitability. High spenders are valuable for driving revenue and can be rewarded with exclusive perks.
 
 
 
 # 3. Data Preparation
 ## 3.1 Data sources and collection methods
-* We used users and transactions table from the main data sources.
+* We used `users` and `transactions` table from the main data sources.
 * These data are collected from [UCI Bank Marketing Dataset](https://www.kaggle.com/datasets/janiobachmann/bank-marketing-dataset).
 
 ## 3.2 Data dictionary
@@ -74,8 +74,8 @@ The last 5 rows of dataset:
 | 9993 |          0598 | Valerie Scott  |            50 |               79 | Female   | 6695 River Lane              |           3 | Monroe    | MI      |     48161 |         42 |         -83 |               19736 |           40246 |        74352 |          641 |                  5 |          0 |       0 |         1 |      0 |       10 | 2012-08-14 13:19:00 |
 
 Categorical Columns:
-* gender: there are 5095 Female and 4901 Male.
-* num_credit_cards: most customers have 3 credit_cards, less customers have 9 credit_cards.
+* `gender`: there are 5095 `Female` and 4901 `Male`.
+* `num_credit_cards`: most customers have 3 `credit_cards`, less customers have 9 `credit_cards`.
 
 |   num_credit_cards |   count |
 |-------------------:|--------:|
@@ -89,9 +89,9 @@ Categorical Columns:
 |                  8 |     149 |
 |                  9 |      19 |
 
-* deposits: There are 797 customers with deposits and 9197 with no deposits.
+* `deposits`: There are 797 customers with deposits and 9197 with no deposits.
 
-* cards: There are 8776 customers with no cards, 1218 with cards.
+* `cards`: There are 8776 customers with no cards, 1218 with cards.
 
 Numerical Columns:
 
