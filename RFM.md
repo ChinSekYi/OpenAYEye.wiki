@@ -129,7 +129,7 @@ Numerical Columns:
 * There are negative values of `amount`.
 
 ## 3.4 Data quality assessment
-3.4.1 Completeness Check
+**3.4.1 Completeness Check**
 ``` python
 # rfm.df is the raw dataset
 rfm.df.isna().sum()
@@ -142,14 +142,15 @@ rfm.df.isna().sum()
 ```
 * No empty strings or placeholders.
 
-3.4.2 Consistency Check
+**3.4.2 Consistency Check**
 ```python
+## Get datatypes for each column
 rfm.df.dtypes
 ```
 * `per_captia_income`, `yearly_income`, `total_debt`, `amount` should be float instead of object
 * `deposits`, `cards`, `accounts`, `loan` should be categorical instead of int.
 
-3.4.3 Accuracy Check
+**3.4.3 Accuracy Check**
 ```python
 import seaborn as sns
 sns.boxplot(x=rfm.df['current_age'])  # Boxplot for outliers
@@ -159,14 +160,14 @@ rfm.df[(rfm.df['current_age'] < 0) | (rfm.df['current_age'] > 100)]
 
 * `customer_id` = 103 has `current_age` 101 which is considered outlier.
 
-3.4.4 Validity Check
+**3.4.4 Validity Check**
 ```python
 # Check if customer_id is unique
 rfm.df['customer_id'].nunique() == len(rfm.df) # False
 ```
 * There are duplicate `customer_id`, indicating that a customer have multiple transactions.
 
-3.4.5 Uniqueness Check
+**3.4.5 Uniqueness Check**
 ```python
 # Check if any duplicated rows
 rfm.df.duplicated().sum() # 0
