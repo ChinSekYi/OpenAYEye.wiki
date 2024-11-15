@@ -383,13 +383,13 @@ We start by considering the context of our dataset and our task:
 
 Based on these criteria, we chose Logistic Regression.
 
-** Why logistic regression? **   
+**Why logistic regression?**   
 
 Handles Large Datasets: Logistic Regression is computationally efficient and can handle large datasets like those we would have from a bank.
 Produces Probability Scores: It directly outputs probabilities (between 0 and 1), which can be interpreted as desirability scores.  
 Interpretability: Logistic Regression models are relatively easy to interpret. Coefficients associated with each feature can provide insights into the importance of different factors influencing the outcome.  
 
-** Why not the other models?  **  
+**Why not the other models?**
 
 Decision Trees, Random Forests, and Gradient Boosting: While these models can be highly accurate, they can be less interpretable, especially as they become more complex.  
 Support Vector Machines: While effective for classification, they might not be as efficient for large datasets and can be less interpretable.  
@@ -403,7 +403,7 @@ In conclusion, Logistic Regression provides a good balance of accuracy, efficien
 
 Logistic Regression is a machine learning model we can use to predict the probability of an event, providing an output between 0 and 1. In the context of this task it is calculating the probability a customer wants a particular product based on information about them, we will do this for all products in the bank.
 
-** How It Works:  **
+**How It Works:**
 
 Weighted Features and Likeliness Values: Logistic Regression takes each feature (such as customer income or age) and multiplies it by a weight specific to that feature, producing a "likelihood factor." These likelihood factors represent how much each feature contributes to the final probability. All likelihood factors are then summed, forming a combined value that represents the overall likelihood that a customer would want the product.
 
