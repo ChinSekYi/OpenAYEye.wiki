@@ -21,21 +21,99 @@ Each of its components reflects a key aspect of customer behavior:
 # 3. Data Preparation
 3.1 Data sources and collection methods
 * We used users and transactions table from the main data sources.
-* These data are collected from the [UCI Bank Marketing Dataset](https://www.kaggle.com/datasets/janiobachmann/bank-marketing-dataset).
+* These data are collected from [UCI Bank Marketing Dataset](https://www.kaggle.com/datasets/janiobachmann/bank-marketing-dataset).
 
 3.2 Data dictionary
+* 
 
 3.3 Initial data exploration findings
+* 
 
 3.4 Data quality assessment
+3.4.1 Completeness Check
+``` python
+# rfm.df is the raw dataset
+rfm.df.isna().sum()
+```
+|                   |    0 |
+|:------------------|-----:|
+| customer_id       |    0 |
+| person            |    0 |
+| current_age       |    0 |
+| retirement_age    |    0 |
+| gender            |    0 |
+| address           |    0 |
+| apartment         | 7240 |
+| city              |    0 |
+| state             |    0 |
+| zipcode           |    0 |
+| latitude          |    0 |
+| longitude         |    0 |
+| per_capita_income |    0 |
+| yearly_income     |    0 |
+| total_debt        |    0 |
+| fico_score        |    0 |
+| num_credit_cards  |    0 |
+| deposits          |    0 |
+| cards             |    0 |
+| account           |    0 |
+| loan              |    0 |
+| amount            |    0 |
+| date              |    0 |
+``` python
+# rfm.df is the raw dataset
+(rfm.df == '').sum()
+```
+|                   |   0 |
+|:------------------|----:|
+| customer_id       |   0 |
+| person            |   0 |
+| current_age       |   0 |
+| retirement_age    |   0 |
+| gender            |   0 |
+| address           |   0 |
+| apartment         |   0 |
+| city              |   0 |
+| state             |   0 |
+| zipcode           |   0 |
+| latitude          |   0 |
+| longitude         |   0 |
+| per_capita_income |   0 |
+| yearly_income     |   0 |
+| total_debt        |   0 |
+| fico_score        |   0 |
+| num_credit_cards  |   0 |
+| deposits          |   0 |
+| cards             |   0 |
+| account           |   0 |
+| loan              |   0 |
+| amount            |   0 |
+| date              |   0 |
+
+* 7240 Missing values for `apartment`
+* No empty strings or placeholders.
+
+3.4.2 Consistency Check
+
+3.4.3 Accuracy Check
+
+3.4.4 Validity Check
+
+3.4.5 Uniqueness Check
+
+3.4.6 Timeliness Check
+
+
+3.4.2 
 
 # 4. Data Understanding
 4.1 Data cleaning processes
+* `apartment` column is dropped due to large number of missing values.
+
+4.2 Feature engineering techniques
 * Some demographic columns such as `retirement_age`, `address` are dropped as RFM only focuses on spending behavior and not the background of the customers. Only `age`, `gender`, `yearly_income` remain.
 * We renamed `current_age` as `age` to standardize with columns from other tables.
 * `yearly_income` and `total_debt` are converted into float.
-
-4.2 Feature engineering techniques
 
 4.3 SQL queries used for data transformation (with explanations)
 ```python
