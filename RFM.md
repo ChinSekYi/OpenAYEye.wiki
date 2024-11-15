@@ -19,92 +19,58 @@ Each of its components reflects a key aspect of customer behavior:
 
 
 # 3. Data Preparation
-3.1 Data sources and collection methods
+## 3.1 Data sources and collection methods
 * We used users and transactions table from the main data sources.
 * These data are collected from [UCI Bank Marketing Dataset](https://www.kaggle.com/datasets/janiobachmann/bank-marketing-dataset).
 
-3.2 Data dictionary
+## 3.2 Data dictionary
 * 
 
-3.3 Initial data exploration findings
+## 3.3 Initial data exploration findings
 * 
 
-3.4 Data quality assessment
+## 3.4 Data quality assessment
 3.4.1 Completeness Check
 ``` python
 # rfm.df is the raw dataset
 rfm.df.isna().sum()
 ```
-|                   |    0 |
-|:------------------|-----:|
-| customer_id       |    0 |
-| person            |    0 |
-| current_age       |    0 |
-| retirement_age    |    0 |
-| gender            |    0 |
-| address           |    0 |
-| apartment         | 7240 |
-| city              |    0 |
-| state             |    0 |
-| zipcode           |    0 |
-| latitude          |    0 |
-| longitude         |    0 |
-| per_capita_income |    0 |
-| yearly_income     |    0 |
-| total_debt        |    0 |
-| fico_score        |    0 |
-| num_credit_cards  |    0 |
-| deposits          |    0 |
-| cards             |    0 |
-| account           |    0 |
-| loan              |    0 |
-| amount            |    0 |
-| date              |    0 |
+* 7240 Missing values for `apartment`
+
 ``` python
 # rfm.df is the raw dataset
 (rfm.df == '').sum()
 ```
-|                   |   0 |
-|:------------------|----:|
-| customer_id       |   0 |
-| person            |   0 |
-| current_age       |   0 |
-| retirement_age    |   0 |
-| gender            |   0 |
-| address           |   0 |
-| apartment         |   0 |
-| city              |   0 |
-| state             |   0 |
-| zipcode           |   0 |
-| latitude          |   0 |
-| longitude         |   0 |
-| per_capita_income |   0 |
-| yearly_income     |   0 |
-| total_debt        |   0 |
-| fico_score        |   0 |
-| num_credit_cards  |   0 |
-| deposits          |   0 |
-| cards             |   0 |
-| account           |   0 |
-| loan              |   0 |
-| amount            |   0 |
-| date              |   0 |
-
-* 7240 Missing values for `apartment`
 * No empty strings or placeholders.
 
 3.4.2 Consistency Check
+```python
+rfm.df.dtypes
+```
+* `per_captia_income`, `yearly_income`, `total_debt`, `amount` should be float instead of object
+* `deposits`, `cards`, `accounts`, `loan` should be categorical instead of int.
 
 3.4.3 Accuracy Check
+```python
+import seaborn as sns
+sns.boxplot(x=rfm.df['current_age'])  # Boxplot for outliers
+rfm.df[(rfm.df['current_age'] < 0) | (rfm.df['current_age'] > 100)]
+```
+![image](https://github.com/user-attachments/assets/c28e1940-eec8-400f-9783-4491cf1dae4a)
+
+* customer_id = 103 has current_age 101 which is considered outlier.
 
 3.4.4 Validity Check
+```python
+rfm.df['customer_id'].nunique() == len(rfm.df) # False
+```
+* There are duplicate customer_id, indicating that a customer have multiple transactions.
 
 3.4.5 Uniqueness Check
-
-3.4.6 Timeliness Check
-
-
-3.4.2 
+```python
+rfm.df.duplicated().sum() # 0
+```
+* There are no duplicated rows.
 
 # 4. Data Understanding
 4.1 Data cleaning processes
