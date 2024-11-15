@@ -42,7 +42,7 @@ Each of its components reflects a key aspect of customer behavior:
 # 3. Data Preparation
 ## 3.1 Data sources and collection methods
 * We used `users` and `transactions` table from the main data sources.
-* These data are collected from [UCI Bank Marketing Dataset](https://www.kaggle.com/datasets/janiobachmann/bank-marketing-dataset).
+* These data are collected from [Credit Card Transactions](https://www.kaggle.com/datasets/ealtman2019/credit-card-transactions/data).
 
 ## 3.2 Data dictionary
 
