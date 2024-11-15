@@ -279,3 +279,4 @@ RFM segmentation emphasizes historical purchase data, which can overlook new or 
 * Use Predictive Analytics to Anticipate Future Behavior
     * Churn Prediction Models: Implement predictive models to estimate the likelihood of customer churn based on various factors, such as inactivity or customer satisfaction. This helps prioritize “at-risk” customers more effectively than the RFM model alone.
     * Propensity Modeling: Build models to predict a customer’s likelihood of purchasing additional products (e.g., cross-sell or up-sell opportunities). This allows for targeting potential high-value customers that RFM may overlook.
+<br>
