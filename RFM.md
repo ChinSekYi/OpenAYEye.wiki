@@ -96,16 +96,16 @@ Categorical Columns:
 Numerical Columns:
 
 ![image](https://github.com/user-attachments/assets/5588cc34-8088-4a1e-94fa-e843100132ef)
-* current_age is approximately normally distributed.
+* `current_age` is approximately normally distributed.
 
 ![image](https://github.com/user-attachments/assets/6fbf089b-14e7-4fef-b270-13a0a7f1dcee)
-* yearly_income is slightly right-skewed.
+* `yearly_income` is slightly right-skewed.
 
 ![image](https://github.com/user-attachments/assets/d6d386a1-c5c1-4aff-a4dc-4aa3272be9ae)
-* total_debt is right-skewed.
+* `total_debt` is right-skewed.
 
 ![image](https://github.com/user-attachments/assets/0c8e45dc-2c66-4825-960f-798a89e686df)
-* There are negative values of amount.
+* There are negative values of `amount`.
 
 ## 3.4 Data quality assessment
 3.4.1 Completeness Check
@@ -136,14 +136,14 @@ rfm.df[(rfm.df['current_age'] < 0) | (rfm.df['current_age'] > 100)]
 ```
 ![image](https://github.com/user-attachments/assets/c28e1940-eec8-400f-9783-4491cf1dae4a)
 
-* customer_id = 103 has current_age 101 which is considered outlier.
+* `customer_id` = 103 has `current_age` 101 which is considered outlier.
 
 3.4.4 Validity Check
 ```python
 # Check if customer_id is unique
 rfm.df['customer_id'].nunique() == len(rfm.df) # False
 ```
-* There are duplicate customer_id, indicating that a customer have multiple transactions.
+* There are duplicate `customer_id`, indicating that a customer have multiple transactions.
 
 3.4.5 Uniqueness Check
 ```python
@@ -177,7 +177,7 @@ with engine.connect() as db:
     fetched = pd.DataFrame(db.execute(query_string).fetchall())
     db.close()
 ```
-sqlalchemy is the Python SQL toolkit and Object Relational Mapper that gives application developers the full power and flexibility of SQL. Firstly, we import relevant functions from sqlalchemy. Initialize a connection engine using the connection string defined by SQLALCHEMY_DATABASE_URL. This string specifies the database type. Following that, we selected all columns from `users` table, `amount` and `date` from `transactions` table.
+`sqlalchemy` is the Python SQL toolkit and Object Relational Mapper that gives application developers the full power and flexibility of SQL. Firstly, we import relevant functions from `sqlalchemy`. Initialize a connection engine using the connection string defined by `SQLALCHEMY_DATABASE_URL`. This string specifies the database type. Following that, we selected all columns from `users` table, `amount` and `date` from `transactions` table.
 
 4.4 Final dataset structure
 The first 5 rows of the RFM dataset:
