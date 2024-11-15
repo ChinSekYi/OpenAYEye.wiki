@@ -177,15 +177,15 @@ rfm.df.duplicated().sum() # 0
 <br>
 
 # 4. Data Understanding
-4.1 Data cleaning processes
+**4.1 Data cleaning processes**
 * `apartment` column is dropped due to large number of missing values.
 
-4.2 Feature engineering techniques
+**4.2 Feature engineering techniques**
 * Some demographic columns such as `retirement_age`, `address` are dropped as RFM only focuses on spending behavior and not the background of the customers. Only `age`, `gender`, `yearly_income` remain.
 * We renamed `current_age` as `age` to standardize with columns from other tables.
 * `yearly_income` and `total_debt` are converted into float.
 
-4.3 SQL queries used for data transformation (with explanations)
+**4.3 SQL queries used for data transformation (with explanations)**
 ```python
 import sqlalchemy
 from sqlalchemy.ext.declarative import declarative_base
@@ -203,7 +203,7 @@ with engine.connect() as db:
 ```
 `sqlalchemy` is the Python SQL toolkit and Object Relational Mapper that gives application developers the full power and flexibility of SQL. Firstly, we import relevant functions from `sqlalchemy`. Initialize a connection engine using the connection string defined by `SQLALCHEMY_DATABASE_URL`. This string specifies the database type. Following that, we selected all columns from `users` table, `amount` and `date` from `transactions` table and the results will be in `fetched`.
 
-4.4 Final dataset structure
+**4.4 Final dataset structure**
 The first 5 rows of the `RFM` dataset:
 |    |   customer_id |   age | gender   |   yearly_income |   total_debt |   deposits |   cards |   account |   loan | segment         |
 |---:|--------------:|------:|:---------|----------------:|-------------:|-----------:|--------:|----------:|-------:|:----------------|
@@ -227,7 +227,7 @@ The last 5 rows of the `RFM` dataset:
 
 # 5. Modeling
 
-5.1 Quantifying of Key metrics:
+**5.1 Quantifying of Key metrics:**
 * **Recency**:
     * We calculated the difference between the most recent transaction date and the last transaction date for each customer. 
     * The result is measured in days, which represents the number of days since the customer's last transaction.
