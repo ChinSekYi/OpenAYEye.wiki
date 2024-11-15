@@ -159,14 +159,14 @@ For example, if a size column with 6 unique classes (S, M, L, XL, XXL, XXXL) is 
 
 We wish to minimize the number of new columns created to reduce dimensionality, enhance training efficiency, and avoid overfitting. To achieve this, we will identify features with the most unique classes and consolidate those categories to lower their count.
 
-From the data exploration plot (WIP: hyperlink), we find that province_name has the highest number of classes. We will reduce the number of classes in province_name by grouping the provinces into 5 regions of spain, namely north, south, east, west, and central. 
+From the data exploration plot](#332-correlation-matrix), we find that province_name has the highest number of classes. We will reduce the number of classes in province_name by grouping the provinces into 5 regions of spain, namely north, south, east, west, and central. 
 
 Another consideration from the [data exploration plot](#332-correlation-matrix) is that here are many unique classes in join_channel, but its values are in 3 letter codes such as KAB or KFF. This combined with the fact that these are in a spanish context makes it hard to decipher accurately what these codes means. We have made an attempt to translate it and noticed the join channels can vary widely from "hospital partnership" to "career expo". We hence decided not to group the values in this column as knowing which specific channel a customer joined through could be crucial information on what product they would prefer.  
 
 
  4.2.2) Dropping redundant columns
 
-From the correlation matrix earlier (WIP hyper link), we found that the following 4 features:
+From the [correlation matrix earlier](#332-correlation-matrix), we found that the following 4 features:
 customer_type_start_month,
 spouse_employee_index,
 address_type,
