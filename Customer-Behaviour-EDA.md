@@ -1,6 +1,6 @@
 ## Table of Contents
 
-1. [Data Loading and Preprocessing](#data-loading-and-preprocessing)
+1. [idk](https://github.com/ChinSekYi/OpenAYEye/wiki/Customer-Behaviour-EDA#1-data-loading-and-preprocessing)
 2. [Data Transformation](#data-transformation)
 3. [Models](#models)
 4. [Pipeline](#pipeline)
