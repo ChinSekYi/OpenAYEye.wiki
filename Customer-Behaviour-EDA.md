@@ -1,12 +1,13 @@
 ## Table of Contents
 
-1. [Data Loading and Preprocessing](#prioritized-list-of-recommendations)
-2. [Data Transformation](#Implementation-roadmap)
-3. [Models](#expected-impact-of-each-recommendation)
+1. [Data Loading and Preprocessing](#data-loading-and-preprocessing)
+2. [Data Transformation](#data-transformation)
+3. [Models](#models)
 4. [Pipeline](#pipeline)
 5. [Training](#training)
 6. [Evaluation](#evaluation)
-7. [Opportunities for Targeted Marketing](#opportunities)
+7. [Opportunities for Targeted Marketing](#opportunities-for-targeted-marketing)
+
 
 The customer segments given by RFM analysis are each analyzed in terms of customer engagement and churn, with the resulting models interpreted using **Shapley Additive explanations (SHAP)**.
 
