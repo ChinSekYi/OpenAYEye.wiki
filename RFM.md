@@ -73,7 +73,7 @@ Each of its components reflects a key aspect of customer behavior:
 | date              | date              | datetime64[ns] | Date of the recorded transaction                 | 2003-08-14 17:52:00 | False      |
 
 ## 3.3 Initial data exploration findings
-* Raw dataset have 9994 rows and 23 columns.
+* Raw dataset have **9994** rows and **23** columns.
 The first 5 rows of dataset:
 
 |    |   customer_id | person           |   current_age |   retirement_age | gender   | address               |   apartment | city       | state   |   zipcode |   latitude |   longitude |   per_capita_income |   yearly_income |   total_debt |   fico_score |   num_credit_cards |   deposits |   cards |   account |   loan |   amount | date                |
@@ -110,9 +110,9 @@ Categorical Columns:
 |                  8 |     149 |
 |                  9 |      19 |
 
-* `deposits`: There are 797 customers with deposits and 9197 with no deposits.
+* `deposits`: There are **797** customers with deposits and **9197** with no deposits.
 
-* `cards`: There are 8776 customers with no cards, 1218 with cards.
+* `cards`: There are **8776** customers with no cards, **1218** with cards.
 
 Numerical Columns:
 
@@ -172,7 +172,9 @@ rfm.df['customer_id'].nunique() == len(rfm.df) # False
 rfm.df.duplicated().sum() # 0
 ```
 * There are no duplicated rows.
+
 <br>
+
 # 4. Data Understanding
 4.1 Data cleaning processes
 * `apartment` column is dropped due to large number of missing values.
@@ -201,7 +203,7 @@ with engine.connect() as db:
 `sqlalchemy` is the Python SQL toolkit and Object Relational Mapper that gives application developers the full power and flexibility of SQL. Firstly, we import relevant functions from `sqlalchemy`. Initialize a connection engine using the connection string defined by `SQLALCHEMY_DATABASE_URL`. This string specifies the database type. Following that, we selected all columns from `users` table, `amount` and `date` from `transactions` table and the results will be in `fetched`.
 
 4.4 Final dataset structure
-The first 5 rows of the RFM dataset:
+The first 5 rows of the `RFM` dataset:
 |    |   customer_id |   age | gender   |   yearly_income |   total_debt |   deposits |   cards |   account |   loan | segment         |
 |---:|--------------:|------:|:---------|----------------:|-------------:|-----------:|--------:|----------:|-------:|:----------------|
 |  0 |          1781 |    76 | Male     |           21867 |        21103 |          0 |       1 |         1 |      0 | At Risk         |
@@ -210,7 +212,7 @@ The first 5 rows of the RFM dataset:
 |  3 |          1329 |    50 | Male     |           46039 |        79738 |          0 |       0 |         1 |      0 | Hibernating     |
 |  4 |          1234 |    52 | Male     |           37686 |        41173 |          0 |       0 |         1 |      0 | Loyal Customers |
 
-The last 5 rows of the RFM dataset:
+The last 5 rows of the `RFM` dataset:
 |      |   customer_id |   age | gender   |   yearly_income |   total_debt |   deposits |   cards |   account |   loan | segment       |
 |-----:|--------------:|------:|:---------|----------------:|-------------:|-----------:|--------:|----------:|-------:|:--------------|
 | 1561 |          1345 |    29 | Male     |           33933 |         5329 |          0 |       0 |         1 |      0 | Hibernating   |
@@ -239,7 +241,9 @@ The last 5 rows of the RFM dataset:
     * These values are then categorized into a monetary score using five quantiles, labeled [1, 2, 3, 4, 5] (where a higher score means higher spending).
 
 In short, our team chose to use quantiles in RFM segmentation. The main reason for choosing quantiles is because it allows for a standardized way to assign scores relative to other customers, making it easier to compare customers within each RFM category (recency, frequency, and monetary). This helps identify the top and bottom performers in each segment, regardless of absolute values, which might vary significantly across industries or customer bases. Furthermore, they are robust to skewness, as they split data into equal parts based on ranks rather than actual values, ensuring balanced segmentation.
+
 <br>
+
 # 6. Results 
 
 After performing the RFM model on the data set, we discovered 4 distinct segments that could allow us to effectively distinguish the customers behavior. 
@@ -263,7 +267,6 @@ Profile: These customers have had minimal interaction with the bank. They are cl
 Value: Low current value, but it’s worth trying a reactivation strategy if banks can identify what went wrong.
 
 <br>
-
 
 # 7. Evaluation
 ## 7.1 Limitations of the current approach
