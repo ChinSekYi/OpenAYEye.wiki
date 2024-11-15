@@ -32,7 +32,68 @@ Fortunately, banks have access to a large amount of data from their customers wh
 
 In this part of the project we will address the question of "Which product should we prioritise showing to customers" by creating a recommendation system that is driven by data. To do this we will go through how bank data can be cleaned, processed and finally utilised to develop an intepretable machine learning model that can make the data driven recommendations.
 
-# 2. Key Concepts and Terminology
+# 2. Answering the real time challenge
+### Answering the Real-Time Data Challenge
+
+1. **Simulated Datasets for Real-Time Scenarios**  
+   - **Pandemic Scenario (COVID-19):**  
+     The dataset represents gradual changes in customer behavior and economic conditions during a pandemic.  
+     - **Dynamic Scenario Simulation:** The pandemic dataset reflects evolving customer preferences and spending behaviors over time. This allows the system to adapt continuously to the scenario, mimicking real-time crises where prolonged adaptability is crucial.  
+
+   - **Crisis Scenario (Meteor Strike):**  
+     The dataset simulates abrupt changes caused by a sudden crisis event.  
+     - **Crisis Simulation:** It tests the algorithm's immediate responsiveness to a single disruptive event, verifying its ability to adapt rapidly while maintaining prediction quality.
+
+2. **Performance and Resilience Measurement**  
+   - The model's output is evaluated across three datasets: the original, pandemic, and meteor scenarios.  
+   - This helps measure the algorithm's resilience and ensures its predictions remain accurate even under unforeseen shifts.
+
+---
+
+### Adjustments for Hypothetical Meteor Dataset  
+
+1. **Population Adjustment:**  
+   - Assumes a 90% reduction in the population of Spain’s northern states due to external factors.  
+   - Models population dynamics with the remaining 10% representing those who stayed or relocated.  
+
+2. **Gross Income Adjustment:**  
+   - Assumes a 20% reduction in gross income, reflecting the economic impact of workforce reductions.  
+   - Proportional income loss is calculated based on an equal distribution of the population across Spain.
+
+---
+
+### Adjustments for Hypothetical COVID-19 Dataset  
+
+1. **Deceased Index Adjustment:**  
+   - Based on population data from Worldometer and mortality percentages from the Real Instituto Elcano.  
+   - Reflects a 0.15% population decline over two years, translating to a monthly decrease of 0.00625%.  
+
+2. **Gross Income Adjustment:**  
+   - Incorporates a 10% GDP decline over two years, as reported by the Real Instituto Elcano.  
+   - Adjusted as a monthly decrease of 0.4167% (1/24th per month).
+
+---
+
+### Why Labels Do Not Change in This Dataset  
+
+1. **Loans:**  
+   - Long-term financial commitments with minimal short-term responsiveness.  
+   - Major changes, such as defaults, are rare and occur gradually due to legal and policy processes.
+
+2. **Fixed Deposits:**  
+   - Incentivized to remain until maturity, reducing premature withdrawals even during crises.  
+   - Interest rate adjustments are rare and do not significantly impact stability.
+
+3. **Credit Cards:**  
+   - Cancellation during crises is less likely as customers may rely on credit for financial stability.  
+   - Banks prioritize stabilizing core operations, delaying cancellation processes.
+
+4. **Bank Accounts:**  
+   - Account creation or closure reflects long-term decisions rather than short-term crises.  
+   - Accounts act as financial anchors, minimizing abrupt changes in their status.
+
+In summary, these financial products reflect long-term commitments, making their labels relatively resistant to rapid change during crises.
+
 
 
 # 3. Data Source
