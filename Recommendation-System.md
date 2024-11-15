@@ -3,6 +3,7 @@
 1. [Specific Purpose](#1-purpose)
 2. [Key Concepts and Terminology](#2-Key-Concepts-and-Terminology)
 3. [Data Understanding](#3-data-understanding)
+   - [3.1 Data Dictionary](##3.1-Data-Dictionary)
 4. [Data Preparation](#4-data-preparation)
    - [4.1 Data Cleaning for Dataset 1](#41-data-cleaning-for-dataset-1)
    - [4.3 Join Dataset 1 & Dataset 2](#43-join-dataset-1--dataset-2)
@@ -28,6 +29,7 @@ When it comes to advertising multiple products to customers a significant proble
 Fortunately, banks have access to a large amount of data from their customers which if utilised properly, can be a powerful asset to make data driven decisions and signifcantly boost the success rate of marketing campaigns. However another problem appears: the potential of data is difficult to harness due to its cryptic and indirect nature. It is difficult to understand how seemingly irrelevant pieces of information can suggest that a customer is more receptive to a particular product.
 
 In this part of the project we will address the question of "Which product should we prioritise showing to customers" by creating a recommendation system that is driven by data. To do this we will go through how bank data can be cleaned, processed and finally utilised to develop an intepretable machine learning model that can make the data driven recommendations.
+
 # 2. Key Concepts and Terminology
 
 
