@@ -15,10 +15,9 @@
    - [5.4 Model Optimisation](#54-model-optimisation)
    - [5.5 Model performance metrics and interpretation](#55-model-performance-metrics-and-interpretation)
 6. [Evaluation](#6-evaluation)
-   - [6.1 Results Summary](#61-results-summary)
-   - [6.2 Observations](#62-observations)
-   - [6.3 Key Takeaways](#63-key-takeaways)
-   - [6.4 Conclusion](#64-conclusion)
+   - [6.1 Evaluation of model to meet business objectives](#61-evaluation-of-model-to-meet-business-objectives)
+   - [6.2 Limitations of current approach](#62-limitations-of-current-approach)
+   - [6.3 Suggestions for model improvements](#63-sugestions-for-model-improvements)
 
 <br>
 
@@ -256,6 +255,7 @@ These hyperparameters can be tuned using methods like grid search or randomized 
 
 
 # 6. Evaluation
+# 6.1 Evaluation of model to meet business objectives
 This section includes:
 1. The choice of performance metrics to fit business objectives
 2. Summary report of model performance and results evaluation
@@ -273,3 +273,14 @@ TPR = TP / (TP + FN)
 This metric captures the proportion of actual subscribers that the model correctly identifies as wanting the product. Since only a small fraction of customers are likely to want these products, our primary objective is to accurately identify these few interested customers to ensure we can target them effectively. Missing these interested customers would mean lost opportunities for the bank. In this situation, we want to reward the model for correctly identifying interested customers (True Positives), while penalizing it for failing to recognize customers who would subscribe to the product (False Negatives).  
 
 It is important to note that while focusing on metrics like TNR for high subscription products and TPR (or recall) for low subscription products, it's important to also report accuracy alongside those metrics. Accuracy provides a general view of the model's overall performance, reflecting its ability to make correct predictions across both positive and negative classes. For high subscription rate products, accuracy ensures that TNR improvements do not come at the expense of general performance. For low subscription rate products, accuracy helps avoid overfitting to recall by balancing the correct classification of both interested and uninterested customers.
+
+# 6.2 Limitations of current approach
+Logistic regression struggles with capturing interactions between multiple features unless these interactions are explicitly added to the model as additional features. For example, customer preferences for specific bank products may depend on the interaction between "income" and "age," or "marital status" and "product usage." If these interactions are not explicitly defined, logistic regression will treat each feature independently, failing to model the more intricate relationships between them.
+
+In the context of a recommendation system, customer decisions are rarely driven by individual features in isolation. More commonly, a customer's likelihood of adopting a product will depend on a combination of several factors. For example, a customer with a high income might be more likely to take a premium account, but this decision could also depend on other factors like the customer’s age, location, or prior banking history. Logistic regression, by default, cannot capture such interactions unless they are manually created as new features, which adds complexity to the model.  
+
+# 6.3 Suggestions for model improvements
+Feature Engineering: While logistic regression may not capture complex relationships naturally, it can be improved by manually creating interaction terms or non-linear features. For example, combining variables like "age" and "income" to create a new feature ("age-income interaction") could help the model capture more complex patterns. This approach can be computationally efficient and relatively simple to implement, but it still does not fully overcome the limitations of linearity in the model.
+
+Neural Networks: For more advanced improvements, neural networks can be used. They excel at identifying complex non-linear patterns in data and are particularly effective when dealing with large and diverse datasets. Neural networks learn these patterns automatically without the need for manual feature transformations. However, neural networks are computationally expensive, especially when training on large datasets. If you have access to dedicated servers with higher computational power (e.g., GPUs or distributed systems), you can handle the increased resource requirements. That said, neural networks typically require more time to train and fine-tune, so it's important to evaluate if the additional computational cost is justified by the performance improvement.  
+
