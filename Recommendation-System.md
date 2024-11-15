@@ -1,3 +1,9 @@
+## Table of Contents
+
+1. [Purpose](#1-purpose)
+
+<br>
+
 # 1. Purpose
 
 # 2. Key Concepts and Terminology
