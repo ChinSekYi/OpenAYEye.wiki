@@ -3,7 +3,7 @@
 1. [Specific Purpose](#1-purpose)
 2. [Key Concepts and Terminology](#2-Key-Concepts-and-Terminology)
 3. [Data Understanding](#3-Data-Source)
-   - [3.1 Data Dictionary](##31-Data-Dictionary)
+   - [3.1 Data Dictionary](#31-data-dictionary)
 4. [Data Preparation](#4-data-preparation)
    - [4.1 Data Cleaning for Dataset 1](#41-data-cleaning-for-dataset-1)
    - [4.3 Join Dataset 1 & Dataset 2](#43-join-dataset-1--dataset-2)
@@ -40,7 +40,7 @@ While the dataset does not contain information on any real customer due to priva
 
 The dataset is in spanish and hence will need to be translated to english for interpretability.
 
-## 3.1 Data Dictionary
+# 3.1 Data Dictionary
 [DataDictionaryReco.csv](https://github.com/user-attachments/files/17774010/DataDictionaryReco.csv)
 
 
