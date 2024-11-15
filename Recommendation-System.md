@@ -45,6 +45,15 @@ The dataset is in spanish and hence will need to be translated to english for in
 
 # 3.3 Data Exploration
 
+We begin visualising and gathering insights from the data. We can also narrow down which data columns are useful should be kept for machine learning and which are redundant should be discarded. 
+
+This section involves a few parts:
+1. Plotting a graphs of a few columns to gather insight
+2. Correlation matrix to find redundant data columns
+3. Counting the number of unique classes in each categorical data column, which is important as we will need to convert these columns into numerical columns
+
+3.3.1) Plotting a graphs for a few columns to gather insight
+
 ![image](https://github.com/user-attachments/assets/156a1482-8efb-44c4-809d-57be9317370e)
 
 ### Analysising distribution of gross_income and age
@@ -55,7 +64,34 @@ Majority of the customers are between 20-29 years of age and the mode of income 
 ### Observations from average income to age group plot
 According to the plot of average gross_income to age group, the gross_income is very evenly distributed. We noticed that the income of people aged 0-9 is roughly equal to the other age groups which was very odd. After further research, we found that this column "gross_income" refers to gross income of the household rather than the individual's gross_income. The higher gross_income of age groups 0-9 and 10-19 implies that households with higher gross income are more likely to have children.
 
+## 3.3.2 Correlation matrix
 
+![image](https://github.com/user-attachments/assets/3730b1fb-b672-414a-ba92-7713617cbdb6)
+
+We use a correlation matrix to determine which columns to remove, a correlation matrix determines how strongly related any two columns are to each other, in other words how similar the patterns of two columns of data are. By finding feature columns that are strongly correlated to each other we can remove redundant columns. For example the columns province_name and province_code refer to the same province and hence it is pointless for a machine learning model to use both columns. In fact it is harmful to the model as it adds noise to the data and leads to poorer model performance.
+
+From the correlation matrix we found that the following 4 features: customer_type_start_month, spouse_employee_index, address_type, and country_residence are blank. This occured after removing all missing values which implies these columns only have one value and hence useless columns. 
+In addition: 
+primary_customer_status and last_primary_customer_date are highly correlated with 0.9 
+activity index is correlated to customer_relation_type with -0.8
+province_code and province_name are also highly correlated at 0.9 
+seniority_months and contract_length are correlated at 1.0
+
+3.3.3) Counting the number of unique classes in each categorical data column
+
+We will utilize SMOTE and logistic regression in our project, and this will be explained later section. This requires our dataset to contain only numerical columns, hence we need to encode categorical variables. For each unique class in a categorical column, a new binary column will be created. 
+For example, if a size column with 6 unique classes (S, M, L, XL, XXL, XXXL) is one hot encoded it will create 6 new binary columns: S, M, L, XL, XXL, XXXL each having a value of 0 or 1 to indicate if that is the value contained in the original column.
+
+We wish to minimize the number of new columns created to reduce dimensionality, enhance training efficiency, and avoid overfitting. To achieve this, we will identify features with the most unique classes and consolidate those categories to lower their count.
+
+![image](https://github.com/user-attachments/assets/9028eeca-1f63-470b-9677-c8a791cd5a19)
+
+### Grouping values in specific columns with large numbers of unique classes
+We will reduce the number of classes in province_name by grouping the provinces into 5 regions of spain, namely north, south, east, west, and central. This will be done in the next section.
+
+Next, there are many unique classes in join_channel, but its values are in 3 letter codes such as KAB or KFF. This combined with the fact that these are in a spanish context makes it hard to decipher accurately what these codes means. We have made an attempt to translate it and noticed the join channels can vary widely from "hospital partnership" to "career expo". We hence decided not to group the values in this column as knowing which specific channel a customer joined through could be crucial information on what product they would prefer.  
+
+Finally the column last_primary_customer_date will be removed in the next step as it is highly correlated with another column.
 
 
 # 4. Data Preparation 
@@ -125,7 +161,7 @@ We wish to minimize the number of new columns created to reduce dimensionality, 
 
 From the data exploration plot (WIP: hyperlink), we find that province_name has the highest number of classes. We will reduce the number of classes in province_name by grouping the provinces into 5 regions of spain, namely north, south, east, west, and central. 
 
-Another consideration from the data exploration plot (WIP: hyperlink) is that here are many unique classes in join_channel, but its values are in 3 letter codes such as KAB or KFF. This combined with the fact that these are in a spanish context makes it hard to decipher accurately what these codes means. We have made an attempt to translate it and noticed the join channels can vary widely from "hospital partnership" to "career expo". We hence decided not to group the values in this column as knowing which specific channel a customer joined through could be crucial information on what product they would prefer.  
+Another consideration from the [data exploration plot](#332-correlation-matrix) is that here are many unique classes in join_channel, but its values are in 3 letter codes such as KAB or KFF. This combined with the fact that these are in a spanish context makes it hard to decipher accurately what these codes means. We have made an attempt to translate it and noticed the join channels can vary widely from "hospital partnership" to "career expo". We hence decided not to group the values in this column as knowing which specific channel a customer joined through could be crucial information on what product they would prefer.  
 
 
  4.2.2) Dropping redundant columns
@@ -135,18 +171,20 @@ customer_type_start_month,
 spouse_employee_index,
 address_type,
 and country_residence,
-are blank. This occurred after removing all missing values, which implies these columns only have one value and are hence useless columns. This is confirmed by this print output:
+are blank. This occurred after removing all missing values, which implies these columns only have one value and are hence useless columns. 
 
+This is confirmed by this print output:
 Unique values in 'customer_type_start_month': [1.] 
 Unique values in 'spouse_employee_index': [0.] 
 Unique values in 'address_type': [1.] 
 Unique values in 'country_residence': ['ES']
 
-In addition a few columns had strong correlation :
+In addition a few columns had strong correlation:
 primary_customer_status and last_primary_customer_date are highly correlated at 0.9
 activity_index is correlated to customer_relation_type at -0.8
 province_code and province_name are also highly correlated at 0.9
 seniority_months and contract_length are correlated at 1.0
+
 
 
 
