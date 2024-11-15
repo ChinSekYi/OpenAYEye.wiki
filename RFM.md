@@ -1,7 +1,13 @@
 ## Table of Contents
 1. [Purpose](#1-purpose)
-2. [Justification of the choice of model](#2-justification-of-the-choice-of-model)
-3. [Key Components](#2-key-components)
+2. [Model Selected and Key Features](#2-model-selected-and-key-features)
+   - [Justification of the choice of model](#21-justification-of-the-choice-of-model)
+   - [Key Components](#22-key-components)
+3. [Data Preparation](#3-data-preparation)
+   - [Data sources and collection methods](#31-data-sources-and-collection-methods)
+   - [Data dictionary](#32-data-dictionary)
+   - [Data dictionary](#32-data-dictionary)
+   - [Data dictionary](#32-data-dictionary)
 4. [Data Preparation](#3-preparation)
 5. [Training](#5-training)
 6. [Evaluation](#6-evaluation)
@@ -14,14 +20,15 @@
 # 1. Purpose
 The **RFM** (Recency, Frequency, Monetary) model is used in customer segmentation to analyze and categorize customers based on their purchasing behavior.
 
-# 2. Justification of the choice of model
+# 2. Model Selected and Key Features
+## 2.1 Justification of the choice of model
 
 RFM model has been widely applied in many practical areas in a long history, particularly in direct marketing. RFM is very valuable in predicting response and can boost a company’s profits in a short term, and it is a long-familiar method to measure the strength of customer relationship as RFM can effectively identify valuable customers (Hadi Roshan & Masoumeh Afsharinezhad, 2017). 
 
 RFM analysis helps to identify which customers to invest in, which to nurture, and which are less critical to business results. Unlike demographic or psychographic segmentation, RFM analysis categorizes customers by purchase behavior, focusing on how they shop rather than who they are. This makes it a more actionable approach for sales-driven strategies (Pushpa Makhija, 2024).
 
 
-# 2. Key Components
+## 2.2 Key Components
 
 Each of its components reflects a key aspect of customer behavior:
 
