@@ -5,6 +5,7 @@
 3. [Data Source](#3-Data-Source)
    - [3.1 Data Understanding](#31-data-understanding)
    - [3.2 Data Dictionary](#32-data-dictionary)
+   - [3.3 Data Exploration](#33-data-exploration)
 4. [Data Preparation](#4-data-preparation)
    - [4.1 Data Cleaning Process](#41-data-cleaning-processes)
    - [4.2 Feature engineering techniques](#42-feature-engineering-techniques)
@@ -41,6 +42,20 @@ The dataset is in spanish and hence will need to be translated to english for in
 
 # 3.2 Data Dictionary
 [DataDictionaryReco.csv](https://github.com/user-attachments/files/17774010/DataDictionaryReco.csv)
+
+# 3.3 Data Exploration
+
+![image](https://github.com/user-attachments/assets/156a1482-8efb-44c4-809d-57be9317370e)
+
+### Analysising distribution of gross_income and age
+Majority of the customers are between 20-29 years of age and the mode of income is between 30-100k. This suggests that a large number of customers at santender are young adults who just started working. We should prioritise products that appeal to this group of people.
+
+![image](https://github.com/user-attachments/assets/1ffaafcc-14d3-4510-b778-2c8dcc46e7c8)
+
+### Observations from average income to age group plot
+According to the plot of average gross_income to age group, the gross_income is very evenly distributed. We noticed that the income of people aged 0-9 is roughly equal to the other age groups which was very odd. After further research, we found that this column "gross_income" refers to gross income of the household rather than the individual's gross_income. The higher gross_income of age groups 0-9 and 10-19 implies that households with higher gross income are more likely to have children.
+
+
 
 
 # 4. Data Preparation 
@@ -84,6 +99,13 @@ When it comes to missing data, we have to make a choice based on what kind of da
 3) We can drop the row with the missing value if there are very few of such rows and the data column is not a crucial feature
 
 "Gross income" and "age" are crucial features in determining a customer's economic status, which influences their likelihood of purchasing a product. Additionally, dropping rows without values in this field is not justifiable, as we cannot compel customers to disclose this information in real life, and excluding those who refuse to do so will skew the data we have of customers. Option 1 and 3 have been eliminated. Therefore, we will be imputing the median value for the missing values in this column.
+
+![image](https://github.com/user-attachments/assets/c9ceaf08-333a-40c5-8485-b3d3a4bfa545)
+
+### Plot to find missing values
+The spouse_employee_index, which is whether the customer is a spouse of an employee in santender, has many missing values. Since there should be many more customers than employees in santender, we can assume that a person is very unlikely to be a spouse of an employee at santender. Hence we will replace any missing values of spouse_employee_index to 0.
+The other columns have very few missing values, so we remove any rows with missing values in these columns.
+
 
 # 4.2 Feature engineering techniques
 
