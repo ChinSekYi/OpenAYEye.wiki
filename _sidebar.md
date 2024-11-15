@@ -15,6 +15,13 @@
     - [Evaluation](RFM#6.-Evaluation)
 
 - [Customer Behaviour EDA](Customer-Behaviour-EDA)
+    - [Data Loading and Preprocessing](Customer-Behaviour-EDA#1.-Purpose)
+    - [Data Transformation](Customer-Behaviour-EDA#2.-Data-Transformation)
+    - [Models](RFM#3.-Models)
+    - [Pipeline](RFM#4.-Pipeline)
+    - [Training](RFM#5.-Training)
+    - [Evaluation](RFM#6.-Evaluation)
+    - [Opportunities](RFM#5.-Opportunities)
 
 - [Recommendation System](Recommendation-System)
     - [Purpose](Recommendation-System#1.-Purpose)
