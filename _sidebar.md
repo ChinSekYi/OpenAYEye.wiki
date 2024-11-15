@@ -15,8 +15,12 @@
     - [Evaluation](RFM#6.-Evaluation)
 
 - [Customer Behaviour EDA](Customer-Behaviour-EDA)
-    - [Identify Patterns](Customer-Behaviour-EDA#1.Identify-Patterns)
-    - [Opportunities](Customer-Behaviour-EDA#2.Opportunities)
+    - [Purpose](RFM#1.-Purpose)
+    - [Key Concepts and Terminology](RFM#2.-Key-Concepts-and-Terminology)
+    - [Data Understanding](RFM#3.-Data-Understanding)
+    - [Data Preparation](RFM#4.-Data-Preparation)
+    - [Modeling](RFM#5.-Modeling)
+    - [Evaluation](RFM#6.-Evaluation)
 
 - [Recommendation System](Recommendation-System)
     - [Purpose](Recommendation-System#1.-Purpose)
