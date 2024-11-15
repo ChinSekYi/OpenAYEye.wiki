@@ -1,12 +1,12 @@
 ## Table of Contents
 
-1. [idk](https://github.com/ChinSekYi/OpenAYEye/wiki/Customer-Behaviour-EDA#1-data-loading-and-preprocessing)
+1. [Data Loading and Preprocessing](#1-data-loading-and-preprocessing)
 2. [Data Transformation](#2-data-transformation)
-3. [Models](#models)
-4. [Pipeline](#pipeline)
-5. [Training](#training)
-6. [Evaluation](#evaluation)
-7. [Opportunities for Targeted Marketing](#opportunities-for-targeted-marketing)
+3. [Models](#3-models)
+4. [Pipeline](#4-pipeline)
+5. [Training](#5-training)
+6. [Evaluation](#6-evaluation)
+7. [Opportunities for Targeted Marketing](#7-opportunities-for-targeted-marketing)
 
 
 The customer segments given by RFM analysis are each analyzed in terms of customer engagement and churn, with the resulting models interpreted using **Shapley Additive explanations (SHAP)**.
