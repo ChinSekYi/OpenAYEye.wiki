@@ -6,6 +6,10 @@
 4. [Pipeline](#4-pipeline)
 5. [Training](#5-training)
 6. [Evaluation](#6-evaluation)
+   - [Loyal Customers](#61-loyal-customers)
+   - [At Risk Customers](#62-at-risk-customers)
+   - [New Customers](#63-new-customers)
+   - [Hibernating Customers](#64-hibernating-customers)
 7. [Opportunities for Targeted Marketing](#7-opportunities-for-targeted-marketing)
 
 
