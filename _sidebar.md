@@ -1,6 +1,5 @@
 # Project OpenAYEye
 ### Introduction & Business Understanding  
-- [Introduction](Introduction)
 - [1. Home](1.-Home)
 - [2. Overall Business Understanding](2.-Overall-Business-Understanding)
 - [3. Overall Data Understanding - Database Schema](3.-Overall-Data-Understanding-Database-Schema)
