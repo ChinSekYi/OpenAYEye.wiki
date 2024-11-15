@@ -55,6 +55,23 @@ with engine.connect() as db:
 sqlalchemy is the Python SQL toolkit and Object Relational Mapper that gives application developers the full power and flexibility of SQL. Firstly, we import relevant functions from sqlalchemy. Initialize a connection engine using the connection string defined by SQLALCHEMY_DATABASE_URL. This string specifies the database type. Following that, we selected all columns from `users` table, `amount` and `date` from `transactions` table.
 
 ○ Final dataset structure
+The first 5 rows of the RFM dataset:
+|    |   customer_id |   age | gender   |   yearly_income |   total_debt |   deposits |   cards |   account |   loan | segment         |
+|---:|--------------:|------:|:---------|----------------:|-------------:|-----------:|--------:|----------:|-------:|:----------------|
+|  0 |          1781 |    76 | Male     |           21867 |        21103 |          0 |       1 |         1 |      0 | At Risk         |
+|  1 |          1457 |    32 | Male     |           24668 |        22338 |          0 |       0 |         1 |      0 | Hibernating     |
+|  2 |          0252 |    43 | Female   |           49577 |       142314 |          0 |       0 |         1 |      0 | Loyal Customers |
+|  3 |          1329 |    50 | Male     |           46039 |        79738 |          0 |       0 |         1 |      0 | Hibernating     |
+|  4 |          1234 |    52 | Male     |           37686 |        41173 |          0 |       0 |         1 |      0 | Loyal Customers |
+
+The last 5 rows of the RFM dataset:
+|      |   customer_id |   age | gender   |   yearly_income |   total_debt |   deposits |   cards |   account |   loan | segment       |
+|-----:|--------------:|------:|:---------|----------------:|-------------:|-----------:|--------:|----------:|-------:|:--------------|
+| 1561 |          1345 |    29 | Male     |           33933 |         5329 |          0 |       0 |         1 |      0 | Hibernating   |
+| 1562 |          1682 |    37 | Male     |           66111 |        98102 |          0 |       0 |         1 |      0 | Hibernating   |
+| 1563 |          0027 |    37 | Male     |           43638 |       104052 |          0 |       0 |         1 |      0 | New Customers |
+| 1564 |          0454 |    31 | Male     |           32086 |        53595 |          0 |       0 |         1 |      0 | Hibernating   |
+| 1565 |          1340 |    52 | Female   |           36472 |        80469 |          0 |       0 |         1 |      0 | Hibernating   |
 
 
 # 5. Modeling
