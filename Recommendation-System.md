@@ -21,6 +21,8 @@
    - [6.4 Conclusion](#64-conclusion)
 
 <br>
+
+# 1. Purpose
 When it comes to advertising multiple products to customers a significant problem arises. Which product should we prioritise showing to customers? Given the frequency of advertisements in our daily lives the atention span we can afford to these advertisements is fleeting at best. A poor choice of product to show our customers can lead to disastrous consequences. Not only is this a waste of advertising funds, the customer can also be annoyed by the irrelevant advertisements and take action to avoid them, either by ignoring them or blocking off our marketing channel if possible, such as muting our email advertisements. Even if a customer is potentially interested in multiple products, we should prioritise the product they want the most to maximise the likelyhood that they would do business with us, and possibly stay as a recurring customer.
 
 Fortunately, banks have access to a large amount of data from their customers which if utilised properly, can be a powerful asset to make data driven decisions and signifcantly boost the success rate of marketing campaigns. However another problem appears: the potential of data is difficult to harness due to its cryptic and indirect nature. It is difficult to understand how seemingly irrelevant pieces of information can suggest that a customer is more receptive to a particular product.
