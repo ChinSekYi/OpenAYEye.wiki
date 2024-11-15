@@ -2,12 +2,12 @@
 
 1. [Specific Purpose](#1-purpose)
 2. [Key Concepts and Terminology](#2-Key-Concepts-and-Terminology)
-3. [Data Understanding](#3-Data-Source)
-   - [3.1 Data Dictionary](#31-data-dictionary)
+3. [Data Source](#3-Data-Source)
+   - [3.1 Data Understanding](#31-data-dictionary)
+   - [3.2 Data Dictionary](#32-data-dictionary)
 4. [Data Preparation](#4-data-preparation)
-   - [4.1 Data Cleaning for Dataset 1](#41-data-cleaning-for-dataset-1)
-   - [4.3 Join Dataset 1 & Dataset 2](#43-join-dataset-1--dataset-2)
-   - [4.4 EDA](#44-eda)
+   - [4.1 Data Cleaning Process](#41-data-cleaning-process)
+   - [4.2 Feature engineering techniques](#42-feature-engineering-techniques)
 5. [Modelling](#5-modelling)
    - [5.1 Model Overview](#51-model-overview)
    - [5.2 Justification for Model Structure and Benefits to Businesses](#52-justification-for-model-structure-and-benefits-to-businesses)
@@ -34,18 +34,19 @@ In this part of the project we will address the question of "Which product shoul
 
 
 # 3. Data Source
+# 3.1 Data Understanding
 The dataset is acquired from Santander Bank, originally founded in Spain as Banco Santander, is a major global financial institution headquartered in Madrid, Spain. It operates in numerous countries across Europe, North and South America, and parts of Asia, and is known for a broad range of banking services. 
 
 While the dataset does not contain information on any real customer due to privacy concerns, the data is still representative of typical customers. It contains information of the (hypothetical) customer such as their age, household gross income, martital status and so on. This data once prepared will provide the crucial clues of the customer's financial and social situation needed in order to develop a machine learning model that can make accurate predictions of what products we should recommend to customers.
 
 The dataset is in spanish and hence will need to be translated to english for interpretability.
 
-# 3.1 Data Dictionary
+# 3.2 Data Dictionary
 [DataDictionaryReco.csv](https://github.com/user-attachments/files/17774010/DataDictionaryReco.csv)
 
 
 # 4. Data Preparation 
-## 4.1 Data cleaning processes
+# 4.1 Data cleaning processes
 
 This involves:  
 Renaming the columns of the data to english for readability  
@@ -81,14 +82,12 @@ Data is organised by rows and columns, each row of data is an entry pertaining t
 When it comes to missing data, we have to make a choice based on what kind of data is in that column of data:
 
 1) If the column is binary (either 0 or 1) we can replace the missing value with either 0 or 1, based on contextual information
-
 2) If the column is numerical we can set the missing value to be the median of all values in that column
-
 3) We can drop the row with the missing value if there are very few of such rows and the data column is not a crucial feature
 
 "Gross income" and "age" are crucial features in determining a customer's economic status, which influences their likelihood of purchasing a product. Additionally, dropping rows without values in this field is not justifiable, as we cannot compel customers to disclose this information in real life, and excluding those who refuse to do so will skew the data we have of customers. Option 1 and 3 have been eliminated. Therefore, we will be imputing the median value for the missing values in this column.
 
-## 4.2 Feature engineering techniques
+# 4.2 Feature engineering techniques
 
 This includes:
 1) Combining columns to get more useful columns
