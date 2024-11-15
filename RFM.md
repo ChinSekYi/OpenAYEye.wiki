@@ -27,7 +27,25 @@ Each of its components reflects a key aspect of customer behavior:
 * 
 
 ## 3.3 Initial data exploration findings
-* 
+* Raw dataset have 9994 rows and 23 columns.
+# The first 5 rows of dataset:
+|    |   customer_id | person           |   current_age |   retirement_age | gender   | address               |   apartment | city       | state   |   zipcode |   latitude |   longitude |   per_capita_income |   yearly_income |   total_debt |   fico_score |   num_credit_cards |   deposits |   cards |   account |   loan |   amount | date                |
+|---:|--------------:|:-----------------|--------------:|-----------------:|:---------|:----------------------|------------:|:-----------|:--------|----------:|-----------:|------------:|--------------------:|----------------:|-------------:|-------------:|-------------------:|-----------:|--------:|----------:|-------:|---------:|:--------------------|
+|  0 |          1781 | Achilles Edwards |            76 |               65 | Male     | 2012 Forest Avenue    |         nan | Hickory    | NC      |     28602 |         36 |         -81 |               17850 |           21867 |        21103 |          759 |                  2 |          0 |       1 |         1 |      0 |       28 | 2003-08-14 17:52:00 |
+|  1 |          1457 | Bryce Long       |            32 |               71 | Male     | 4725 North Street     |         nan | Toledo     | OH      |     43608 |         42 |         -84 |               12101 |           24668 |        22338 |          756 |                  1 |          0 |       0 |         1 |      0 |       42 | 2018-05-25 10:15:00 |
+|  2 |          0252 | Angie Cox        |            43 |               70 | Female   | 5194 Grant Street     |           6 | Greenville | SC      |     29607 |         35 |         -82 |               24314 |           49577 |       142314 |          694 |                  3 |          0 |       0 |         1 |      0 |      -75 | 2003-09-05 17:13:00 |
+|  3 |          1329 | Clay Murphy      |            50 |               64 | Male     | 4480 Hillside Avenue  |           6 | Round Lake | IL      |     60073 |         42 |         -88 |               22578 |           46039 |        79738 |          672 |                  4 |          0 |       0 |         1 |      0 |       59 | 2013-06-22 04:00:00 |
+|  4 |          1234 | Santana Masvidal |            52 |               65 | Male     | 14813 El Camino Drive |         nan | Eastpointe | MI      |     48021 |         42 |         -83 |               18487 |           37686 |        41173 |          739 |                  4 |          0 |       0 |         1 |      0 |       24 | 2017-03-30 20:52:00 |
+
+
+The last 5 rows of dataset:
+|      |   customer_id | person         |   current_age |   retirement_age | gender   | address                      |   apartment | city      | state   |   zipcode |   latitude |   longitude |   per_capita_income |   yearly_income |   total_debt |   fico_score |   num_credit_cards |   deposits |   cards |   account |   loan |   amount | date                |
+|-----:|--------------:|:---------------|--------------:|-----------------:|:---------|:-----------------------------|------------:|:----------|:--------|----------:|-----------:|------------:|--------------------:|----------------:|-------------:|-------------:|-------------------:|-----------:|--------:|----------:|-------:|---------:|:--------------------|
+| 9989 |          0790 | Eduardo Torres |            42 |               73 | Male     | 663 Summit Boulevard         |         368 | Brooklyn  | NY      |     11210 |         41 |         -74 |               23316 |           47542 |         2667 |          725 |                  3 |          0 |       0 |         1 |      0 |        3 | 2008-11-03 07:36:00 |
+| 9990 |          0807 | Paola Howard   |            78 |               67 | Female   | 245 Martin Luther King Drive |         nan | Fort Mill | SC      |     29715 |         35 |         -81 |               26707 |           51014 |        23366 |          759 |                  4 |          0 |       1 |         1 |      0 |        5 | 2006-08-15 08:34:00 |
+| 9991 |          0067 | Janiyah Foster |            90 |               66 | Female   | 145 River Drive              |         nan | Allentown | PA      |     18102 |         41 |         -75 |               12427 |           19893 |         1712 |          566 |                  3 |          1 |       1 |         1 |      0 |     -100 | 2012-05-04 15:44:00 |
+| 9992 |          0058 | Milani Merkel  |            46 |               59 | Female   | 524 Ocean Drive              |          87 | Houston   | TX      |     77056 |         30 |         -95 |               95039 |          193773 |       241571 |          660 |                  1 |          0 |       0 |         1 |      0 |       92 | 2018-02-06 16:03:00 |
+| 9993 |          0598 | Valerie Scott  |            50 |               79 | Female   | 6695 River Lane              |           3 | Monroe    | MI      |     48161 |         42 |         -83 |               19736 |           40246 |        74352 |          641 |                  5 |          0 |       0 |         1 |      0 |       10 | 2012-08-14 13:19:00 |
 
 ## 3.4 Data quality assessment
 3.4.1 Completeness Check
@@ -62,12 +80,14 @@ rfm.df[(rfm.df['current_age'] < 0) | (rfm.df['current_age'] > 100)]
 
 3.4.4 Validity Check
 ```python
+# Check if customer_id is unique
 rfm.df['customer_id'].nunique() == len(rfm.df) # False
 ```
 * There are duplicate customer_id, indicating that a customer have multiple transactions.
 
 3.4.5 Uniqueness Check
 ```python
+# Check if any duplicated rows
 rfm.df.duplicated().sum() # 0
 ```
 * There are no duplicated rows.
