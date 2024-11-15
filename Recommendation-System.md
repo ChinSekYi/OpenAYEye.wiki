@@ -597,6 +597,18 @@ This section includes:
 **(1) The right choice of performance metrics to fit business objectives:**  
 As we have observed from the data, the products 'fixed_deposits', 'loan', 'credit_card_debit_card' are rarely purchased by customers (hereby referred to as subscription rate, and this case these 3 products have a low subscription rate), while the subscription rate for account is high. 
 
+Here is a quick explanation of what TP, FN, TN, and FP means:
+
+TP = True Positive   
+Finding willing customers: Model correctly recommends products to suitable customers (those who want the product)
+FN = False Negative: 
+Missed opportunities: Model chooses not to recommend a product to a customer who actually wants it. This mistakes causes us to lose out on a potential customer
+
+TN = True Negative
+Avoid unnecessary advertising: Model correctly chooses not to recommend the product to an customer (who does not want the product)
+FP = False Positive
+Unnecessary advertising: Model recommends poor choice of product to a customer, and customer does not want the product. This results in wasted cost of advertising
+
 For a high subscription rate, most customers already have the product and we would not want to waste funds advertising to these customers. In addition for the customers who do not yet have this product, they are very likely to have heard of the product through word of mouth from the rest of the people already have the product. Hence in this situation we are interested in avoiding uneccessary marketing of the product to those who do not want it. Unecessary advertisements may annoy the customer (an issue outlined in the problem statment). Hence we are use specificity when dealing with the logistic regression model for account, which is the True Negative Rate (TNR) which is calculated by: True Negative (TN), False Positive (FP)
 TNR = TN / (TN + FP)  
 This metric rewards correct guesses for customers who do not want the product (True negatives) while punishing the model for wrongly assuming customers want the product when they do not (False Positives)  
