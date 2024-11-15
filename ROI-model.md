@@ -1,3 +1,42 @@
+## Table of Contents
+
+1. [Purpose](#1-purpose)
+2. [Data Understanding](#3-data-understanding)
+3. [Data Preparation](#4-data-preparation)
+   - [4.1 Data Cleaning for Dataset 1](#41-data-cleaning-for-dataset-1)
+   - [4.3 Join Dataset 1 & Dataset 2](#43-join-dataset-1--dataset-2)
+   - [4.4 EDA](#44-eda)
+     - [4.4.1 Campaign Spending vs Revenue](#441-campaign-spending-vs-revenue)
+     - [4.4.2 Campaign Performance: Clicks, Leads, Orders](#442-campaign-performance-clicks-leads-orders)
+     - [4.4.3 Revenue by Category](#443-revenue-by-category)
+     - [4.4.4 Revenue vs Leads](#444-revenue-vs-leads)
+4. [Modelling](#5-modelling)
+   - [5.1 Model Overview](#51-model-overview)
+   - [5.2 Justification for Model Structure and Benefits to Businesses](#52-justification-for-model-structure-and-benefits-to-businesses)
+     - [5.2.1 Multi-Output Prediction for Comprehensive KPI Estimation](#521-multi-output-prediction-for-comprehensive-kpi-estimation)
+     - [5.2.2 Data-Driven Budget Optimization](#522-data-driven-budget-optimization)
+     - [5.2.3 Channel-Specific Insights Leveraging Group A’s Customer Segmentation](#523-channel-specific-insights-leveraging-group-a’s-customer-segmentation)
+   - [5.3 Business Benefits and Ease for Stakeholders](#53-business-benefits-and-ease-for-stakeholders)
+   - [5.4 Rationale for Using Random Forest Regressor for ROI Model](#54-rationale-for-using-random-forest-regressor-for-roi-model)
+     - [5.4.1 Handling Both Categorical and Numerical Inputs](#541-handling-both-categorical-and-numerical-inputs)
+     - [5.4.2 Ability to Handle Non-Linear Relationships](#542-ability-to-handle-non-linear-relationships)
+     - [5.4.3 Multi-Output Regression Capability](#543-multi-output-regression-capability)
+     - [5.4.4 Robustness and Interpretability](#544-robustness-and-interpretability)
+   - [5.5 Evaluation Metrics](#55-evaluation-metrics)
+   - [5.6 Model with Improved Relational Data](#56-model-with-improved-relational-data)
+     - [5.6.1 Introducing Regressor Chain](#561-introducing-regressor-chain)
+     - [5.6.2 Advantages of Using Regressor Chain](#562-advantages-of-using-regressor-chain)
+     - [5.6.3 Implementation of the Regressor Chain](#563-implementation-of-the-regressor-chain)
+     - [5.6.4 Evaluation Metrics](#564-evaluation-metrics)
+5. [Evaluation](#6-evaluation)
+   - [6.1 Results Summary](#61-results-summary)
+   - [6.2 Observations](#62-observations)
+   - [6.3 Key Takeaways](#63-key-takeaways)
+   - [6.4 Conclusion](#64-conclusion)
+   - [6.5 Profit Calculation Based on Predicted Orders](#65-profit-calculation-based-on-predicted-orders)
+
+<br>
+
 # 1. Purpose
 Banks struggle to quantify the effectiveness of their marketing efforts, often resulting in suboptimal resource allocation and low returns on investment (ROI). The lack of a robust ROI measurement model makes it difficult to assess the financial impact of marketing campaigns and identify which strategies drive meaningful engagement and conversions. Without a reliable model to measure the financial impact of campaigns, it becomes difficult to evaluate which strategies drive meaningful engagement and conversions.
 This project aims to develop a machine learning-based ROI model that accurately measures the financial return of personalised marketing campaigns. By leveraging customer data and analysing factors such as campaign costs, engagement metrics, and conversion rates, the ROI model will provide a data-driven output by predicting the key performance indicators (KPIs) to maximise marketing efficiency. This model will help banks optimise resource allocation, prioritise high-impact campaigns, and ultimately improve the profitability of their marketing strategies.
