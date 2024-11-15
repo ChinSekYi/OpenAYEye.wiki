@@ -24,11 +24,37 @@ Each of its components reflects a key aspect of customer behavior:
 * These data are collected from [UCI Bank Marketing Dataset](https://www.kaggle.com/datasets/janiobachmann/bank-marketing-dataset).
 
 ## 3.2 Data dictionary
-* 
+
+|                   | Column Name       | Data Type      | Description                                      | Example Value       | Nullable   |
+|:------------------|:------------------|:---------------|:-------------------------------------------------|:--------------------|:-----------|
+| customer_id       | customer_id       | object         | Unique identifier for each customer              | 1781                | False      |
+| person            | person            | object         | Full name of the customer                        | Achilles Edwards    | False      |
+| current_age       | current_age       | int32          | Age of the customer in years                     | 76                  | False      |
+| retirement_age    | retirement_age    | int32          | Expected retirement age of the customer          | 65                  | False      |
+| gender            | gender            | category       | Gender of the customer                           | Male                | False      |
+| address           | address           | object         | Street address of the customer                   | 2012 Forest Avenue  | False      |
+| apartment         | apartment         | int32          | Apartment number (if applicable)                 | 0                   | False      |
+| city              | city              | category       | City where the customer resides                  | Hickory             | False      |
+| state             | state             | category       | State where the customer resides                 | NC                  | False      |
+| zipcode           | zipcode           | category       | Postal code of the customer’s address            | 28602               | False      |
+| latitude          | latitude          | float64        | Geographical latitude of the customer’s address  | 36.0                | False      |
+| longitude         | longitude         | float64        | Geographical longitude of the customer’s address | -81.0               | False      |
+| per_capita_income | per_capita_income | float64        | Average income per person in the customer’s area | 17850.0             | False      |
+| yearly_income     | yearly_income     | float64        | Yearly income of the customer                    | 21867.0             | False      |
+| total_debt        | total_debt        | float64        | Total debt held by the customer                  | 21103.0             | False      |
+| fico_score        | fico_score        | float64        | Customer’s FICO credit score                     | 759.0               | False      |
+| num_credit_cards  | num_credit_cards  | int32          | Number of credit cards the customer owns         | 2                   | False      |
+| deposits          | deposits          | int32          | Number of deposits made by the customer          | 0                   | False      |
+| cards             | cards             | int32          | Number of bank cards held by the customer        | 1                   | False      |
+| account           | account           | int32          | Number of bank accounts held by the customer     | 1                   | False      |
+| loan              | loan              | int32          | Indicator of whether the customer has a loan     | 0                   | False      |
+| amount            | amount            | float64        | Transaction amount in USD                        | 28.0                | False      |
+| date              | date              | datetime64[ns] | Date of the recorded transaction                 | 2003-08-14 17:52:00 | False      |
 
 ## 3.3 Initial data exploration findings
 * Raw dataset have 9994 rows and 23 columns.
 The first 5 rows of dataset:
+
 |    |   customer_id | person           |   current_age |   retirement_age | gender   | address               |   apartment | city       | state   |   zipcode |   latitude |   longitude |   per_capita_income |   yearly_income |   total_debt |   fico_score |   num_credit_cards |   deposits |   cards |   account |   loan |   amount | date                |
 |---:|--------------:|:-----------------|--------------:|-----------------:|:---------|:----------------------|------------:|:-----------|:--------|----------:|-----------:|------------:|--------------------:|----------------:|-------------:|-------------:|-------------------:|-----------:|--------:|----------:|-------:|---------:|:--------------------|
 |  0 |          1781 | Achilles Edwards |            76 |               65 | Male     | 2012 Forest Avenue    |         nan | Hickory    | NC      |     28602 |         36 |         -81 |               17850 |           21867 |        21103 |          759 |                  2 |          0 |       1 |         1 |      0 |       28 | 2003-08-14 17:52:00 |
@@ -67,12 +93,16 @@ Categorical Columns:
 * cards: There are 8776 customers with no cards, 1218 with cards.
 
 Numerical Columns:
+
 ![image](https://github.com/user-attachments/assets/5588cc34-8088-4a1e-94fa-e843100132ef)
 * current_age is approximately normally distributed.
+
 ![image](https://github.com/user-attachments/assets/6fbf089b-14e7-4fef-b270-13a0a7f1dcee)
 * yearly_income is slightly right-skewed.
+
 ![image](https://github.com/user-attachments/assets/d6d386a1-c5c1-4aff-a4dc-4aa3272be9ae)
 * total_debt is right-skewed.
+
 ![image](https://github.com/user-attachments/assets/0c8e45dc-2c66-4825-960f-798a89e686df)
 * There are negative values of amount.
 
