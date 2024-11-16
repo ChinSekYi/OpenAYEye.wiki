@@ -144,7 +144,7 @@ seniority_months and contract_length are correlated at 1.0
 
 3.3.3) Counting the number of unique classes in each categorical data column
 
-We will utilize SMOTE and logistic regression in our project, and this will be explained later section. This requires our dataset to contain only numerical columns, hence we need to encode categorical variables. For each unique class in a categorical column, a new binary column will be created. 
+We will utilize SMOTE and logistic regression in our project. This requires our dataset to contain only numerical columns, hence we need to encode categorical variables. For each unique class in a categorical column, a new binary column will be created. 
 For example, if a size column with 6 unique classes (S, M, L, XL, XXL, XXXL) is one hot encoded it will create 6 new binary columns: S, M, L, XL, XXL, XXXL each having a value of 0 or 1 to indicate if that is the value contained in the original column.
 
 We wish to minimize the number of new columns created to reduce dimensionality, enhance training efficiency, and avoid overfitting. To achieve this, we will identify features with the most unique classes and consolidate those categories to lower their count.
