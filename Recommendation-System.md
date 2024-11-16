@@ -589,12 +589,9 @@ Accuracy for account at threshold 0.80: 0.7668
 
 # 6. Evaluation
 # 6.1 Evaluation of model to meet business objectives
-This section includes:
-1. The choice of performance metrics to fit business objectives
-2. Summary report of model performance and results evaluation
 
+**The right choice of performance metrics to fit business objectives:**  
 
-**(1) The right choice of performance metrics to fit business objectives:**  
 As we have observed from the data, the products 'fixed_deposits', 'loan', 'credit_card_debit_card' are rarely purchased by customers (hereby referred to as subscription rate, and this case these 3 products have a low subscription rate), while the subscription rate for account is high. 
 
 Here is a quick explanation of what TP, FN, TN, and FP means:
